@@ -37,7 +37,7 @@
   --pineSoft:#E0EEEB;
   --pineSoft2:#CFE5E1;
   /* semantic */
-  --aurora:#17795F;       /* correct */
+  --aurora:#16745B;       /* correct */
   --auroraSoft:#DDF0E7;
   --berry:#A33529;        /* wrong */
   --berrySoft:#F7E4E1;
@@ -176,7 +176,7 @@ html[data-theme="dark"] .nav-i .badge{color:#1a1204}
 .search input:focus{outline:none;border-color:var(--pine2);box-shadow:var(--ring)}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--ink4)}
 .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
-@media (max-width:700px){.search kbd{display:none}}
+@media (max-width:700px){.search kbd{display:none}.topbar .sp{flex:0 0 2px}}
 kbd{font-family:var(--fm);font-size:10.5px;background:var(--surface3);border:1px solid var(--line);
   border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink3)}
 .sres{
@@ -556,6 +556,7 @@ html[data-theme="dark"] .turn.b .av{color:#06201E}
     z-index:48;
     /* stop the bottom tab bar (z 50) covering the last items */
     box-sizing:border-box;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .rail:not(.open){visibility:hidden;transition:transform .24s cubic-bezier(.22,1,.36,1),visibility 0s .24s}
   .rail.open{transform:none}
   /* theme, settings and language sit right under the brand on a phone,
      instead of at the very bottom where the tab bar hides them */
@@ -612,8 +613,10 @@ html[data-theme="dark"] .turn.b .av{color:#06201E}
   margin-right:8px;vertical-align:2px;user-select:none;flex:0 0 auto}
 .sep{margin-top:10px;padding-top:9px;border-top:1px solid color-mix(in srgb,currentColor 13%,transparent)}
 .box .lang{background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;opacity:.72}
-.turn.b .lang{background:color-mix(in srgb,var(--pine) 14%,transparent)}
+.turn.b .lang{background:color-mix(in srgb,var(--pine) 14%,transparent);color:var(--ink2)}
 .hook .lang{vertical-align:5px}
+.kl5{margin-top:8px;gap:14px}
+.kl5n{margin-top:7px;color:var(--ink2)}
 
 /* ---------- verb-type badge ---------- */
 .tag.vt{gap:0;font-family:var(--fm);font-weight:700;letter-spacing:.02em;
@@ -7317,7 +7320,7 @@ const GRAMMAR_C = [
   tags: ["perfekti","pluskvamperfekti","nut-partisiippi","aikamuodot"],
   body: [
     {k:"p",
-     f:"Perfekti rakennetaan kahdesta osasta: olla-verbi preesensissä ja pääverbin nut-partisiippi. Pluskvamperfektissa olla on imperfektissä.",
+     f:"Perfekti rakennetaan kahdesta osasta: olla-verbi preesensissä ja pääverbin nut-partisiippi. Pluskvamperfektissä olla on imperfektissä.",
      e:"The perfect is two words: olla in the present plus the NUT-participle of the main verb. Swap olla into the past and you get the pluperfect. The participle itself never changes for person, only for number, which makes this the easiest tense in Finnish to build once you can form the participle."},
     {k:"table",
      cf:"Nut-partisiipin muodostus", ce:"Building the participle",
@@ -9088,12 +9091,12 @@ const SITUATIONS = [
     {w:"B", r:"Sinä", f:"Kiitos, samoin!", e:"Thanks, you too!"}
   ],
   key:[
-    {f:"Onko sinulla kanta-asiakaskorttia?", e:"Do you have a loyalty card?"},
-    {f:"Tarvitsetko kassin?", e:"Do you need a bag?"},
-    {f:"Tuleeko muuta?", e:"Anything else?"},
-    {f:"Maksan kortilla.", e:"I'll pay by card."},
-    {f:"Haluatko kuitin?", e:"Would you like a receipt?"},
-    {f:"Hyvää päivänjatkoa! — Kiitos, samoin!", e:"Have a good rest of the day! — Thanks, same to you! The standard closing exchange."}
+    {f:"Onko sinulla kanta-asiakaskorttia?", e:"Do you have a loyalty card?", pu:"Onks sulla kanta-asiakaskorttia?", lit:"Is-Q you-at loyalty-card-PART?", nf:"Omistusrakenne: sinulla on. Kysymyksessä omistettava on usein partitiivissa.", ne:"Possession is adessive + on (sinulla on). In the question, the thing owned is often partitive."},
+    {f:"Tarvitsetko kassin?", e:"Do you need a bag?", pu:"Tarviitsä kassin?", lit:"Need-you-Q bag-ACC?", nf:"Liite -ko tekee kysymyksen. Kassin on totaaliobjekti: yksi kokonainen kassi.", ne:"-ko makes a yes/no question. Kassin is a total object: one whole bag."},
+    {f:"Tuleeko muuta?", e:"Anything else?", pu:"Tuleeks muuta?", lit:"Comes-Q other-PART?", nf:"Kaupan vakiofraasi. Muuta on sanan muu partitiivi.", ne:"A set phrase at the till. Muuta is the partitive of muu (other)."},
+    {f:"Maksan kortilla.", e:"I'll pay by card.", pu:"Mä maksan kortilla.", lit:"Pay-I card-on.", nf:"Adessiivi -lla ilmaisee myös välinettä: kortilla, käteisellä.", ne:"The adessive -lla also marks the means: kortilla (by card), käteisellä (in cash)."},
+    {f:"Haluatko kuitin?", e:"Would you like a receipt?", pu:"Haluutsä kuitin?", lit:"Want-you-Q receipt-ACC?", nf:"Sama malli kuin tarvitsetko: verbi + -ko ja kokonainen objekti.", ne:"Same pattern as tarvitsetko: verb + -ko and a whole object."},
+    {f:"Hyvää päivänjatkoa! — Kiitos, samoin!", e:"Have a good rest of the day! — Thanks, same to you! The standard closing exchange.", pu:"Hyvää päivänjatkoo! — Kiitos, samoin!", lit:"Good-PART day's-continuation-PART! — Thanks, likewise!", nf:"Toivotukset ovat partitiivissa: hyvää päivää, hyvää joulua. Samoin = samaa sinulle.", ne:"Wishes are partitive: hyvää päivää, hyvää joulua. Samoin means the same to you."}
   ],
   nf:"Suomessa asiakas pakkaa ostokset itse ja nopeasti. Pullot ja tölkit palautetaan automaattiin ennen kassaa.",
   ne:"You pack your own shopping, and you pack it fast — the cashier stays seated and starts the next customer while you are still bagging, which is not rudeness but the expected rhythm. Put the plastic divider (kaukalon väliliuska) behind your items so the next person can start loading. Bags are never free and never automatic; you have to ask. The two chains have two different cards and the cashier will name theirs: S-Etukortti in S-market, Prisma and Alepa, Plussa-kortti in K-Citymarket, K-Supermarket and K-Market — get both, they are free and the discounts are real. Return bottles and cans to the reverse vending machine (palautusautomaatti) at the entrance first; it prints a receipt with your deposit (pantti) on it, which you hand to the cashier before paying."
@@ -9122,11 +9125,11 @@ const SITUATIONS = [
     {w:"A", r:"Myyjä", f:"Ole hyvä. Hyvää päivänjatkoa.", e:"You're welcome. Have a good day."}
   ],
   key:[
-    {f:"Mitä saisi olla?", e:"What can I get you? The standard opening in any Finnish counter service."},
-    {f:"Saisinko...?", e:"Could I have...? The polite conditional; the safest way to order anything."},
-    {f:"Tässä vai mukaan?", e:"Eat in or take away?"},
-    {f:"Siinä kaikki.", e:"That's all."},
-    {f:"Käykö kortti?", e:"Do you take cards?"},
+    {f:"Mitä saisi olla?", e:"What can I get you? The standard opening in any Finnish counter service.", pu:"Mitä sais olla?", lit:"What-PART could-get be?", nf:"Saada-verbin konditionaali ilman subjektia: kohtelias vakiokysymys.", ne:"Conditional of saada with no subject: the polite set question."},
+    {f:"Saisinko...?", e:"Could I have...? The polite conditional; the safest way to order anything.", pu:"Saisinks...?", lit:"Get-would-I-Q...?", nf:"Konditionaali -isi- ja liite -ko: kohtelias pyyntö.", ne:"Conditional -isi- plus -ko: the polite way to ask for something."},
+    {f:"Tässä vai mukaan?", e:"Eat in or take away?", lit:"This-in or along-to?", nf:"Tässä on tämä-pronominin inessiivi. Mukaan = otan mukaan.", ne:"Tässä is the inessive of tämä (here). Mukaan means to take along."},
+    {f:"Siinä kaikki.", e:"That's all.", lit:"That-in all.", nf:"Siinä on se-pronominin inessiivi.", ne:"Siinä is the inessive of se: literally 'in that is all'."},
+    {f:"Käykö kortti?", e:"Do you take cards?", pu:"Käyks kortti?", lit:"Goes-Q card?", nf:"Käydä tarkoittaa tässä kelvata.", ne:"Käydä here means to be acceptable: is a card OK?"},
     {f:"korvapuusti", e:"cinnamon bun — literally 'a slap on the ear', from its shape."}
   ],
   nf:"Kahvi tarkoittaa suodatinkahvia. Astiat viedään itse palautuspisteeseen.",
@@ -9156,12 +9159,12 @@ const SITUATIONS = [
     {w:"A", r:"Tarjoilija", f:"Totta kai. Sinä otit salaatin, eikö niin?", e:"Of course. You had the salad, didn't you?"}
   ],
   key:[
-    {f:"Varasin pöydän kahdelle.", e:"I booked a table for two."},
-    {f:"Onko tässä pähkinää?", e:"Does this contain nuts?"},
-    {f:"Olen allerginen pähkinöille.", e:"I'm allergic to nuts."},
-    {f:"Maistuiko ruoka?", e:"Did you enjoy the food? Literally 'did the food taste'."},
-    {f:"Yhdessä vai erikseen?", e:"Together or separately? — of the bill."},
-    {f:"Saisinko laskun?", e:"Could I have the bill?"},
+    {f:"Varasin pöydän kahdelle.", e:"I booked a table for two.", pu:"Mä varasin pöydän kahdelle.", lit:"Booked-I table-ACC two-for.", nf:"Imperfekti: varata → varasin. Allatiivi kahdelle = kahta henkeä varten.", ne:"Past tense: varata → varasin. The allative kahdelle means for two people."},
+    {f:"Onko tässä pähkinää?", e:"Does this contain nuts?", pu:"Onks tässä pähkinää?", lit:"Is-Q this-in nut-PART?", nf:"Ainesana on partitiivissa: pähkinää.", ne:"A substance is partitive: pähkinää (any nut)."},
+    {f:"Olen allerginen pähkinöille.", e:"I'm allergic to nuts.", pu:"Mä oon allerginen pähkinöille.", lit:"Am-I allergic nuts-to.", nf:"Allerginen jollekin: allatiivi.", ne:"Allerginen takes the allative: allergic to something."},
+    {f:"Maistuiko ruoka?", e:"Did you enjoy the food? Literally 'did the food taste'.", pu:"Maistuiks ruoka?", lit:"Tasted-Q food?", nf:"Maistua = olla hyvää. Imperfekti ja -ko.", ne:"Maistua means to taste good. Past tense plus -ko."},
+    {f:"Yhdessä vai erikseen?", e:"Together or separately? — of the bill.", pu:"Yhessä vai erikseen?", lit:"Together or separately?", nf:"Kysytään laskusta: maksetaanko yhdessä vai kukin erikseen.", ne:"Asked about the bill: one payment or each pays their own."},
+    {f:"Saisinko laskun?", e:"Could I have the bill?", pu:"Saisinks laskun?", lit:"Get-would-I-Q bill-ACC?", nf:"Konditionaali ja -ko: kohtelias pyyntö. Laskun on kokonainen objekti.", ne:"Conditional plus -ko: a polite request. Laskun is a whole object."},
     {f:"lounas", e:"lunch — a fixed-price weekday deal."}
   ],
   nf:"Suomessa lasku maksetaan usein erikseen. Tippiä ei odoteta.",
@@ -9192,13 +9195,13 @@ const SITUATIONS = [
     {w:"B", r:"Sinä", f:"Otan parasetamolin. Kiitos avusta!", e:"I'll take the paracetamol. Thanks for your help!"}
   ],
   key:[
-    {f:"Hakisin reseptilääkkeen.", e:"I'd like to pick up a prescription."},
+    {f:"Hakisin reseptilääkkeen.", e:"I'd like to pick up a prescription.", pu:"Mä hakisin reseptilääkkeen.", lit:"Fetch-would-I prescription-medicine-ACC.", nf:"Konditionaali tekee pyynnöstä kohteliaan.", ne:"The conditional makes the request polite: I'd like to collect."},
     {f:"voimassa oleva resepti", e:"a valid prescription"},
     {f:"alkuomavastuu", e:"the initial annual deductible for medicine costs"},
-    {f:"Kela korvaa osan.", e:"Kela reimburses part of it."},
+    {f:"Kela korvaa osan.", e:"Kela reimburses part of it.", lit:"Kela reimburses part-ACC.", nf:"Osan on kokonainen objekti: tietty osa.", ne:"Osan is a whole object: a definite part."},
     {f:"käsikauppalääke", e:"an over-the-counter medicine"},
-    {f:"Saisinko jotain päänsärkyyn?", e:"Could I have something for a headache?"},
-    {f:"Onko lääke sinulle tuttu?", e:"Is this medicine familiar to you? — asked to decide how much advice you need."}
+    {f:"Saisinko jotain päänsärkyyn?", e:"Could I have something for a headache?", pu:"Saisinks jotain päänsärkyyn?", lit:"Get-would-I-Q something-PART headache-into?", nf:"Illatiivi kertoo, mihin lääke on: päänsärkyyn.", ne:"The illative says what a medicine is for: päänsärkyyn (for a headache)."},
+    {f:"Onko lääke sinulle tuttu?", e:"Is this medicine familiar to you? — asked to decide how much advice you need.", pu:"Onks lääke sulle tuttu?", lit:"Is-Q medicine you-to familiar?", nf:"Tuttu jollekulle: allatiivi.", ne:"Tuttu takes the allative: familiar to someone."}
   ],
   nf:"Reseptit ovat sähköisiä. Kela-korvaus vähennetään suoraan apteekin kassalla.",
   ne:"All prescriptions in Finland are electronic and held in the national Kanta system, so there is no paper to carry and nothing to lose: you identify yourself with a Kela card or photo ID and the pharmacist sees your prescriptions on screen. You can read your own at omakanta.fi with bank credentials, including how many refills are left. The Kela reimbursement is deducted at the till automatically — you never apply for it afterwards, which surprises people used to claiming medicine costs back. Two figures govern the year: in 2026 you pay the first 70,33 euros of reimbursable medicine costs yourself (alkuomavastuu), and once your own share reaches 636,12 euros (vuosiomavastuu, the so-called lääkekatto) you pay only a small fixed amount per medicine for the rest of the year. Note also that in Finland medicines are sold only in pharmacies — not in supermarkets — so even paracetamol means a trip to the apteekki."
@@ -9228,10 +9231,10 @@ const SITUATIONS = [
     {w:"B", r:"Sinä", f:"Selvä, kiitos paljon. Nähdään huomenna.", e:"Understood, thank you very much. See you tomorrow.", pu:"Selvä, kiitos paljon. Nähään huomenna."}
   ],
   key:[
-    {f:"Minulla on kurkkukipua ja kuumetta.", e:"I have a sore throat and a fever."},
-    {f:"Kuinka kauan oireita on ollut?", e:"How long have you had the symptoms?"},
+    {f:"Minulla on kurkkukipua ja kuumetta.", e:"I have a sore throat and a fever.", pu:"Mulla on kurkkukipuu ja kuumetta.", lit:"Me-at is throat-pain-PART and fever-PART.", nf:"Oireet ovat partitiivissa: kipua, kuumetta.", ne:"Symptoms are partitive after on: kipua, kuumetta."},
+    {f:"Kuinka kauan oireita on ollut?", e:"How long have you had the symptoms?", pu:"Kuinka kauan oireita on ollu?", lit:"How long symptoms-PART has been?", nf:"Perfekti, koska tilanne jatkuu yhä. Oireita on monikon partitiivi.", ne:"Perfect tense, because it is still going on. Oireita is plural partitive."},
     {f:"perussairaus", e:"a chronic underlying condition"},
-    {f:"Varataan sinulle aika.", e:"Let's book you an appointment."},
+    {f:"Varataan sinulle aika.", e:"Let's book you an appointment.", pu:"Varataan sulle aika.", lit:"Book-PASS you-for time.", nf:"Passiivi kehotuksena: varataan = tehdään niin.", ne:"The passive as a suggestion: varataan means let's book."},
     {f:"sairauslomatodistus", e:"sick leave certificate"},
     {f:"omailmoitus", e:"self-reporting of a short illness, without a certificate"},
     {f:"asiakasmaksu", e:"the client fee charged for a visit"},
@@ -9265,7 +9268,7 @@ const SITUATIONS = [
     {w:"B", r:"Sinä", f:"Selvä. Olen kiinnostunut. Miten haen tätä asuntoa?", e:"Right. I'm interested. How do I apply for it?", pu:"Selvä. Mä oon kiinnostunu. Miten mä haen tätä asuntoo?"}
   ],
   key:[
-    {f:"Kuuluuko vuokraan vesi ja sähkö?", e:"Does the rent include water and electricity?"},
+    {f:"Kuuluuko vuokraan vesi ja sähkö?", e:"Does the rent include water and electricity?", pu:"Kuuluuks vuokraan vesi ja sähkö?", lit:"Belongs-Q rent-into water and electricity?", nf:"Kuulua johonkin: illatiivi.", ne:"Kuulua + illative: to be included in."},
     {f:"vakuus", e:"security deposit"},
     {f:"irtisanomisaika", e:"notice period"},
     {f:"taloyhtiö", e:"the housing company that owns the building"},
@@ -9305,7 +9308,7 @@ const SITUATIONS = [
     {f:"pyykkitupa", e:"the shared laundry room"},
     {f:"varauslista", e:"the booking list"},
     {f:"järjestyssäännöt", e:"the rules of order of the building"},
-    {f:"Hiljaisuus alkaa kello kymmenen.", e:"Quiet hours start at ten."},
+    {f:"Hiljaisuus alkaa kello kymmenen.", e:"Quiet hours start at ten.", lit:"Silence begins clock ten.", nf:"Kellonaika: kello + luku. Myös kymmeneltä.", ne:"Clock time is kello + number. You can also say kymmeneltä (at ten)."},
     {f:"isännöitsijä", e:"the property manager — your actual contact, not the landlord"},
     {f:"huomautus", e:"a formal written warning to a resident"},
     {f:"yhtiökokous", e:"the annual general meeting of the housing company"}
@@ -9374,12 +9377,12 @@ const SITUATIONS = [
     {w:"B", r:"Sinä", f:"Ajattelin noin neljäätuhatta kuussa, mutta se riippuu kokonaisuudesta. Mikä on teidän haarukkanne?", e:"I was thinking around four thousand a month, but it depends on the whole package. What's your range?", pu:"Mä ajattelin noin neljäätuhatta kuussa, mut se riippuu kokonaisuudesta. Mikä on teiän haarukka?"}
   ],
   key:[
-    {f:"Kerro vähän itsestäsi.", e:"Tell us a little about yourself."},
-    {f:"Mitkä ovat vahvuutesi?", e:"What are your strengths?"},
-    {f:"Olen työskennellyt... parissa.", e:"I have worked in the field of..."},
+    {f:"Kerro vähän itsestäsi.", e:"Tell us a little about yourself.", pu:"Kerro vähän ittestäs.", lit:"Tell little self-from-your.", nf:"Imperatiivi kerro. Itsestäsi = itse + elatiivi + -si.", ne:"Imperative kerro. Itsestäsi is itse + elative + -si (your)."},
+    {f:"Mitkä ovat vahvuutesi?", e:"What are your strengths?", lit:"Which are strengths-your?", nf:"Omistusliite -si: vahvuutesi = sinun vahvuutesi.", ne:"The possessive suffix -si: vahvuutesi means your strengths."},
+    {f:"Olen työskennellyt... parissa.", e:"I have worked in the field of...", pu:"Mä oon työskennelly... parissa.", lit:"Have-I worked... among-in.", nf:"Perfekti. Jonkin parissa = jonkin alalla.", ne:"Perfect tense. Jonkin parissa means in the field of something."},
     {f:"palkkatoive", e:"salary expectation"},
     {f:"palkkahaarukka", e:"salary range"},
-    {f:"Saanko kysyä...?", e:"May I ask...?"},
+    {f:"Saanko kysyä...?", e:"May I ask...?", pu:"Saanks mä kysyy...?", lit:"Get-I-Q ask...?", nf:"Saada + infinitiivi = olla lupa.", ne:"Saada + infinitive means may."},
     {f:"hybridityö", e:"hybrid working"},
     {f:"koeaika", e:"probationary period — normally up to six months"}
   ],
@@ -9411,14 +9414,14 @@ const SITUATIONS = [
     {w:"B", r:"Sinä", f:"Mennään, kiitos!", e:"Let's go, thanks!"}
   ],
   key:[
-    {f:"Tänään on minun ensimmäinen päiväni.", e:"Today is my first day."},
-    {f:"Mistä sinä olet kotoisin?", e:"Where are you from?"},
+    {f:"Tänään on minun ensimmäinen päiväni.", e:"Today is my first day.", pu:"Tänään on mun ensimmäinen päivä.", lit:"Today is my first day-my.", nf:"Kirjakielessä minun + -ni. Puhekielessä mun päivä ilman liitettä.", ne:"Written Finnish marks possession twice: minun + -ni. Speech says mun päivä."},
+    {f:"Mistä sinä olet kotoisin?", e:"Where are you from?", pu:"Mistä sä oot kotosin?", lit:"Where-from you are from-home?", nf:"Kotoisin + elatiivi: mistä, Intiasta.", ne:"Kotoisin goes with the elative: mistä, Intiasta."},
     {f:"työpiste", e:"work station, desk"},
     {f:"kahvitauko", e:"the coffee break"},
     {f:"neukkari", e:"meeting room — slang for neuvotteluhuone"},
-    {f:"Mennäänkö kahville?", e:"Shall we go for a coffee?"},
+    {f:"Mennäänkö kahville?", e:"Shall we go for a coffee?", pu:"Mennäänks kahville?", lit:"Go-PASS-Q coffee-to?", nf:"Passiivi ja -ko: ehdotus.", ne:"Passive plus -ko: shall we?"},
     {f:"läppäri", e:"laptop"},
-    {f:"Jos tarvitset jotain, kysy minulta.", e:"If you need anything, ask me."}
+    {f:"Jos tarvitset jotain, kysy minulta.", e:"If you need anything, ask me.", pu:"Jos sä tarviit jotain, kysy multa.", lit:"If need-you something-PART, ask me-from.", nf:"Kysyä joltakulta: ablatiivi.", ne:"Kysyä takes the ablative of the person: kysy minulta."}
   ],
   nf:"Työpaikalla sinutellaan kaikkia. Kahvitauko ei ole vapaaehtoinen sosiaalinen hetki, vaan osa työtä.",
   ne:"Everyone is on first-name terms and sinä from the first minute, including the managing director; teitittely at work would sound like a joke, and is reserved for customers, officials and much older strangers. The coffee break is the item to take seriously: it is where the team's real information moves, where you hear about the project that is in trouble and the job that is opening, and turning it down repeatedly reads as not wanting to be part of the team. Learn the workplace slang early — neukkari for neuvotteluhuone, läppäri for laptop, duuni for work, palkkapäivä for payday, etäpäivä for a remote day. Meetings start on the minute: arriving at 10:01 for a ten o'clock meeting is noticed, and being three minutes early is the normal margin. And the joke about nobody sitting in Pena's seat is not a joke — an open-plan office with no assigned desks still has invisible assigned desks."
@@ -9448,7 +9451,7 @@ const SITUATIONS = [
     {w:"B", r:"Sinä", f:"Selvä. Paljonko tili ja kortti maksavat kuukaudessa?", e:"I see. How much do the account and the card cost per month?", pu:"Selvä. Paljon tili ja kortti maksaa kuussa?"}
   ],
   key:[
-    {f:"Haluaisin avata tilin.", e:"I'd like to open an account."},
+    {f:"Haluaisin avata tilin.", e:"I'd like to open an account.", pu:"Mä haluaisin avata tilin.", lit:"Want-would-I open account-ACC.", nf:"Konditionaali tekee toiveesta kohteliaan.", ne:"The conditional makes the wish polite: I'd like to."},
     {f:"henkilötunnus", e:"Finnish personal identity code"},
     {f:"oleskelulupakortti", e:"residence permit card"},
     {f:"verkkopankkitunnukset", e:"online banking credentials"},
@@ -9527,7 +9530,7 @@ const SITUATIONS = [
     {f:"väestötietojärjestelmä", e:"the population information system"},
     {f:"vakinainen osoite", e:"permanent address"},
     {f:"väliaikainen osoite", e:"temporary address"},
-    {f:"Osoite on päivittynyt.", e:"The address has been updated."},
+    {f:"Osoite on päivittynyt.", e:"The address has been updated.", pu:"Osoite on päivittyny.", lit:"Address has updated-itself.", nf:"Päivittyä = tulla päivitetyksi. Perfekti.", ne:"Päivittyä means to get updated, unlike päivittää (to update something). Perfect tense."},
     {f:"Suomi.fi", e:"the national portal where you can see your own registered data"}
   ],
   nf:"Muuttoilmoitus on tehtävä viikon kuluessa muutosta. Se on maksuton, ja yksi ilmoitus menee sekä DVV:lle että Postille.",
@@ -9565,7 +9568,7 @@ const SITUATIONS = [
     {f:"lukea kortti lukijaan", e:"to tap the card on the reader"},
     {f:"kertalippu", e:"single ticket"},
     {f:"tarkastusmaksu", e:"penalty fare"},
-    {f:"Lipun pitää olla voimassa.", e:"The ticket has to be valid."}
+    {f:"Lipun pitää olla voimassa.", e:"The ticket has to be valid.", lit:"Ticket-GEN must be in-force.", nf:"Pitää-rakenteessa subjekti on genetiivissä: lipun.", ne:"With pitää (must) the subject is genitive: lipun."}
   ],
   nf:"HSL-alue on jaettu vyöhykkeisiin. Lippu kattaa aina vähintään kaksi vyöhykettä — pelkän D-vyöhykkeen liput poistuivat myynnistä kesäkuussa 2026, joten D-vyöhykkeelle tarvitset vähintään CD- tai DE-lipun.",
   ne:"The HSL area runs in zones outward from central Helsinki: A is the Helsinki centre, B the rest of inner Helsinki plus eastern Espoo and Vantaa (Tapiola, Leppävaara), C reaches western and northern Espoo (Espoon keskus, Espoonlahti) and the airport, and D the outer municipalities. A zone E covering Järvenpää and northern Tuusula was added in June 2026. There are no single-zone tickets — the cheapest ticket always names two zones (AB, BC, CD) — so from Espoon keskus into Helsinki you need ABC. The trap is direction, not distance: an AB ticket becomes worthless the moment the bus crosses into C, and the boundary does not care that you only travelled two stops. Buy before you board; on a metro, tram or commuter train there is no driver to sell you anything. Ticket inspectors work in plain clothes at least as often as in uniform, they board in groups and block both doors, and in 2026 the penalty fare is 100 euros plus the price of a single ticket. Not knowing is not a defence, and the fine is written against your ID, so it follows you."
@@ -9598,7 +9601,7 @@ const SITUATIONS = [
     {f:"löyly", e:"the steam from water thrown on the stove — and the sensation of it"},
     {f:"heittää löylyä", e:"to throw water on the stove"},
     {f:"kiuas", e:"the sauna stove"},
-    {f:"Saako heittää lisää?", e:"May I throw more water on? — always ask first"},
+    {f:"Saako heittää lisää?", e:"May I throw more water on? — always ask first", pu:"Saaks heittää lisää?", lit:"Gets-Q throw more-PART?", nf:"Saa + infinitiivi ilman subjektia: onko lupa.", ne:"Saa + infinitive with no subject: is it all right to?"},
     {f:"vihta / vasta", e:"birch whisk — vihta in the west, vasta in the east"},
     {f:"avanto", e:"a hole cut in the ice for swimming"},
     {f:"käydä jäähtymässä", e:"to go and cool off"},
@@ -9632,14 +9635,14 @@ const SITUATIONS = [
     {w:"B", r:"Sinä", f:"Kiitos. Ja voinko hakea hyvitystä katkoksesta?", e:"Thank you. And can I claim a refund for the outage?", pu:"Kiitos. Ja voinks mä hakea hyvitystä katkoksesta?"}
   ],
   key:[
-    {f:"Petri puhelimessa.", e:"Petri speaking. — the standard way Finns answer a work phone"},
+    {f:"Petri puhelimessa.", e:"Petri speaking. — the standard way Finns answer a work phone", lit:"Petri phone-in.", nf:"Inessiivi: olen puhelimessa = puhun puhelimeen.", ne:"The inessive: in the phone means speaking."},
     {f:"tunnistautuminen", e:"identification"},
     {f:"asiakasnumero", e:"customer number"},
-    {f:"Odotatko hetken?", e:"Will you hold for a moment?"},
-    {f:"Kiitos odotuksesta.", e:"Thank you for waiting."},
+    {f:"Odotatko hetken?", e:"Will you hold for a moment?", pu:"Odotatsä hetken?", lit:"Wait-you-Q moment-ACC?", nf:"Hetken kertoo keston: yhden hetken ajan.", ne:"Hetken gives the duration: for a moment."},
+    {f:"Kiitos odotuksesta.", e:"Thank you for waiting.", lit:"Thanks waiting-from.", nf:"Kiitos + elatiivi: kiitos jostakin.", ne:"Kiitos + elative: thanks for something."},
     {f:"tapausnumero", e:"case or reference number"},
     {f:"hyvitys", e:"a refund or credit for a service failure"},
-    {f:"Kuulemiin.", e:"Goodbye — on the phone, formal."}
+    {f:"Kuulemiin.", e:"Goodbye — on the phone, formal.", lit:"Hearing-into.", nf:"Kuin näkemiin, mutta puhelimessa.", ne:"Like näkemiin (until seeing), but on the phone: until hearing."}
   ],
   nf:"Suomalainen vastaa työpuhelimeen sanomalla organisaation ja oman nimensä. Pyydä aina tapausnumero ennen kuin lopetat.",
   ne:"Finns answer a work phone with the organisation and then their own name — Asiakaspalvelu, Petri puhelimessa — and you are expected to do the same when you call: your full name first, then the matter, in one short sentence. There is no warm-up. Being put on hold is announced (odotatko hetken) and you answer joo; silence on the line after that is not a dropped call. Always ask for a case or reference number before you hang up — tapausnumero or asiakasnumero with a company, diaarinumero with an authority. Finnish customer service is genuinely good at following a number and genuinely poor at reconstructing an undocumented conversation, and the number is what turns your call into something with a history. End with kuulemiin in a formal call or moi moi with anyone you are on first-name terms with; kiitos ja hei works everywhere. One practical trick: spelling your name aloud is normal and Finns use first names as the spelling alphabet — Aarne, Bertta, Celsius, Daavid, Eemeli — rather than the international one, so it is worth learning the few letters your own name needs."
@@ -10675,8 +10678,8 @@ function lang(l) { return S.lang === "both" ? '<span class="lang">' + l + "</spa
 function bi(f, e, cf, ce) {
   const L = S.lang;
   let o = "";
-  if (L !== "en" && f) o += '<div class="' + (cf || "f") + '">' + lang("FI") + moText(f) + "</div>";
-  if (L !== "fi" && e) o += '<div class="' + (ce || "e") + ' sep">' + lang("EN") + moText(e) + "</div>";
+  if (L !== "en" && f) o += '<div class="' + (cf || "f") + '" lang="fi">' + lang("FI") + moText(f) + "</div>";
+  if (L !== "fi" && e) o += '<div class="' + (ce || "e") + ' sep" lang="en">' + lang("EN") + moText(e) + "</div>";
   return o;
 }
 function pick(f, e) { return S.lang === "fi" ? (f || e) : S.lang === "en" ? (e || f) : (e || f); }
@@ -11752,7 +11755,7 @@ function finSym(s) {
       (S.lang === "both" ? '<div class="finsym-ce">' + esc(s.ce) + "</div>" : "") +
     "</div>" + (y ? '<span class="tag">' + esc(y) + "</span>" : "") + "</div>" +
     (s.id === "flag" ? finFlag() : "") +
-    '<div class="row finsym-n"><span class="h-fi">' + esc(s.fi) + "</span>" + spk(s.fi, "") + "</div>" +
+    '<div class="row finsym-n"><span class="h-fi" lang="fi">' + esc(s.fi) + "</span>" + spk(s.fi, "") + "</div>" +
     (S.lang !== "fi" && s.en !== s.fi ? '<div class="finsym-en">' + esc(s.en) + "</div>" : "") +
     '<div class="fintxt">' + bi(s.f, s.e) + "</div>" +
   "</div>";
@@ -11784,7 +11787,7 @@ function vFinland() {
     '<div class="fingrid">' + F.symbols.map(finSym).join("") + "</div>" +
     '<div class="blk"><div class="cap"><b>' + esc(S.lang === "en" ? "The people behind the symbols" : "Kansalliset merkkihenkilöt") + "</b>" +
       (S.lang === "both" ? " <span>· The people behind the symbols</span>" : "") + "</div>" +
-      '<div class="finpeople">' + F.people.map(p => '<div class="finperson"><b>' + esc(p.fi) + "</b><span>" + esc(L2(p.f, p.e)) + "</span></div>").join("") + "</div></div>";
+      '<div class="finpeople">' + F.people.map(p => '<div class="finperson"><b lang="fi">' + esc(p.fi) + "</b><span>" + esc(L2(p.f, p.e)) + "</span></div>").join("") + "</div></div>";
 
   const facts = head(1) +
     '<div class="finstats">' + F.facts.map(x =>
@@ -11899,7 +11902,7 @@ function shell() {
       '<div class="rail-brand">' + logo() +
         '<div><div class="brand-t">SuomiPolku<span class="ver">v2</span></div>' +
         '<div class="brand-s">Opi suomea</div></div></div>' +
-      '<nav class="rail-nav">' + nav + "</nav>" +
+      '<nav class="rail-nav" aria-label="' + esc(pick("Osiot", "Sections")) + '">' + nav + "</nav>" +
       '<div class="rail-foot">' +
         '<button class="icb" data-act="theme" title="Vaihda teema / Toggle theme">' +
           (document.documentElement.getAttribute("data-theme") === "dark" ? ic("sun") : ic("moon")) + "</button>" +
@@ -11909,8 +11912,8 @@ function shell() {
     "</aside>" +
     '<div class="main">' +
       '<header class="topbar">' +
-        '<button class="burger" data-act="rail">' + ic("menu") + "</button>" +
-        '<div class="search"><label class="sr-only" for="q"></label>' + ic("search") +
+        '<button class="burger" data-act="rail" aria-controls="rail" aria-expanded="false" aria-label="' + esc(pick("Valikko", "Menu")) + '">' + ic("menu") + "</button>" +
+        '<div class="search"><label class="sr-only" for="q">' + esc(pick("Haku", "Search")) + "</label>" + ic("search") +
           '<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="' +
           esc(pick("Hae sääntöä, sanaa tai fraasia…", "Search a rule, a word, a phrase…")) + '">' +
           '<kbd>/</kbd><div class="sres" id="sres" hidden></div></div>' +
@@ -11921,7 +11924,7 @@ function shell() {
       siteFooter() +
     "</div>" +
   "</div>" +
-  '<nav class="tabbar">' + tabs + "</nav>";
+  '<nav class="tabbar" aria-label="' + esc(pick("Pikavalikko", "Quick menu")) + '">' + tabs + "</nav>";
 }
 function siteFooter() {
   return '<footer class="foot">' +
@@ -12413,9 +12416,9 @@ function vVocab() {
     const k = kVocab(v), m = maturity(k);
     return '<button class="vc" data-act="vword" data-w="' + esc(v.fi) + '">' +
       (v.t === "verb" ? '<span class="vcorner">' + vtag(v.fi) + "</span>" : "") +
-      '<div class="f">' + esc(v.fi) + "</div>" +
+      '<div class="f" lang="fi">' + esc(v.fi) + "</div>" +
       '<div class="e">' + esc(v.en) + "</div>" +
-      '<div class="x">' + esc(v.exf) + "</div>" +
+      '<div class="x" lang="fi">' + esc(v.exf) + "</div>" +
       (m > 0 ? '<div style="position:absolute;left:0;bottom:0;height:3px;width:' + (m * 100).toFixed(0) +
         '%;background:var(--aurora);border-radius:0 3px 0 0"></div>' : "") +
       "</button>";
@@ -12543,7 +12546,7 @@ function wordCard(v) {
   const rel = VOCAB.filter(x => x.t === v.t && x.fi !== v.fi).slice(0, 6);
   return '<div class="card pad mt2">' +
     '<div class="row"><div style="flex:1">' +
-      '<div class="h-fi" style="font-size:32px">' + esc(v.fi) + "</div>" +
+      '<div class="h-fi" style="font-size:32px" lang="fi">' + esc(v.fi) + "</div>" +
       '<div class="muted" style="font-size:16px">' + esc(v.en) + "</div></div>" +
       spk(bareFi(v.fi), "") +
       '<button class="icb' + (S.starred[k] ? " on" : "") + '" data-act="star" data-k="' + esc(k) + '" title="Tähti / Star">' + ic("star") + "</button>" +
@@ -13186,7 +13189,7 @@ function vSentences() {
         esc(pick("Englannista suomeksi, sana sanalta arvioituna.", "English to Finnish, graded word by word.")) + "</p></button>" +
     "</div>" +
     '<div class="rows mt2">' + deck.slice(0, 120).map(s =>
-      '<div class="rw"><span class="t"><b>' + esc(s.fi) + "</b><span>" + esc(s.en) + "</span></span>" +
+      '<div class="rw"><span class="t"><b lang="fi">' + esc(s.fi) + "</b><span>" + esc(s.en) + "</span></span>" +
       spk(s.fi, "") + "</div>").join("") + "</div>" +
   "</div>";
 }
@@ -13228,11 +13231,11 @@ function vPhrases() {
     '<div class="mt" style="display:grid;gap:11px">' + deck.slice(0, 160).map(p =>
       '<div class="card pad" id="ph-' + esc(p.id) + '" style="padding:16px 18px;scroll-margin:110px 0 90px">' +
         '<div class="row" style="align-items:flex-start">' +
-          '<div style="flex:1"><div style="font-weight:650;font-size:17px">' + esc(p.fi) + "</div>" +
+          '<div style="flex:1"><div style="font-weight:650;font-size:17px" lang="fi">' + esc(p.fi) + "</div>" +
           '<div class="muted" style="font-size:14.5px;margin-top:2px">' + esc(p.en) + "</div></div>" +
           spk(p.fi, "") + "</div>" +
         '<div class="row wrap2" style="margin-top:10px;gap:14px">' +
-          '<div class="small" style="color:var(--cloud);font-family:var(--fm)">' + ic("mic") + " " + esc(p.pu) + "</div>" +
+          '<div class="small" style="color:var(--cloud);font-family:var(--fm)" lang="fi">' + ic("mic") + " " + esc(p.pu) + "</div>" +
           '<div class="small muted" style="font-style:italic">' + esc(p.lit) + "</div>" +
         "</div>" +
         '<div class="small" style="margin-top:9px;color:var(--ink2);border-top:1px solid var(--line2);padding-top:9px">' + esc(p.note) + "</div>" +
@@ -13390,8 +13393,13 @@ function vSituation(id) {
     '<div class="dlg' + (live && DLG.state === "playing" ? " live" : "") + '">' + turns + "</div>" +
     '<div class="card pad mt3"><div class="eyebrow">' + esc(pick("Avainfraasit", "Phrases to keep")) + "</div>" +
       '<div class="exs mt" style="border:0;padding:0">' + (s.key || []).map(k =>
-        '<div class="ex-i"><div class="f">' + lang("FI") + esc(k.f) + spk(k.f, "") + "</div>" +
-        (S.lang !== "fi" ? '<div class="e sep">' + lang("EN") + esc(k.e) + "</div>" : "") + "</div>").join("") + "</div></div>" +
+        '<div class="ex-i"><div class="f" lang="fi">' + lang("FI") + esc(k.f) + spk(k.f, "") + "</div>" +
+        (S.lang !== "fi" ? '<div class="e sep" lang="en">' + lang("EN") + esc(k.e) + "</div>" : "") +
+        (k.pu || k.lit ? '<div class="row wrap2 kl5">' +
+          (k.pu ? '<div class="small" style="color:var(--cloud);font-family:var(--fm)" lang="fi" title="' + esc(pick("Puhekieli", "Spoken Finnish")) + '">' + ic("mic") + " " + esc(k.pu) + "</div>" : "") +
+          (k.lit ? '<div class="small muted" style="font-style:italic" title="' + esc(pick("Sana sanalta", "Word by word")) + '">' + esc(k.lit) + "</div>" : "") + "</div>" : "") +
+        (k.nf || k.ne ? '<div class="small kl5n">' + esc(pick(k.nf, k.ne)) + "</div>" : "") +
+        "</div>").join("") + "</div></div>" +
     '<div class="box tip mt2"><div class="lbl">' + ic("compass") + " " + esc(pick("Näin se menee Suomessa", "How it actually works here")) + "</div>" +
       bi(s.nf, s.ne) + "</div>" +
   "</div>";
@@ -13833,7 +13841,7 @@ function vtag(word, big) {
   /* a span, not a button: these sit inside the vocabulary cards, which are
      themselves buttons, and a nested button is dropped by the parser */
   return '<span class="tag vt' + (t.irr ? " irr" : "") + (big ? " big" : "") +
-    '" role="link" data-go="inflect?w=' + encodeURIComponent(word) + '" title="' + esc(title) + '">' +
+    '" role="link" tabindex="0" data-go="inflect?w=' + encodeURIComponent(word) + '" title="' + esc(title) + '">' +
     label + (t.irr ? "<i>*</i>" : "") + "</span>";
 }
 function vtLabel(word) {
@@ -14291,11 +14299,11 @@ function iCaseTable(T, pre, hits, top) {
 function iTypeTag(e, kind) {
   if (kind === "v") {
     const lab = pick("Verbityyppi " + e.vt, "Verb type " + e.vt) + (e.irr ? " · " + pick("epäsäännöllinen", "irregular") : "");
-    return '<span class="tag vt big' + (e.irr ? " irr" : "") + '" role="link" data-go="inflect?t=' + esc(e.ty) +
+    return '<span class="tag vt big' + (e.irr ? " irr" : "") + '" role="link" tabindex="0" data-go="inflect?t=' + esc(e.ty) +
       '" title="' + esc(lab) + '">V' + e.vt + (e.irr ? "<i>*</i>" : "") + "</span>";
   }
   const t = e.ty && NOM_TYPES.find(x => x.id === e.ty);
-  return t ? '<span class="tag" role="link" data-go="inflect?t=' + esc(t.id) + '">' + esc(pick("Malli: ", "Pattern: ")) +
+  return t ? '<span class="tag" role="link" tabindex="0" data-go="inflect?t=' + esc(t.id) + '">' + esc(pick("Malli: ", "Pattern: ")) +
     esc(t.model) + "</span>" : "";
 }
 function iGradTag(e, kind) {
@@ -15187,7 +15195,7 @@ function runFlip(q) {
         '<div class="face bk"><div class="w" style="font-size:26px">' + esc(q.back) + "</div>" +
           (q.alt || []).map(t => '<div class="alt">' + esc(t) + "</div>").join("") +
           (q.note ? '<div class="tag vt" style="margin-top:8px">' + esc(q.note) + "</div>" : "") +
-          (q.exf ? '<div class="exf">' + esc(q.exf) + "</div>" : "") +
+          (q.exf ? '<div class="exf" lang="fi">' + esc(q.exf) + "</div>" : "") +
           (q.exe ? '<div class="exe">' + esc(q.exe) + "</div>" : "") +
           '<div class="sub">' + esc(pick("Napauta kääntääksesi takaisin", "Tap to flip back")) + " · <kbd>Space</kbd></div></div>" +
       "</div></div>" +
@@ -15352,6 +15360,7 @@ function view() {
 
 let _shellSig = "";
 function render() {
+  document.documentElement.lang = S.lang === "fi" ? "fi" : "en";
   const sig = ROUTE.path + "|" + S.lang + "|" + document.documentElement.getAttribute("data-theme") + "|" + progress().dueAll;
   if (sig !== _shellSig) {
     const keep = $("#q") ? $("#q").value : "";
@@ -15366,10 +15375,14 @@ function render() {
   if (!v) return;
   v.innerHTML = view();
   const r = $("#rail"); if (r) r.classList.remove("open");
+  const bg = $(".burger"); if (bg) bg.setAttribute("aria-expanded", "false");
   const sc = $(".scrim"); if (sc) sc.remove();
   postRender();
 }
 function postRender() {
+  let nT = 0;
+  $$(".tbl-w").forEach(t => { if (t.scrollWidth > t.clientWidth + 1) { nT++; t.tabIndex = 0; t.setAttribute("role", "region");
+    t.setAttribute("aria-label", pick("Taulukko " + nT + ", vieritä sivuttain", "Table " + nT + ", scroll sideways")); } });
   if (ROUTE.path === "run" || ROUTE.path === "review" || ROUTE.path === "drill") {
     const q = sessionQ();
     let typing = false;
@@ -15475,9 +15488,11 @@ document.addEventListener("click", e => {
   if (act === "lang") { S.lang = a.dataset.v; save(); _shellSig = ""; render(); return; }
   if (act === "rail") {
     const r = $("#rail"); r.classList.toggle("open");
+    a.setAttribute("aria-expanded", r.classList.contains("open") ? "true" : "false");
     if (r.classList.contains("open")) {
       const s = document.createElement("div"); s.className = "scrim";
-      s.onclick = () => { r.classList.remove("open"); s.remove(); };
+      s.onclick = () => { r.classList.remove("open"); s.remove(); a.setAttribute("aria-expanded", "false"); };
+      const first = r.querySelector(".nav-i"); if (first) setTimeout(() => first.focus(), 30);
       document.body.appendChild(s);
     } else { const s = $(".scrim"); if (s) s.remove(); }
     return;
@@ -15616,9 +15631,11 @@ document.addEventListener("keydown", e => {
   const altGr = e.getModifierState && e.getModifierState("AltGraph");
   if (!typing && xwOn() && (altGr || (!e.ctrlKey && !e.metaKey && !e.altKey)) && xwKey(e)) { e.preventDefault(); return; }
 
+  if (e.key === "Enter" && e.target.matches && e.target.matches('[role="link"][data-go]')) { e.preventDefault(); e.target.click(); return; }
   if (e.key === "/" && !typing) { e.preventDefault(); const q = $("#q"); if (q) q.focus(); return; }
   if (e.key === "Escape") {
     const r = $("#sres"); if (r && !r.hidden) { r.hidden = true; return; }
+    const rl = $("#rail.open"); if (rl) { const b = $(".burger"); if (b) { b.click(); b.focus(); } return; }
     const q = $("#q"); if (q && document.activeElement === q) { q.blur(); return; }
   }
   if (typing && e.target.id === "q") {
