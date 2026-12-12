@@ -48,7 +48,7 @@ const spk = text => `<button class="mini-spk" data-say="${esc(text)}" aria-label
 
 /* ---------- storage ---------- */
 const STORE_KEY = "taival.v1";
-const DEFAULTS = { v: 1, cards: {}, log: {}, read: {}, passed: {}, settings: { retention: 0.9, newPerDay: 10, minutes: 15, theme: "dark", gloss: "all", rate: 0.95, voice: "", voiceGender: "female", hideBar: true }, start: "", onboarded: false, created: Date.now() };
+const DEFAULTS = { v: 1, cards: {}, log: {}, read: {}, passed: {}, settings: { bgAnim: true, retention: 0.9, newPerDay: 10, minutes: 15, theme: "dark", gloss: "all", rate: 0.95, voice: "", voiceGender: "female", hideBar: true }, start: "", onboarded: false, created: Date.now() };
 let S;
 function load() {
   try { S = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { S = null; }
@@ -273,6 +273,58 @@ function guessLemma(stem) {
   return out;
 }
 /* analyse one word: {word, parts:[{t,k,label}], hits:[...], guess:bool} */
+/* ---------- vartalot · stems ----------
+   Every Finnish ending attaches to a stem, not to the dictionary form. stemsOf() reads a word's stems off its
+   own inflection table, so they are always consistent with the forms the app shows. */
+const VFIRST = v => String(Array.isArray(v) ? v[0] : v || "").split(",")[0].trim();
+const cut = (f, rx) => { f = VFIRST(f); const m = f.match(rx); return m ? f.slice(0, -m[0].length) : ""; };
+function inflEntry(lemma) {
+  const I = C.inflection, l = String(lemma || "").toLowerCase();
+  const n = I.nouns.find(x => x.w.toLowerCase() === l) || I.adjectives.find(x => x.w.toLowerCase() === l);
+  if (n) return [n, "nominal"];
+  const v = I.verbs.find(x => x.w.toLowerCase() === l);
+  return v ? [v, "verb"] : [null, ""];
+}
+function stemsOf(lemma) {
+  const [x, kind] = inflEntry(lemma); if (!x) return [];
+  const out = [], add = (st, fi, en, eg, why) => { if (st && st.length > 1 && !out.some(o => o.st === st)) out.push({ st, fi, en, eg: VFIRST(eg), why }); };
+  if (kind === "nominal" && x.sg) {
+    const strong = cut(x.sg.ess, /n[aä]$/), weak = cut(x.sg.gen, /n$/);
+    const cons = cut(x.sg.par, /t[aä]$/), plw = cut(x.pl && x.pl.ine, /ss[aä]$/);
+    if (strong && weak && strong !== weak) {
+      add(weak, "heikko vartalo", "weak stem", x.sg.gen, "most case endings: -n, -ssa, -sta, -lla, -lta, -lle, -ksi");
+      add(strong, "vahva vartalo", "strong stem", x.sg.ess, "-na, the illative and the plural partitive");
+    } else add(weak || strong, "vokaalivartalo", "vowel stem", x.sg.gen, "almost every ending");
+    if (cons && /[^aeiouyäö]$/.test(cons) && cons !== weak && cons !== strong) add(cons, "konsonanttivartalo", "consonant stem", x.sg.par, "the partitive -ta/-tä and the plural genitive -ten");
+    if (plw) add(plw, "monikon vartalo", "plural stem", x.pl.ine, "plural case endings after -i-/-j-");
+  } else if (kind === "verb" && x.pres) {
+    const strong = cut(x.pres[5], /v[aä]t$/), weak = cut(x.pres[0], /n$/), past = cut(x.past && x.past[0], /n$/);
+    if (strong.length > 1 && weak && strong !== weak && strong.slice(0, 2) === weak.slice(0, 2)) {
+      add(weak, "heikko vartalo", "weak stem", x.pres[0], "minä, sinä, me, te and the negative");
+      add(strong, "vahva vartalo", "strong stem", x.pres[2], "hän and he");
+    } else add(weak || strong, "vartalo", "stem", x.pres[0], "every person ending");
+    if (past) add(past, "imperfektin vartalo", "past stem", x.past[0], "the past tense: -n, -t, –, -mme, -tte, -vat");
+    if (+x.vt === 3 && /(l[aä]|n[aä]|r[aä]|t[aä])$/.test(x.w)) add(x.w.slice(0, -2), "konsonanttivartalo", "consonant stem", x.nut && x.nut[0], "the infinitive, the passive and -nut/-nyt");
+  }
+  return out;
+}
+// chips for word sheets, cards and feedback: "vartalo kaupa- · vahva kauppa-"
+function stemChips(lemma, opt = {}) {
+  const st = stemsOf(lemma); if (!st.length) return "";
+  const list = opt.max ? st.slice(0, opt.max) : st;
+  return `<span class="stems">${opt.label === false ? "" : `<span class="stems-l">vartalo</span>`}${list.map(o => `<span class="stem" title="${esc(o.fi + " · " + o.en + (o.why ? ": " + o.why : ""))}"><b>${esc(o.st)}-</b><i>${esc(o.fi.replace(" vartalo", "").replace("vartalo", "").trim() || "")}</i></span>`).join("")}</span>`;
+}
+// a full block: each stem, its name in Finnish and English, what attaches to it, and an example form
+function stemBlock(lemma, title = true) {
+  const st = stemsOf(lemma); if (!st.length) return "";
+  return `<div class="stemblk">${title ? `<div class="lbl">Vartalot · stems</div>` : ""}${st.map(o => `<div class="stemrow"><b class="stem-st">${esc(o.st)}-</b><div><div><span class="stem-fi">${esc(o.fi)}</span> <span class="dim">· ${esc(o.en)}</span></div><div class="muted" style="font-size:13px">${esc(o.why)} · e.g. <b>${esc(o.eg)}</b></div></div></div>`).join("")}<a class="stem-more" href="#" data-rule="g:vartalot">How stems work →</a></div>`;
+}
+// which stem a given form is built on
+function stemOfForm(form, lemma) {
+  const f = String(form || "").toLowerCase(); let best = null;
+  for (const o of stemsOf(lemma)) if (f.startsWith(o.st.toLowerCase()) && (!best || o.st.length > best.st.length)) best = o;
+  return best;
+}
 function analyze(raw) {
   const word = String(raw).toLowerCase().replace(/[^a-zåäöšž-]/g, "");
   const res = { word, parts: [{ t: word }], hits: [], guess: false, labels: [] };
@@ -282,6 +334,12 @@ function analyze(raw) {
     res.hits = exact;
     const h = exact.find(x => x.ending) || exact[0];
     if (h.ending && word.endsWith(h.ending) && h.ending.length < word.length) res.parts = [{ t: word.slice(0, -h.ending.length) }, { t: h.ending, k: h.k === "verb" ? "verb" : "case", label: h.label }];
+    // split on the real stem: vettä is vet + tä (consonant stem), not ve + ttä
+    if (res.parts.length === 2 && res.parts[1].k === "case") {
+      const st = stemOfForm(word, h.lemma), cur = res.parts[0].t;
+      if (st && st.st.length > cur.length && st.st.startsWith(cur) && st.st.length < word.length && /^[^aeiouyäö]+$/.test(st.st.slice(cur.length)))
+        res.parts = [{ t: st.st }, { t: word.slice(st.st.length), k: "case", label: res.parts[1].label }];
+    }
     return res;
   }
   // heuristic: peel clitic, possessive, case
@@ -457,6 +515,8 @@ function openWord(w) {
     ${a.parts.length > 1 ? `<div class="chips" style="margin-top:10px">${a.parts.filter(p => p.k).map(p => `<span class="tg ${({ case: "c", verb: "v", poss: "p", clit: "k" })[p.k]}">-${esc(p.t)} · ${esc((p.label || "").split(" · ")[0] || p.k)}</span>`).join("")}</div>` : ""}
     ${a.hits.length ? a.hits.slice(0, 3).map(h => `<div class="exr"><div><b>${esc(h.lemma)}</b><span>${esc(h.en || "")}${h.label ? " · " + esc(h.label) : ""}</span></div>${spk(h.lemma)}</div>`).join("") : `<p class="muted" style="margin-top:14px">This word isn't in the dictionary yet. Its parts are a best guess.</p>`}
     ${lx && lx.exf ? `<div class="lbl" style="margin-top:18px">Example</div><div class="exr"><div><b>${morphText(lx.exf, false)}</b><span>${esc(lx.exe || "")}</span></div>${spk(lx.exf)}</div>` : ""}
+    ${(() => { const o = hit && a.word !== String(lem).toLowerCase() ? stemOfForm(a.word, lem) : null; return o ? `<div class="note" style="margin-top:14px"><b>${esc(a.word)}</b> is built on the ${esc(o.en)} <b>${esc(o.st)}-</b> (${esc(o.fi)}).</div>` : ""; })()}
+    ${stemBlock(lem) ? `<div style="margin-top:18px">${stemBlock(lem)}</div>` : ""}
     ${forms.length ? `<div class="lbl" style="margin-top:18px">Key forms</div>${forms.map(([k, v]) => `<div class="fr"><span>${k}</span><b>${esc(v)}</b>${spk(v)}</div>`).join("")}` : ""}
     ${exs.map(p => `<div class="exr"><div><b>${morphText(p.fi, false)}</b><span>${esc(p.en)}</span></div>${spk(p.fi)}</div>`).join("")}
     <div class="row" style="margin-top:18px">${cid ? `<button class="btn pri" data-addcard="${esc(cid)}">${SRS.has(cid) ? icon("check") + " In review" : icon("plus") + " Add to review"}</button>` : ""}

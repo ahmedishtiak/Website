@@ -8,7 +8,7 @@
 const BK = {
   // block types → colour class (same colours as the rest of the app)
   cls: { stem: "", case: "c", verb: "v", poss: "p", clit: "k", mark: "sp" },
-  type: { stem: "stem", case: "case ending", verb: "verb ending", poss: "possessive", clit: "clitic", mark: "marker" },
+  type: { stem: "vartalo · stem", case: "case ending", verb: "verb ending", poss: "possessive", clit: "clitic", mark: "marker" },
   cases: {
     ine: { en: "in", gram: "inessive · in", e: ["ssa", "ssä"] },
     ela: { en: "out of", gram: "elative · out of, from", e: ["sta", "stä"] },
@@ -33,6 +33,12 @@ const bkGloss = en => String(en).replace(/^to /, "").replace(/\s*\(.*?\)\s*/g, "
 
 /* ---------- puzzle makers ---------- */
 // noun: case (+ plural) (+ possessive) (+ clitic)
+// name the stem the way the rest of the app does: "heikko vartalo · weak stem of kauppa"
+function bkStemG(stem, lemma) {
+  const o = (stemsOf(lemma) || []).find(x => x.st.toLowerCase() === String(stem).toLowerCase());
+  if (o) return `${o.fi} · ${o.en} of ${lemma}`;
+  return stem === lemma ? "the word itself" : `vartalo · stem of ${lemma}`;
+}
 function bkNoun(n, steps) {
   const cks = Object.keys(BK.cases), ck = bkPick(cks);
   const plural = steps >= 2 && Math.random() < 0.35;
@@ -42,7 +48,7 @@ function bkNoun(n, steps) {
   const end = BK.cases[ck].e.find(e => form.endsWith(e)); if (!end) return null;
   let stem = form.slice(0, -end.length), mark = "";
   if (plural) { if (!/[ij]$/.test(stem)) return null; mark = stem.slice(-1); stem = stem.slice(0, -1); }
-  const blocks = [{ t: stem, k: "stem", g: n.w === stem ? "the word" : `stem of ${n.w}` }];
+  const blocks = [{ t: stem, k: "stem", g: bkStemG(stem, n.w) }];
   if (mark) blocks.push({ t: mark, k: "mark", g: "plural" });
   blocks.push({ t: end, k: "case", g: BK.cases[ck].gram });
   // steps = blocks after the stem; plural and case already used some
@@ -82,7 +88,7 @@ function bkVerb(v, steps) {
     const pres = v.pres[pi]; if (!stem.endsWith("i") || stem.length < 3 || (Array.isArray(pres) ? pres[0] : pres) === form) return null;
     mark = "i"; stem = stem.slice(0, -1);
   }
-  const blocks = [{ t: stem, k: "stem", g: `stem of ${v.w}` }];
+  const blocks = [{ t: stem, k: "stem", g: bkStemG(stem, v.w) }];
   if (mark) blocks.push({ t: mark, k: "mark", g: "past tense" });
   blocks.push({ t: pend, k: "verb", g: who });
   let clit = null;
@@ -150,7 +156,7 @@ function bkDiagnose(p, built) {
   const want = p.blocks, out = [];
   // right blocks, wrong order
   if (built.map(b => b.t).sort().join() === want.map(b => b.t).sort().join())
-    return [[`You have the right blocks, but in the wrong order. Finnish builds a word in a fixed order: <b>stem → plural or past → case or person → possessive → clitic</b>.`, p.kind === "verb" ? BK_CH.pres : BK_CH.local]];
+    return [[`You have the right blocks, but in the wrong order. Finnish builds a word in a fixed order: <b>vartalo (stem) → plural or past → case or person → possessive → clitic</b>.`, p.kind === "verb" ? BK_CH.pres : BK_CH.local]];
   want.forEach((w, j) => {
     const b = built[j]; if (!b || b.t === w.t) return;
     const tag = x => `<b class="${x.k === "stem" ? "" : BK.cls[x.k]}">${x.k === "stem" ? "" : "-"}${esc(x.t)}</b>`;
@@ -158,7 +164,8 @@ function bkDiagnose(p, built) {
       const front = bkFront(p.blocks[0].t + (p.blocks[1] && p.blocks[1].k === "mark" ? p.blocks[1].t : ""));
       out.push([`<b>Vowel harmony.</b> <b>${esc(p.blocks[0].t)}</b> has ${front ? "front vowels (ä, ö, y)" : "back vowels (a, o, u)"}, so its endings use <b>${front ? "ä / ö" : "a / o"}</b>: ${tag(w)}, not ${tag(b)}.`, BK_CH.harmony]);
     } else if (w.k === "stem" && b.k === "stem") {
-      out.push([`<b>The stem changes.</b> In this form <b>${esc(p.lemma)}</b> becomes <b>${esc(w.t)}</b>${/[kpt]/.test(p.lemma) && w.t.length <= b.t.length + 1 ? " (consonant gradation: k, p and t weaken in many endings)" : ""}. <b>${esc(b.t)}</b> is the dictionary stem, not the one this ending attaches to.`, p.kind === "verb" ? BK_CH.pres : BK_CH.grad]);
+      const so = (stemsOf(p.lemma) || []).find(x => x.st === w.t);
+      out.push([`<b>The stem changes.</b> In this form <b>${esc(p.lemma)}</b> uses ${so ? `its ${esc(so.en)} (${esc(so.fi)}) ` : ""}<b>${esc(w.t)}-</b>${/[kpt]/.test(p.lemma) && w.t.length <= b.t.length + 1 ? " (consonant gradation: k, p and t weaken in many endings)" : ""}. <b>${esc(b.t)}</b> is the dictionary stem, not the one this ending attaches to.`, p.kind === "verb" ? BK_CH.pres : BK_CH.grad]);
     } else if (w.k === "mark" && b.t === "t") {
       out.push([`<b>Plural before a case ending is -i-, not -t.</b> -t marks the plural only in the basic form (talot); with an ending it's -i- (talo<b class="sp">i</b>ssa).`, BK_CH.plural]);
     } else if (w.k === "mark") {

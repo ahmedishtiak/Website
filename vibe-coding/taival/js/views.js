@@ -209,7 +209,7 @@ route(/^\/learn\/grammar\/([\w-]+)$/, id => {
 function wordCard(w) {
   const st = SRS.status("w:" + w.fi);
   return `<div class="tile wcard" data-word="${esc(w.fi)}" style="cursor:pointer"><div class="row between"><span class="st-dot ${st}" title="${st}"></span>${levelChip(w.lvl)}</div>
-    ${PICS[w.fi] ? picImg(w.fi, "wcpic") : `<span class="wcpic wcmono lv-${w.lvl}" aria-hidden="true">${esc(w.fi.charAt(0).toUpperCase())}</span>`}<div class="row between" style="flex-wrap:nowrap"><div class="w">${esc(w.fi)}</div>${spk(w.fi)}</div><div class="m">${esc(w.en)}</div>${w.exf ? `<div class="ex">${esc(w.exf)}</div>` : ""}</div>`;
+    ${PICS[w.fi] ? picImg(w.fi, "wcpic") : `<span class="wcpic wcmono lv-${w.lvl}" aria-hidden="true">${esc(w.fi.charAt(0).toUpperCase())}</span>`}<div class="row between" style="flex-wrap:nowrap"><div class="w">${esc(w.fi)}</div>${spk(w.fi)}</div><div class="m">${esc(w.en)}</div>${stemChips(w.fi, { max: 2 }) ? `<div class="wcstem">${stemChips(w.fi, { max: 2 })}</div>` : ""}${w.exf ? `<div class="ex">${esc(w.exf)}</div>` : ""}</div>`;
 }
 let wf = { lvl: "all", t: "all", q: "", st: "all", n: 60 };
 route(/^\/learn\/words(?:\/unit\/([\w.]+))?$/, uid => {
@@ -412,6 +412,7 @@ function inflHeader(x, kind) {
   const sib = siblings(x, kind).slice(0, 10);
   return `<div class="row between" style="margin:6px 0 14px;align-items:flex-end"><div class="row" style="gap:16px;flex-wrap:nowrap">${x.predicted ? "" : picImg(x.w, "ihpic")}<div><div class="fi-big">${esc(x.w)}</div><div class="muted" style="margin-top:4px">${esc(x.en || "")}</div></div></div><div class="row" style="gap:10px"><button class="btn sm" data-iextoggle aria-pressed="${localStorage.getItem("taival.iex") !== "off"}">${localStorage.getItem("taival.iex") === "off" ? "Show" : "Hide"} examples</button>${playBtn(x.w)}</div></div>
     <div class="chips" style="margin-bottom:12px"><span class="tg" style="color:${POS_COL[kind]}">${POS_NAME[kind]}</span><span class="tg">${esc(typeName(x, kind))}</span>${gradeText(x) ? `<span class="tg">Gradation ${esc(gradeText(x))}</span>` : `<span class="tg dim">No gradation</span>`}${x.lvl ? levelChip(x.lvl) : ""}${x.predicted ? `<span class="tg" style="color:var(--amber)">Predicted</span>` : ""}</div>
+    ${stemsOf(x.w).length ? `<div class="tile pad" style="margin-bottom:14px">${stemBlock(x.w)}</div>` : ""}
     <div class="tile pad" style="margin-bottom:14px"><div class="lbl">The rule for this type</div><p style="margin-top:6px">${esc(typeRule(x, kind))}${gradeText(x) ? ` Consonant gradation ${esc(gradeText(x))}: the strong form appears in open syllables, the weak one in closed syllables (${kind === "verb" ? esc(first(x.pres[2]) + " → " + first(x.pres[0])) : esc(first(x.sg.nom) + " → " + first(x.sg.gen))}).` : ""}</p>
       ${sib.length ? `<div class="lbl" style="margin-top:14px">Other words that follow this pattern</div><div class="chips" style="margin-top:8px">${sib.map(y => `<a class="rc" href="#/tools/inflect/${encodeURIComponent(y.w)}">${esc(y.w)}${y.gr ? ` <b>${esc(y.gr)}</b>` : ""}</a>`).join("")}</div>` : ""}</div>`;
 }
@@ -458,7 +459,8 @@ route(/^\/tools\/inflect(?:\/(.+))?$/, w => {
     ${body || inflBrowser()}`;
 });
 
-const xrayHTML = a => `<div class="xray-out">${a.parts.map(p => `<div class="morph"><b class="${p.k ? ({ case: "c", verb: "v", poss: "p", clit: "k" })[p.k] : ""}">${esc(p.t)}</b><span>${esc(p.k ? (p.label || p.k).split(" · ")[0] : "stem")}</span></div>`).join(`<div style="align-self:center;color:var(--ink3)">+</div>`)}</div>
+const xrayHTML = a => `<div class="xray-out">${a.parts.map(p => `<div class="morph"><b class="${p.k ? ({ case: "c", verb: "v", poss: "p", clit: "k" })[p.k] : ""}">${esc(p.t)}</b><span>${esc(p.k ? (p.label || p.k).split(" · ")[0] : "vartalo · stem")}</span></div>`).join(`<div style="align-self:center;color:var(--ink3)">+</div>`)}</div>
+  ${(() => { const h = a.hits[0]; if (!h || !stemsOf(h.lemma).length) return ""; const o = stemOfForm(a.word, h.lemma); return `<div class="tile pad" style="margin-top:14px">${o && a.word !== h.lemma.toLowerCase() ? `<p style="margin-bottom:10px"><b>${esc(a.word)}</b> uses the ${esc(o.en)} <b>${esc(o.st)}-</b> of <b>${esc(h.lemma)}</b>.</p>` : ""}${stemBlock(h.lemma)}</div>`; })()}
   <div style="margin-top:18px">${a.hits.length ? a.hits.slice(0, 4).map(h => `<div class="exr"><div><b>${esc(h.lemma)}</b><span>${esc(h.en || "")} · ${esc(h.label || "")}</span></div>${spk(h.lemma)}</div>`).join("") : `<p class="muted">Not in the dictionary. The split above is a best guess from the endings.</p>`}</div>
   ${a.guess ? `<p class="dim" style="font-size:13px;margin-top:10px">This analysis is a guess based on common endings. Words that happen to end like a case ending (kissa, Helsinki) can fool it.</p>` : ""}`;
 route(/^\/tools\/xray(?:\/(.+))?$/, w => {
@@ -603,6 +605,7 @@ route(/^\/me$/, () => {
       ${typeof audioOfflineHTML === "function" ? audioOfflineHTML() : ""}
       ${typeof windowBarHTML === "function" ? windowBarHTML() : ""}
       <div class="set"><div><b>Theme</b><small>Dark aurora or light.</small></div><div class="seg" data-set="theme"><button class="${S.settings.theme === "dark" ? "on" : ""}" data-v="dark">Dark</button><button class="${S.settings.theme === "light" ? "on" : ""}" data-v="light">Light</button></div></div>
+      <div class="set"><div><b>Animated background</b><small>Northern lights and drifting endings. Turn off to save battery.</small></div><div class="seg" data-set="bgAnim"><button class="${S.settings.bgAnim !== false ? "on" : ""}" data-v="on">On</button><button class="${S.settings.bgAnim === false ? "on" : ""}" data-v="off">Off</button></div></div>
       <div class="set"><div><b>Daily session</b><small>How long the Start button plans for.</small></div><div class="seg" data-set="minutes">${[5, 10, 15, 20, 30].map(m => `<button class="${S.settings.minutes === m ? "on" : ""}" data-v="${m}">${m} min</button>`).join("")}</div></div>
       <div class="set"><div><b>New items per day</b><small>Words and phrases introduced each day. 10 is a steady pace.</small></div><div class="seg" data-set="newPerDay">${[5, 10, 15, 20, 30].map(m => `<button class="${S.settings.newPerDay === m ? "on" : ""}" data-v="${m}">${m}</button>`).join("")}</div></div>
       <div class="set"><div><b>Target recall</b><small>Higher means more reviews but fewer lapses. 90% is the research-backed default.</small></div><div class="seg" data-set="retention">${[0.85, 0.9, 0.95].map(m => `<button class="${S.settings.retention === m ? "on" : ""}" data-v="${m}">${Math.round(m * 100)}%</button>`).join("")}</div></div>
