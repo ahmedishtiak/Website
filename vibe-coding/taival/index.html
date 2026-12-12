@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Taival: a science-led Finnish course from zero to C2. Spaced repetition, colour-coded grammar, spoken Finnish, listening and speaking practice. Works offline.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#06070B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Taival">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Taival · Finnish, mapped</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233DF5B0'/%3E%3Cstop offset='.5' stop-color='%235B86FF'/%3E%3Cstop offset='1' stop-color='%23A97BFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Crect x='8' y='8' width='16' height='16' rx='4' fill='%2306070B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grid-bg" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#/today"><div class="mark"></div>taival</a>
+  <button class="search" id="openPal" aria-label="Search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tx">Search words, rules, lessons</span><kbd>Ctrl K</kbd></button>
+  <div class="tbar-r">
+    <a class="chipx" href="#/me" title="Day streak" style="text-decoration:none"><svg class="i flame" viewBox="0 0 24 24"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 11 11c0-4 1-9 1-9z" fill="currentColor"/></svg><span id="streakN">0</span></a>
+    <button class="ib" id="fsBtn" aria-label="Hide the window bar" hidden></button>
+    <button class="ib" id="themeBtn" aria-label="Toggle light and dark"></button>
+    <button class="menubtn" id="menuBtn" aria-label="Open menu" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1"></main>
+<footer class="foot" id="foot"></footer>
+
+<nav class="dock" aria-label="Main">
+  <div class="ind"></div>
+  <a href="#/today" data-sec="/today"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tx">Today</span></a>
+  <a href="#/path" data-sec="/path"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h6"/></svg><span class="tx">Path</span></a>
+  <a href="#/learn" data-sec="/learn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></svg><span class="tx">Learn</span></a>
+  <a href="#/practice" data-sec="/practice"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="tx">Practice</span><span class="badge hidden" id="dueBadge">0</span></a>
+  <a href="#/me" data-sec="/me"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tx">Me</span></a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="tile sheet" id="sheet" aria-label="Details"></aside>
+<div class="tile pal" id="pal" role="dialog" aria-label="Search"><input id="palIn" placeholder="Search words, rules, lessons…" autocomplete="off" spellcheck="false"><div class="res" id="palRes"></div></div>
+<div class="tile modal" id="modal" role="dialog" aria-label="Welcome"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/core.js"></script>
+<script src="data/advanced.js"></script>
+<script src="data/grammar-adv2.js"></script>
+<script src="data/vocab-adv.js"></script>
+<script src="data/readers-adv.js"></script>
+<script src="data/phrases-adv.js"></script>
+<script src="data/phrases-adv2.js"></script>
+<script src="data/idioms-adv.js"></script>
+<script src="data/dialogues-adv.js"></script>
+<script src="data/inflwords.js"></script>
+<script src="data/pics.js"></script>
+<script src="audio/index.js"></script>
+<script src="js/inflect.js"></script>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/curriculum.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/views.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/games.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
