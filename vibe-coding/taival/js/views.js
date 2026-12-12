@@ -5,23 +5,40 @@ const unitLink = u => `#/path/${u.id}`;
 const LANG = () => S.settings.explain || "e";
 
 /* ================= TODAY ================= */
+// home-page word builder: one word grows ending by ending. Colours: c case, sp marker (plural -i-,
+// past -i-, conditional -isi-), p possessive, k clitic, v person or passive ending.
 const BUILDS = [
   [[["talo", ""], "a house"], [["talo", ""], ["ssa", "c"], "in the house"], [["talo", ""], ["ssa", "c"], ["ni", "p"], "in my house"], [["talo", ""], ["ssa", "c"], ["ni", "p"], ["kin", "k"], "in my house too"]],
+  [[["puhua", ""], "to speak"], [["puhu", ""], ["n", "v"], "I speak"], [["puhu", ""], ["i", "sp"], ["n", "v"], "I spoke"], [["puhu", ""], ["i", "sp"], ["n", "v"], ["ko", "k"], "did I speak?"]],
   [[["kirja", ""], "a book"], [["kirja", ""], ["sta", "c"], "from the book"], [["kirja", ""], ["sta", "c"], ["si", "p"], "from your book"], [["kirja", ""], ["sta", "c"], ["si", "p"], ["kaan", "k"], "not from your book either"]],
-  [[["auto", ""], "a car"], [["auto", ""], ["lla", "c"], "by car"], [["auto", ""], ["lla", "c"], ["mme", "p"], "with our car"], [["auto", ""], ["lla", "c"], ["mme", "p"], ["ko", "k"], "with our car?"]]
+  [[["talo", ""], "a house"], [["talo", ""], ["i", "sp"], ["ssa", "c"], "in the houses"], [["talo", ""], ["i", "sp"], ["ssa", "c"], ["mme", "p"], "in our houses"], [["talo", ""], ["i", "sp"], ["ssa", "c"], ["mme", "p"], ["kin", "k"], "in our houses too"]],
+  [[["tulla", ""], "to come"], [["tule", ""], ["n", "v"], "I come"], [["tul", ""], ["isi", "sp"], ["n", "v"], "I would come"], [["tul", ""], ["isi", "sp"], ["n", "v"], ["ko", "k"], "would I come?"]],
+  [[["ystävä", ""], "a friend"], [["ystävä", ""], ["ltä", "c"], "from a friend"], [["ystävä", ""], ["ltä", "c"], ["ni", "p"], "from my friend"], [["ystävä", ""], ["ltä", "c"], ["ni", "p"], ["kin", "k"], "from my friend too"]],
+  [[["kauppa", ""], "a shop"], [["kaupa", ""], ["ssa", "c"], "in the shop (kpp → p)"], [["kaupa", ""], ["ssa", "c"], ["si", "p"], "in your shop"], [["kaupa", ""], ["ssa", "c"], ["si", "p"], ["han", "k"], "in your shop, of course"]],
+  [[["sanoa", ""], "to say"], [["sano", ""], ["i", "sp"], "said"], [["sano", ""], ["i", "sp"], ["t", "v"], "you said"], [["sano", ""], ["i", "sp"], ["t", "v"], ["han", "k"], "you did say, didn't you"]],
+  [[["auto", ""], "a car"], [["auto", ""], ["lla", "c"], "by car"], [["auto", ""], ["lla", "c"], ["mme", "p"], "with our car"], [["auto", ""], ["lla", "c"], ["mme", "p"], ["ko", "k"], "with our car?"]],
+  [[["suomi", ""], "Finnish"], [["suome", ""], ["ksi", "c"], "in Finnish (i → e)"], [["suome", ""], ["ksi", "c"], ["kin", "k"], "in Finnish too"]],
+  [[["kahvi", ""], "coffee"], [["kahvi", ""], ["a", "c"], "some coffee"], [["kahvi", ""], ["a", "c"], ["ko", "k"], "coffee?"]],
+  [[["puhua", ""], "to speak"], [["puhu", ""], ["taan", "v"], "people speak · let's speak"], [["puhu", ""], ["ttiin", "v"], "people spoke"], [["puhu", ""], ["ttiin", "v"], ["ko", "k"], "did people speak?"]],
+  [[["lapsi", ""], "a child"], [["lapse", ""], ["na", "c"], "as a child (i → e)"], [["lapse", ""], ["na", "c"], ["ni", "p"], "as my child"], [["lapse", ""], ["na", "c"], ["ni", "p"], ["kin", "k"], "as my child too"]],
+  [[["käsi", ""], "a hand"], [["käde", ""], ["ssä", "c"], "in the hand (s → d)"], [["käde", ""], ["ssä", "c"], ["ni", "p"], "in my hand"], [["käde", ""], ["ssä", "c"], ["ni", "p"], ["hän", "k"], "in my hand, of course"]]
 ];
+const BUILD_TAG = { c: "case", sp: "marker", p: "possessive", k: "clitic", v: "ending" };
 let buildTimer;
 function startBuilder() {
   clearInterval(buildTimer);
-  const set = BUILDS[new Date().getDate() % BUILDS.length]; let i = 0;
+  // play every word in turn, starting from a different one each day; hold the finished word a little longer
+  let set = new Date().getDate() % BUILDS.length, i = 0, hold = 0;
   const tick = () => {
     const el = $("#word"); if (!el) { clearInterval(buildTimer); return; }
-    const step = set[i], parts = step.slice(0, -1), en = step[step.length - 1];
-    el.innerHTML = parts.map(([t, c], j) => `<span class="${c}" style="${j < parts.length - 1 ? "animation:none" : ""}">${t}</span>`).join("");
+    if (hold > 0) { hold--; return; }
+    const steps = BUILDS[set], step = steps[i], parts = step.slice(0, -1), en = step[step.length - 1];
+    const prev = i > 0 ? steps[i - 1].slice(0, -1) : [], same = j => prev[j] && prev[j][0] === parts[j][0];
+    el.innerHTML = parts.map(([t, c], j) => `<span class="${c}" style="${same(j) ? "animation:none" : ""}">${t}</span>`).join("");
     el.dataset.say = parts.map(p => p[0]).join("");
     $("#wen").textContent = "“" + en + "”";
-    $("#wtags").innerHTML = parts.slice(1).map(([t, c]) => `<span class="tg ${c}">-${t}</span>`).join("");
-    i = (i + 1) % set.length;
+    $("#wtags").innerHTML = parts.slice(1).map(([t, c]) => `<span class="tg ${c}" title="${BUILD_TAG[c] || ""}">-${t}${c === "sp" ? "-" : ""}</span>`).join("");
+    if (++i >= steps.length) { i = 0; set = (set + 1) % BUILDS.length; hold = 1; }
   };
   tick(); buildTimer = setInterval(tick, 2100);
 }

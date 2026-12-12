@@ -345,8 +345,16 @@ function analyze(raw) {
   // heuristic: peel clitic, possessive, case
   let rest = word; const tail = [];
   const peel = (list, k) => { for (const [a, b, label] of list) for (const s of [a, b]) if (s && rest.endsWith(s) && rest.length - s.length >= 3 && !(s === "si" && /isi$/.test(rest))) { rest = rest.slice(0, -s.length); tail.unshift({ t: s, k, label }); return true; } return false; };
-  peel(CLITICS, "clit");
-  peel(POSS, "poss");
+  // after a clitic or possessive comes off, the rest is often a form we know exactly: puhuin + ko, sanoit + han
+  const known = () => {
+    if (rest === word || !FORMS.get(rest)) return false;
+    const inner = analyze(rest), tl = tail.map(x => "-" + x.t).join(" ");
+    res.parts = inner.parts.concat(tail);
+    res.hits = inner.hits.map(h => Object.assign({}, h, { label: (h.label || "") + " + " + tl }));
+    return true;
+  };
+  peel(CLITICS, "clit"); if (known()) return res;
+  peel(POSS, "poss"); if (known()) return res;
   let caseHit = false;
   for (const [a, b, cs] of CASE_SUFFIX) { for (const s of [a, b]) if (s && rest.endsWith(s) && rest.length - s.length >= 3) { rest = rest.slice(0, -s.length); tail.unshift({ t: s, k: "case", label: CASE_LABEL[cs] }); caseHit = true; break; } if (caseHit) break; }
   if (!caseHit && rest.length > 4 && /[aeiouyäö]n$/.test(rest) && !LEX.has(rest)) { rest = rest.slice(0, -1); tail.unshift({ t: "n", k: "case", label: "genitive · of, or 'I' on a verb" }); caseHit = true; }

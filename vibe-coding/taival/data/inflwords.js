@@ -9,7 +9,7 @@ window.TV_INFL_EXTRA = {
     ["laatikko", 4, "A", "box, drawer", "A2"], ["sammakko", 4, "A", "frog", "B1"], ["lepakko", 4, "A", "bat (animal)", "B1"],
     ["kuppi", 5, "B", "cup", "A1"], ["tuoli", 5, "", "chair", "A1"], ["bussi", 5, "", "bus", "A1"], ["hissi", 5, "", "lift, elevator", "A1"],
     ["paperi", 6, "", "paper", "A1"], ["hotelli", 6, "", "hotel", "A1"], ["banaani", 6, "", "banana", "A1"],
-    ["ovi", 7, "", "door", "A1"], ["joki", 7, "D", "river", "A1"], ["lehti", 7, "F", "leaf; newspaper", "A1"], ["sormi", 7, "", "finger", "A2"],
+    ["ovi", 7, "", "door", "A1"], ["suomi", 7, "", "Finnish (the language); Finland", "A1"], ["joki", 7, "D", "river", "A1"], ["lehti", 7, "F", "leaf; newspaper", "A1"], ["sormi", 7, "", "finger", "A2"],
     ["nukke", 8, "A", "doll", "A2"], ["nalle", 8, "", "teddy bear", "A2"],
     ["sana", 9, "", "word", "A1"], ["kissa", 9, "", "cat", "A1"], ["matka", 9, "", "trip, journey", "A1"],
     ["kynä", 10, "", "pen", "A1"], ["kenkä", 10, "G", "shoe", "A1"], ["opettaja", 10, "", "teacher", "A1"],
