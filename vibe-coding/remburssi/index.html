@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remburssi: LC discrepancy checker, UCP 600 explorer and Incoterms 2020 map</title>
+<title>Remburssi: LC discrepancy checker, UCP 600 and ISBP 821 explorers, Incoterms 2020 map</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Crect width='40' height='40' rx='11' fill='%23E6D9BE'/%3E%3Cpath d='M10.5 7.5h13l6 6v19h-19z' fill='%23FFFCF4'/%3E%3Cpath d='M23.5 7.5v6h6z' fill='%23DCCBA8'/%3E%3Cpath d='M14 16.5h11.5M14 20.5h11.5' stroke='%230F2742' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M14 25.3c1.2-1.5 2.3-1.5 3.5 0s2.3 1.5 3.5 0' stroke='%231FA89C' stroke-width='1.9' stroke-linecap='round'/%3E%3Ccircle cx='29' cy='29.3' r='6.2' fill='%23F2B12E' stroke='%230F2742' stroke-width='1.6'/%3E%3Cpath d='M26.3 29.4l1.9 1.9 3.6-3.8' stroke='%230F2742' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<meta name="description" content="Remburssi: a professional toolkit for documentary credit practitioners. Examine a presentation against UCP 600 and ISBP 821, consult any UCP 600 article in plain English, and see where risk and cost transfer under each Incoterms 2020 rule.">
+<meta name="description" content="Remburssi: a professional toolkit for documentary credit practitioners. Examine a presentation against UCP 600 and ISBP 821, consult any UCP 600 article or ISBP 821 paragraph in plain English, and see where risk and cost transfer under each Incoterms 2020 rule.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
@@ -116,14 +116,14 @@ a.art:hover{background:var(--navy3);text-decoration:underline}
 .rs a b{font:800 1.9rem/1 var(--stencil);color:var(--navy)}
 .rs strong{display:block}.rs em{display:block;font-style:normal;font-size:.88rem;color:var(--muted)}
 .noresult{background:var(--paper);border:1px dashed var(--line);border-radius:6px;padding:14px 16px;margin-bottom:24px}
-#ucpArticle:focus{outline:none}
+#ucpArticle:focus,#isbpArticle:focus{outline:none}
 .ah{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:end;border-bottom:3px solid var(--navy);padding-bottom:12px;margin-bottom:16px}
 .an{font:800 clamp(5rem,12vw,8.5rem)/.8 var(--stencil);color:var(--navy);letter-spacing:-.02em}
 .ag{margin:0 0 4px;color:var(--teal-ink);font-weight:700;font-size:.9rem}
 .ah h3{font:800 clamp(1.6rem,3.2vw,2.3rem)/1.02 var(--display);margin:0}
 .asum{font-size:1.1rem}
-#ucpArticle h4{font:800 1.3rem var(--display);margin:26px 0 8px}
-#ucpArticle h4 small{font:400 .8rem var(--body);color:var(--muted);margin-left:6px}
+#ucpArticle h4,#isbpArticle h4{font:800 1.3rem var(--display);margin:26px 0 8px}
+#ucpArticle h4 small,#isbpArticle h4 small{font:400 .8rem var(--body);color:var(--muted);margin-left:6px}
 .apts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
 .apts dt{font:800 1rem var(--display);color:var(--teal-ink);white-space:nowrap}
 .apts dd{margin:0}
@@ -140,7 +140,34 @@ a.art:hover{background:var(--navy3);text-decoration:underline}
 .chip{display:inline-block;font-size:.84rem;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 12px;text-decoration:none;color:var(--ink)}
 a.chip:hover{border-color:var(--navy)}
 .chip.inco{background:var(--amber);border-color:var(--amber)}
-.chip.isbp{background:transparent;border-style:dashed}
+.chip.isbp{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+a.chip.isbp:hover{border-color:var(--navy)}
+
+/* ---------- ISBP 821 explorer: teal is ISBP's colour everywhere ---------- */
+.ah-isbp{border-bottom-color:var(--teal)}
+.ah-isbp .an{color:var(--teal-ink);min-width:.62em;text-align:center}
+.prange{display:inline-block;margin:10px 0 0;font:700 .9rem var(--body);background:var(--teal);color:var(--navy);border-radius:99px;padding:3px 12px}
+.isec{border-top:1px solid var(--line)}
+.isec:first-child{border-top:0}
+.isec>summary{display:grid;grid-template-columns:30px 1fr auto;gap:6px;align-items:center;padding:7px 4px;cursor:pointer;list-style:none;border-radius:4px}
+.isec>summary::-webkit-details-marker{display:none}
+.isec>summary:hover{background:var(--kraft)}
+.isec>summary b{font:800 1.35rem/1 var(--stencil);color:var(--teal-ink)}
+.isec>summary span{font:700 .98rem/1.15 var(--display)}
+.isec>summary i{font-style:normal;font-size:.75rem;color:var(--muted)}
+.isec[open]>summary span{color:var(--navy)}
+.isec .il{margin:0 0 8px}
+.isbp-index .il a{grid-template-columns:42px 1fr}
+.isbp-index .il a b{font-size:.9rem;white-space:nowrap}
+.rs-isbp a{grid-template-columns:104px 1fr}
+.rs-isbp a b{font-size:1.25rem;color:var(--teal-ink);white-space:nowrap;padding-top:2px}
+.isbp-pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.isbp-pn a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:.92rem;line-height:1.3}
+.isbp-pn a:hover{border-color:var(--teal-ink)}
+.isbp-pn a.nx{text-align:right}
+.isbp-pn small{display:block;color:var(--muted);font-size:.78rem}
+.isbp-pn b{font:800 1rem var(--stencil);color:var(--teal-ink);margin-right:4px}
+@media(max-width:520px){.isbp-pn{grid-template-columns:1fr}.isbp-pn a.nx{text-align:left}.rs-isbp a{grid-template-columns:1fr;gap:2px}}
 
 /* ---------- Incoterms map ---------- */
 .picker{display:flex;flex-wrap:wrap;gap:14px 26px;margin:6px 0 6px}
@@ -282,13 +309,14 @@ main{scroll-margin-top:0}
         <h1 class="brand">Remburssi</h1>
       </div>
       <div class="mast-intro">
-        <p>A professional toolkit for documentary credit practitioners. Examine a presentation against UCP 600 and ISBP 821, consult any UCP 600 article in plain English, and see precisely where risk and cost transfer under each Incoterms® 2020 rule.</p>
+        <p>A professional toolkit for documentary credit practitioners. Examine a presentation against UCP 600 and ISBP 821, consult any UCP 600 article or ISBP 821 paragraph in plain English, and see precisely where risk and cost transfer under each Incoterms® 2020 rule.</p>
         <p class="byline">Designed and developed by Ishtiak Ahmed, CDCS</p>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Tools">
       <button type="button" role="tab" id="t-spotter" aria-controls="tab-spotter" aria-selected="true" data-tab="spotter">Discrepancy checker</button>
       <button type="button" role="tab" id="t-ucp" aria-controls="tab-ucp" aria-selected="false" data-tab="ucp" tabindex="-1">UCP 600 explorer</button>
+      <button type="button" role="tab" id="t-isbp" aria-controls="tab-isbp" aria-selected="false" data-tab="isbp" tabindex="-1">ISBP 821 explorer</button>
       <button type="button" role="tab" id="t-incoterms" aria-controls="tab-incoterms" aria-selected="false" data-tab="incoterms" tabindex="-1">Incoterms 2020 map</button>
     </div>
   </div>
@@ -470,6 +498,30 @@ main{scroll-margin-top:0}
   </div>
 </section>
 
+<section class="tab" id="tab-isbp" role="tabpanel" aria-labelledby="t-isbp" hidden>
+  <div class="wrap">
+    <h2>Ask ISBP 821 a question</h2>
+    <p class="lede">ISBP 821 is how banks examine documents in practice. Search by question, keyword or paragraph number. Its 15 sections are grouped into <span id="isbpCount">82</span> topics, each with a plain-English summary, the paragraphs it covers, a typical discrepancy and the UCP 600 articles behind it.</p>
+    <form class="ask" id="isbpForm" role="search">
+      <label for="isbpQ" class="sr-only">Question, keyword or paragraph number</label>
+      <input id="isbpQ" type="search" placeholder="Does the invoice need to be signed?" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div class="try" id="isbpTry"><span>Try</span></div>
+
+    <div class="ucp-layout">
+      <nav class="ucp-index isbp-index" aria-label="All ISBP 821 topics">
+        <details id="isbpIdx" open><summary>All sections</summary><div id="isbpList"></div></details>
+      </nav>
+      <div class="ucp-main">
+        <div id="isbpResults" aria-live="polite"></div>
+        <article id="isbpArticle" tabindex="-1"></article>
+      </div>
+    </div>
+    <p class="fine">Summaries are plain-language paraphrases, not the text of ISBP 821 (ICC Publication No. 821E, 2023). Paragraphs are grouped by topic, so read the exact paragraph in the ICC text before relying on it. Examples are illustrative, not real cases. ISBP explains UCP 600 and never overrides the terms of the credit itself.</p>
+  </div>
+</section>
+
 <section class="tab" id="tab-incoterms" role="tabpanel" aria-labelledby="t-incoterms" hidden>
   <div class="wrap">
     <h2>Where does the risk change hands?</h2>
@@ -575,7 +627,7 @@ main{scroll-margin-top:0}
     // Invoice
     var hasInv=has(haveDocs,'invoice');
     if(hasInv){
-      if(cur&&icur&&cur!==icur)add('bad','Invoice currency differs from LC','Art. 18(a)(iii)','Invoice is in '+icur+', credit is in '+cur+'.','C6(c)');
+      if(cur&&icur&&cur!==icur)add('bad','Invoice currency differs from LC','Art. 18(a)(iii)','Invoice is in '+icur+', credit is in '+cur+'.','C6');
       if(!isNaN(amt)&&!isNaN(inv)){
         var max=amt*(1+tol/100);
         if(inv>max+0.005)add('bad','Invoice exceeds LC amount','Art. 18, 30(a)','Invoice '+fmt(inv)+' vs maximum drawable '+fmt(max)+(tol?' (with the 10% "about" tolerance)':' (no tolerance stated)')+'.');
@@ -696,7 +748,7 @@ main{scroll-margin-top:0}
   }
   function item(r){
     var un=r.ucp?(r.ucp.match(/\d+/)||[''])[0]:'', ic=r.inco?r.inco.slice(0,3):'';
-    var badges=(r.ucp?'<a class="art" href="#ucp/'+un+'" title="Open Art. '+un+' in the UCP 600 explorer">UCP 600 '+esc(r.ucp)+'</a>':'')+(r.isbp?'<span class="art isbp">ISBP 821 '+esc(r.isbp)+'</span>':'')+(r.inco?(/^[A-Z]{3}$/.test(ic)?'<a class="art inco" href="#incoterms/'+ic+'" title="Open '+ic+' on the Incoterms map">':'<span class="art inco">')+'Incoterms 2020 '+esc(r.inco)+(/^[A-Z]{3}$/.test(ic)?'</a>':'</span>'):'');
+    var badges=(r.ucp?'<a class="art" href="#ucp/'+un+'" title="Open Art. '+un+' in the UCP 600 explorer">UCP 600 '+esc(r.ucp)+'</a>':'')+(r.isbp?(window.TK&&window.TK.isbp?window.TK.isbp.badges(r.isbp):'<span class="art isbp">ISBP 821 '+esc(r.isbp)+'</span>'):'')+(r.inco?(/^[A-Z]{3}$/.test(ic)?'<a class="art inco" href="#incoterms/'+ic+'" title="Open '+ic+' on the Incoterms map">':'<span class="art inco">')+'Incoterms 2020 '+esc(r.inco)+(/^[A-Z]{3}$/.test(ic)?'</a>':'</span>'):'');
     return '<div class="item '+(r.level==='bad'?'':r.level)+'"><b>'+esc(r.title)+'</b>'+badges+'<div>'+esc(r.txt)+'</div></div>';
   }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -755,235 +807,235 @@ TK.UCP=[
  sum:'UCP 600 governs a documentary credit, including a standby credit as far as the rules can apply, when the credit expressly says it is subject to them. Once incorporated, the rules bind every party unless the credit itself expressly modifies or excludes them.',
  pts:[['1','Applies only when the credit’s text incorporates the rules.'],['1','Covers standby credits to the extent the articles fit.'],['1','The credit may change or exclude any article, but only expressly.']],
  ex:{kind:'Typical situation',s:'A credit says "UCP latest version", and field 48 reads "documents to be presented within credit validity". Documents arrive 30 days after shipment but before expiry.',why:'That wording modifies Art. 14(c). The 21-day default no longer applies, so the timing is fine.',fix:'Read every field for wording that changes a UCP default before you rely on one.'},
- cases:['cimb2'],rel:[14,6],isbp:'Preliminary considerations'},
+ cases:['cimb2'],rel:[14,6],isbp:[]},
 {n:2,t:'Definitions',k:['definition','define','meaning','means','honour','honor','negotiation','negotiate','complying presentation','banking day','beneficiary','applicant','presenter','irrevocable','confirmation','nominated bank'],
  q:['What does honour mean?','What counts as negotiation?'],
  sum:'Sets out the vocabulary of the rules: advising bank, applicant, banking day, beneficiary, complying presentation, confirmation, credit, honour, issuing bank, negotiation, nominated bank, presentation and presenter.',
  pts:[['2','A credit is irrevocable by definition: a definite undertaking to honour a complying presentation.'],['2','Honour means paying at sight, incurring a deferred payment undertaking and paying at maturity, or accepting a draft and paying it at maturity.'],['2','Negotiation means a nominated bank buying drafts or documents by advancing, or agreeing to advance, funds before reimbursement is due.'],['2','A complying presentation matches the credit, the applicable UCP articles and international standard banking practice.']],
  ex:{kind:'Typical situation',s:'An advising bank checks the documents, posts them to the issuing bank and tells the beneficiary it has "negotiated".',why:'Checking and forwarding isn’t negotiation. Without advancing or agreeing to advance funds, the bank has not negotiated.',fix:'If the beneficiary needs early money, agree a discount with the nominated bank.'},
- cases:[],rel:[12,7,15],isbp:'Preliminary considerations'},
+ cases:[],rel:[12,7,15],isbp:[]},
 {n:3,t:'Interpretations',k:['interpretation','signature','signed','sign','stamp','chop','on or about','first class','well known','independent','official','competent','local','before','after','until','from','first half','second half','beginning','middle','end of month','promptly','immediately'],
  q:['Can a stamp be a signature?','What does "on or about" mean?','Who can issue an "independent" certificate?'],
  sum:'Rules for reading the words in a credit and its documents: how a document can be signed, what vague issuer words allow, and how date expressions such as "on or about", "to", "from", "before" and "after" work.',
  pts:[['3','A credit is irrevocable even if it doesn’t say so.'],['3','Signing can be by hand, facsimile, perforation, stamp, symbol or any mechanical or electronic method of authentication.'],['3','Words like "first class", "independent", "official" or "local" for an issuer let anyone except the beneficiary issue the document.'],['3','"Promptly", "immediately" or "as soon as possible" are disregarded unless the document requires them.'],['3','"On or about" a date means five calendar days before to five calendar days after, both included.'],['3','For shipment, "to", "until", "till", "from" and "between" include the date named; "before" and "after" exclude it. For maturity, "from" and "after" exclude it.'],['3','First half and second half of a month mean the 1st to 15th and the 16th to the last day; beginning, middle and end mean the 1st to 10th, 11th to 20th and 21st to the last day.']],
  ex:{kind:'Typical discrepancy',s:'The credit asks for an inspection certificate from an "independent inspection company". The beneficiary issues it on its own letterhead.',why:'Vague issuer words allow any issuer except the beneficiary.',fix:'Get vaguely described documents from a genuine third party.'},
- cases:['cimb2'],rel:[14,29],isbp:'A3 (signatures), A11–A16 (dates)'},
+ cases:['cimb2'],rel:[14,29],isbp:['A35','A11']},
 {n:4,t:'Credits v. contracts',k:['contract','sale','sales contract','autonomy','independence','independent of contract','quality','dispute','proforma','pro-forma','underlying','buyer complaint'],
  q:['Can the buyer stop payment because the goods are bad?','Is the bank bound by the sales contract?'],
  sum:'A credit is a separate transaction from the sale contract. Banks aren’t concerned with or bound by the contract, even if the credit mentions it, and a beneficiary can’t rely on the relationships between the banks or between the applicant and the issuing bank.',
  pts:[['4(a)','The bank’s undertaking doesn’t depend on claims or defences arising from the sale contract.'],['4(b)','The issuing bank should discourage attempts to make the contract or pro-forma invoice part of the credit.']],
  ex:{kind:'Typical situation',s:'After shipment the buyer tells its bank the T-shirts are poor quality and asks it not to pay a complying presentation.',why:'Quality is a sale-contract dispute. A complying presentation must be honoured, and the buyer’s remedy lies against the seller. Fraud is a separate question of law outside UCP.',fix:'Buyers who need quality protection should require an independent inspection certificate in the credit.'},
- cases:[],rel:[5,34],isbp:'Preliminary considerations'},
+ cases:[],rel:[5,34],isbp:[]},
 {n:5,t:'Documents v. goods, services or performance',k:['goods','documents only','performance','services','damaged goods','cargo','physical','inspect goods','wrong goods','arrived damaged'],
  q:['The goods arrived damaged. Does the bank still pay?'],
  sum:'Banks deal with documents, not with the goods, services or performance those documents relate to.',
  pts:[['5','A bank examines paper or data, never the cargo.'],['5','Whether the goods match the contract is between buyer and seller.']],
  ex:{kind:'Typical situation',s:'The goods arrive damaged, but the bill of lading is clean and every document complies.',why:'The bank honours. It examined the documents, not the goods.',fix:'Manage goods risk with pre-shipment inspection and cargo insurance.'},
- cases:[],rel:[4,14,27],isbp:'Preliminary considerations'},
+ cases:[],rel:[4,14,27],isbp:[]},
 {n:6,t:'Availability, expiry date and place for presentation',k:['expiry','expire','expired','validity','valid until','place','where to present','available','availability','sight','sight payment','deferred payment','acceptance','negotiation','draft on applicant','counters','time'],
  q:['Where do I present documents?','What if I miss the expiry date?'],
  sum:'A credit must say which bank it’s available with, or that it’s available with any bank, and whether by sight payment, deferred payment, acceptance or negotiation. It must state an expiry date for presentation, and documents must be presented at the right place on or before that date.',
  pts:[['6(a)','A credit available with a nominated bank is also available with the issuing bank.'],['6(c)','A credit must not be issued available by a draft drawn on the applicant.'],['6(d)','It must state an expiry date for presentation; the expiry date for honour or negotiation is the expiry date for presentation.'],['6(d)','The place of the bank with which it’s available is the place for presentation.'],['6(e)','Presentation by or for the beneficiary must be made on or before expiry, subject to Art. 29(a).']],
  ex:{kind:'Typical discrepancy',s:'The credit expires on 10 November at the nominated bank in Dhaka. The beneficiary couriers the documents to the issuing bank in Helsinki, where they arrive on 12 November.',why:'The credit had expired by the time the documents arrived. Presenting to the issuing bank doesn’t buy extra days.',fix:'Present at the place stated, before expiry, and build courier time into the plan.'},
- cases:[],rel:[29,33,14],isbp:'Preliminary considerations'},
+ cases:[],rel:[29,33,14],isbp:['B']},
 {n:7,t:'Issuing bank undertaking',k:['issuing bank','issuer','undertaking','obligation','reimburse','reimbursement','honour','pay','payment','irrevocable','nominated bank'],
  q:['When must the issuing bank pay?','Does the issuing bank have to reimburse the negotiating bank?'],
  sum:'If the stipulated documents are presented and comply, the issuing bank must honour: directly when the credit is available with it, or when a nominated bank doesn’t pay. It must also reimburse a nominated bank that honoured or negotiated a complying presentation and forwarded the documents.',
  pts:[['7(a)','Honour is due for a complying presentation, including when a nominated bank declines to act.'],['7(b)','The issuing bank is irrevocably bound from the moment it issues the credit.'],['7(c)','Reimbursement is due at maturity for deferred payment or acceptance credits, whether or not the nominated bank prepaid or purchased before maturity. This undertaking is independent of the one to the beneficiary.']],
  ex:{kind:'Typical situation',s:'A nominated bank pays against documents that turn out to be discrepant, then claims reimbursement from the issuing bank.',why:'Reimbursement is only owed for a complying presentation that was actually honoured or negotiated.',fix:'Nominated banks should examine before paying, and pay under reserve or against an indemnity if in doubt.'},
- cases:['cimb1'],rel:[8,12,13,15],isbp:''},
+ cases:['cimb1'],rel:[8,12,13,15],isbp:[]},
 {n:8,t:'Confirming bank undertaking',k:['confirm','confirmation','confirming bank','confirmed','without recourse','silent confirmation','add confirmation','country risk'],
  q:['What does a confirming bank promise?','Can a bank refuse to confirm?'],
  sum:'A confirming bank adds its own undertaking to the issuing bank’s. For a complying presentation it must honour, or negotiate without recourse, and reimburse another nominated bank that did so.',
  pts:[['8(a)','For a complying presentation the confirming bank must honour or negotiate without recourse.'],['8(b)','It is irrevocably bound from the moment it adds its confirmation.'],['8(c)','It must reimburse another nominated bank that honoured or negotiated a complying presentation.'],['8(d)','A bank asked to confirm that won’t must tell the issuing bank without delay; it may still advise the credit.']],
  ex:{kind:'Typical situation',s:'A beneficiary in Bangladesh worries about the issuing bank’s country risk and asks its own bank to "silently confirm" without the issuing bank’s authorisation.',why:'Silent confirmation isn’t confirmation under Art. 8. The bank’s rights depend on its private agreement with the beneficiary.',fix:'Know which you have. A real confirmation is authorised by the issuing bank and shown in the credit.'},
- cases:[],rel:[7,9,12],isbp:''},
+ cases:[],rel:[7,9,12],isbp:[]},
 {n:9,t:'Advising of credits and amendments',k:['advise','advising','advising bank','authenticity','authentic','fake credit','second advising bank','verify'],
  q:['What does the advising bank check?','Is the advising bank liable to pay?'],
  sum:'An advising bank passes the credit on without any undertaking to honour or negotiate. By advising, it signals that it has satisfied itself the credit looks authentic and reflects the terms it received.',
  pts:[['9(a)','Advising without confirming carries no undertaking to pay.'],['9(b)','Advising signals apparent authenticity and accuracy.'],['9(c)','A second advising bank may be used, with the same signal.'],['9(d)','Amendments should be advised through the same bank.'],['9(e)–(f)','A bank that won’t advise, or can’t check authenticity, must say so without delay.']],
  ex:{kind:'Typical situation',s:'The buyer emails a PDF "credit" straight to the seller, who starts production.',why:'No bank has checked apparent authenticity. The credit might not exist.',fix:'Insist the credit reaches you through an advising bank you know.'},
- cases:[],rel:[8,10,11],isbp:''},
+ cases:[],rel:[8,10,11],isbp:[]},
 {n:10,t:'Amendments',k:['amend','amendment','amendments','change','cancel','cancellation','extend','extension','accept amendment','reject amendment','partial acceptance','silence'],
  q:['Can the buyer change the credit without my consent?','Can I accept only part of an amendment?'],
  sum:'A credit can’t be amended or cancelled without the agreement of the issuing bank, any confirming bank and the beneficiary. Until the beneficiary accepts an amendment, the original terms stay in force for it.',
  pts:[['10(a)','Amendment or cancellation needs the issuing bank, any confirming bank and the beneficiary to agree.'],['10(b)','The issuing bank is bound by an amendment from when it issues it; a confirming bank may extend its confirmation or decline.'],['10(c)','A presentation that complies with the amended terms counts as acceptance.'],['10(e)','Partial acceptance isn’t allowed and counts as rejection.'],['10(f)','A clause saying an amendment takes effect unless rejected within a set time is disregarded.']],
  ex:{kind:'Typical discrepancy',s:'An amendment extends the shipment date and adds a new inspection certificate. The seller ships within the new date but without the certificate.',why:'That presentation fits neither the original terms (late shipment) nor the amendment (missing certificate). Accepting only the convenient half isn’t allowed.',fix:'Accept or reject the amendment as a whole, in writing.'},
- cases:[],rel:[9,11],isbp:''},
+ cases:[],rel:[9,11],isbp:[]},
 {n:11,t:'Teletransmitted and pre-advised credits and amendments',k:['swift','mt700','mt707','teletransmission','telex','mail confirmation','pre-advice','preadvice','operative instrument','authenticated'],
  q:['Is the SWIFT message or the courier copy the real credit?'],
  sum:'An authenticated teletransmission of a credit or amendment is the operative instrument, and a later mail confirmation is disregarded. A pre-advice commits the issuing bank to issue the operative credit without delay, on terms that match it.',
  pts:[['11(a)','If the teletransmission says full details follow, or that the mail confirmation is operative, the mail confirmation is the credit.'],['11(b)','A pre-advice is only sent if the issuing bank is ready to issue.']],
  ex:{kind:'Typical situation',s:'The bank receives an MT700 and, a week later, a courier copy with slightly different goods wording.',why:'The authenticated SWIFT message is the credit unless it said otherwise. The courier copy is disregarded.',fix:'Work from the MT700, and query any differences with the issuing bank.'},
- cases:[],rel:[9,10],isbp:''},
+ cases:[],rel:[9,10],isbp:[]},
 {n:12,t:'Nomination',k:['nominate','nominated bank','nomination','discount','prepay','purchase','forward documents','obliged to pay'],
  q:['Must the nominated bank pay me?'],
  sum:'Nominating a bank authorises it to honour or negotiate, but doesn’t oblige it to, unless it is the confirming bank or expressly agrees and tells the beneficiary.',
  pts:[['12(a)','Nomination is permission, not an obligation, unless the bank has expressly agreed.'],['12(b)','Nomination to accept a draft or incur a deferred payment undertaking also authorises the bank to prepay or purchase it.'],['12(c)','Receiving, examining and forwarding documents doesn’t make a nominated bank liable to honour or negotiate.']],
  ex:{kind:'Typical situation',s:'A credit is "available with any bank by negotiation". The seller assumes its local bank must pay because it was named.',why:'Being nominated binds no one. Only a confirming bank, or one that agrees, is bound.',fix:'Ask for confirmation if you need a local bank to be bound.'},
- cases:[],rel:[2,7,8],isbp:''},
+ cases:[],rel:[2,7,8],isbp:[]},
 {n:13,t:'Bank-to-bank reimbursement arrangements',k:['reimbursement','reimbursing bank','claim','urr','urr 725','mt740','mt742','claiming bank','interest','reimbursement authorisation'],
  q:['Who pays the reimbursing bank’s charges?','Does the claiming bank need a certificate of compliance?'],
  sum:'When reimbursement is to come from another bank, the credit should say whether ICC’s rules for bank-to-bank reimbursements apply. If they don’t, default rules in Art. 13(b) govern the authorisation, claims, interest and charges.',
  pts:[['13(a)','The credit states whether the bank-to-bank reimbursement rules apply.'],['13(b)','Otherwise the issuing bank gives the reimbursing bank an authorisation matching the credit’s availability and without an expiry date.'],['13(b)','A claiming bank needn’t give the reimbursing bank a certificate of compliance.'],['13(b)','If reimbursement isn’t made on first demand, the issuing bank is liable for lost interest and expenses; charges are for its account unless the credit says otherwise.'],['13(c)','The issuing bank stays liable if reimbursement isn’t made by the reimbursing bank.']],
  ex:{kind:'Typical situation',s:'A reimbursing bank rejects a claim because the claiming bank didn’t certify that the documents comply.',why:'Under the default rules no certificate of compliance is needed.',fix:'Check whether the bank-to-bank reimbursement rules (URR 725) apply, and use their claim format.'},
- cases:['cimb1'],rel:[7,8],isbp:''},
+ cases:['cimb1'],rel:[7,8],isbp:[]},
 {n:14,t:'Standard for examination of documents',k:['examination','examine','check','checking','review documents','five banking days','5 banking days','how long','time','on their face','face','conflict','inconsistent','inconsistency','21 days','stale','late presentation','presentation period','address','shipper','consignor','non-documentary','extra document','not required','dated before','strict compliance','mirror image'],
  q:['How long does the bank have to check documents?','How many days after shipment can I present?','Do all documents have to say exactly the same thing?'],
  sum:'The core of document checking. Banks decide, on the basis of the documents alone, whether they appear on their face to be a complying presentation. Each bank has a maximum of five banking days after the day of presentation to decide.',
  pts:[['14(a)','Examine the documents alone, on their face.'],['14(b)','Up to five banking days following the day of presentation, not cut short if expiry falls inside that period.'],['14(c)','A presentation with an original transport document under Arts 19–25 must be made no later than 21 calendar days after shipment, and never after expiry.'],['14(d)','Data read in context with the credit, the document itself and ISBP needn’t be identical to, but must not conflict with, other data in that document, other documents or the credit.'],['14(e)','Outside the invoice, goods may be described in general terms that don’t conflict with the credit.'],['14(f)','If the credit doesn’t say who issues a document or what it must contain, it’s accepted if its content appears to fulfil its function and complies with 14(d).'],['14(g)','A document presented but not required is disregarded and may be returned.'],['14(h)','A condition with no document to show compliance is treated as not stated and disregarded.'],['14(i)','A document may be dated before the credit, but not after its presentation.'],['14(j)','Beneficiary and applicant addresses needn’t match the credit but must be in the same country; contact details are disregarded, except the applicant’s details in consignee or notify party boxes of transport documents.'],['14(k)','The shipper or consignor needn’t be the beneficiary.'],['14(l)','A transport document may be issued by any party, provided it meets the relevant transport article.']],
  ex:{kind:'Typical discrepancy',s:'The credit calls for 50,000 pcs. The invoice shows 52,000 pcs and the packing list 50,000 pcs.',why:'The data conflicts between documents (14(d)), and the invoice quantity exceeds the credit without an "about" tolerance.',fix:'Build every document from one master data sheet, and cross-check numbers before you present.'},
- cases:['equitable','maybank','bulgrains','cimb2'],rel:[16,15,17,1],isbp:'A1–A41 general principles'},
+ cases:['equitable','maybank','bulgrains','cimb2'],rel:[16,15,17,1],isbp:['A']},
 {n:15,t:'Complying presentation',k:['complying presentation','comply','compliant','complying','honour','pay','forward documents','approved'],
  q:['What happens when documents comply?','Does the bank need the buyer’s approval to pay?'],
  sum:'When the issuing or confirming bank decides a presentation complies, it must honour (the confirming bank may negotiate) and forward the documents as needed. A nominated bank that finds a presentation complying and honours or negotiates sends the documents on.',
  pts:[['15(a)','Issuing bank: complying presentation, so it must honour.'],['15(b)','Confirming bank: must honour or negotiate and forward the documents to the issuing bank.'],['15(c)','Nominated bank: if it honours or negotiates, it forwards the documents to the confirming or issuing bank.']],
  ex:{kind:'Typical situation',s:'The issuing bank finds the documents compliant but holds payment until the buyer "approves" them.',why:'Buyer approval only matters for discrepant documents. A complying presentation must be honoured.',fix:'The applicant’s waiver route under Art. 16(b) is for discrepancies only.'},
- cases:[],rel:[7,8,16],isbp:''},
+ cases:[],rel:[7,8,16],isbp:[]},
 {n:16,t:'Discrepant documents, waiver and notice',k:['refuse','refusal','refused','reject','rejected','rejection','discrepant','discrepancy','discrepancies','waiver','waive','notice','notice of refusal','mt734','hold documents','return documents','preclusion','precluded','refund','fifth banking day','dishonour'],
  q:['How does a bank refuse documents?','Can the bank add a discrepancy later?','Can the buyer waive discrepancies?'],
  sum:'A bank that decides a presentation doesn’t comply may refuse. The issuing bank may ask the applicant for a waiver, but that doesn’t extend the five days. A refusal needs a single notice that lists every discrepancy and says what will happen to the documents, sent by the close of the fifth banking day. A bank that gets this wrong is precluded from claiming the documents don’t comply.',
  pts:[['16(a)','A nominated, confirming or issuing bank that finds a presentation non-complying may refuse to honour or negotiate.'],['16(b)','The issuing bank may approach the applicant for a waiver, within the Art. 14(b) period.'],['16(c)','One notice stating that the bank refuses, each discrepancy, and whether it is holding documents pending instructions, holding them until a waiver, returning them, or acting on earlier instructions.'],['16(d)','Notice by telecommunication or other quick means, no later than the close of the fifth banking day after presentation.'],['16(e)','After giving notice, the bank may return the documents at any time.'],['16(f)','Failing to follow this article precludes the bank from claiming the presentation doesn’t comply.'],['16(g)','An issuing bank that refuses properly may claim back any reimbursement already made, with interest.']],
  ex:{kind:'Typical discrepancy',s:'On day 4 the bank refuses for "late shipment". On day 7 it sends a second message adding "invoice not signed as required".',why:'The rule allows one notice listing every discrepancy within five banking days. The day-7 point can’t be relied on.',fix:'Finish the full examination before sending the notice, and list everything in one go.'},
- cases:['fortis','maybank','bulgrains'],rel:[14,15,35],isbp:''},
+ cases:['fortis','maybank','bulgrains'],rel:[14,15,35],isbp:[]},
 {n:17,t:'Original documents and copies',k:['original','originals','copy','copies','duplicate','triplicate','photocopy','two fold','in two copies','true copy'],
  q:['How many originals do I need?','Is a photocopy acceptable?'],
  sum:'At least one original of each document the credit asks for must be presented. A document bearing what looks like the issuer’s original signature, mark, stamp or label counts as an original unless it says it’s a copy.',
  pts:[['17(a)','At least one original of each stipulated document.'],['17(b)','An apparently original signature, mark, stamp or label of the issuer makes it an original, unless the document says otherwise.'],['17(c)','Also original if it appears hand-written, typed, perforated or stamped by the issuer, is on the issuer’s original stationery, or says it’s original.'],['17(d)','If the credit asks for copies, originals or copies may be presented.'],['17(e)','"In duplicate", "in two fold" or "in two copies" means at least one original plus copies, unless the document says otherwise.']],
  ex:{kind:'Typical discrepancy',s:'The credit calls for a "signed commercial invoice in triplicate". The beneficiary presents three photocopies.',why:'At least one of the three has to be an original.',fix:'Present one original plus two copies.'},
- cases:[],rel:[14,18],isbp:'A26–A35 originals and copies'},
+ cases:[],rel:[14,18],isbp:['A27']},
 {n:18,t:'Commercial invoice',k:['invoice','commercial invoice','description','goods description','description of goods','applicant name','buyer name','currency','signed invoice','amount exceeds','over-drawn','overdrawn','beneficiary name'],
  q:['Does the invoice need to be signed?','Must the goods description match exactly?','Can the invoice exceed the credit amount?'],
  sum:'The invoice must appear to be issued by the beneficiary, be made out in the applicant’s name and in the credit’s currency, and needn’t be signed. Its description of the goods must correspond with the credit.',
  pts:[['18(a)','Issued by the beneficiary (except under Art. 38), made out to the applicant (except under Art. 38(g)), in the credit’s currency; no signature needed.'],['18(b)','A bank may accept an invoice above the credit amount if it doesn’t pay more than the credit allows; that decision binds everyone.'],['18(c)','The description of goods, services or performance must correspond with the credit.']],
  ex:{kind:'Typical discrepancy',s:'Credit: "100% cotton knitted T-shirts, 50,000 pcs". Invoice: "Cotton T-shirts, 50,000 pcs".',why:'The description doesn’t correspond: the knitted construction and the 100% composition are missing.',fix:'Copy the credit’s description onto the invoice. Add detail only if it doesn’t change the goods.'},
- cases:['bulgrains'],rel:[14,30,38],isbp:'C1–C15 invoices, incl. C9 trade terms',inco:['CIF','FOB']},
+ cases:['bulgrains'],rel:[14,30,38],isbp:['C','C9'],inco:['CIF','FOB']},
 {n:19,t:'Transport document covering at least two different modes of transport',k:['multimodal','combined transport','two modes','mto','fbl','place of receipt','place of dispatch','taking in charge','final destination','door to door','container'],
  q:['What does a multimodal transport document need?','Is transhipment allowed on a multimodal document?'],
  sum:'A multimodal or combined transport document must name the carrier and be signed by the carrier, master or a named agent; show dispatch, taking in charge or shipment on board at the place in the credit; name the places of dispatch and final destination; be the sole original or full set; and not be subject to a charter party.',
  pts:[['19(a)','Carrier named and signature by carrier, master or a named agent.'],['19(a)(ii)','Issue date counts as the shipment date, unless a dated stamp or notation shows dispatch, taking in charge or shipment on board.'],['19(a)(iii)','Places of dispatch, taking in charge or shipment, and final destination, as stated in the credit.'],['19(b)','Transhipment means unloading from one means of conveyance and reloading onto another, in the same or a different mode, during the carriage.'],['19(c)','A document showing transhipment is acceptable even when the credit prohibits it, if one document covers the whole carriage.']],
  ex:{kind:'Typical discrepancy',s:'The credit says dispatch from "Gazipur" and destination "Vantaa". The multimodal document shows the place of receipt as "Chattogram".',why:'The place of taking in charge doesn’t match the credit.',fix:'Ask the forwarder to show the inland place of receipt the credit names.'},
- cases:[],rel:[20,14,27],isbp:'D1–D32',inco:['FCA','CPT','CIP']},
+ cases:[],rel:[20,14,27],isbp:['D'],inco:['FCA','CPT','CIP']},
 {n:20,t:'Bill of lading',k:['bill of lading','b/l','bl','lading','ocean bill','on board','shipped','vessel','port of loading','port of discharge','full set','carrier','master','agent','transhipment','intended vessel','freight forwarder','received for shipment'],
  q:['What makes a bill of lading compliant?','Is a received-for-shipment B/L acceptable?','Can a B/L show transhipment?'],
  sum:'A bill of lading, however named, must name the carrier and be signed by the carrier, master or a named agent; show the goods shipped on board a named vessel at the credit’s port of loading; show the credit’s ports; be the sole original or full set; and not say it’s subject to a charter party.',
  pts:[['20(a)(i)','Carrier named; signed by the carrier, the master, or a named agent for either.'],['20(a)(ii)','Shipped on board by pre-printed wording or a dated on-board notation; the notation date is the shipment date.'],['20(a)(iii)','Ports of loading and discharge as stated in the credit. An "intended" vessel or port needs an on-board notation with the actual one.'],['20(a)(iv)','Sole original, or the full set if more than one original is issued.'],['20(a)(vi)','No indication it is subject to a charter party.'],['20(b)','Transhipment means unloading from one vessel and reloading onto another between the two ports.'],['20(c)','Transhipment may be shown if one B/L covers the whole voyage; it’s acceptable even when prohibited if the goods are in a container, trailer or LASH barge.'],['20(d)','Clauses reserving the carrier’s right to tranship are disregarded.']],
  ex:{kind:'Typical discrepancy',s:'A "received for shipment" bill of lading with no on-board notation, under a credit that calls for shipped on board.',why:'There’s no evidence of shipment on board a named vessel.',fix:'Have the carrier add a dated on-board notation naming the vessel, and the port if the B/L says "intended".'},
- cases:['maybank'],rel:[14,26,27,21],isbp:'E1–E28',inco:['FOB','CFR','CIF']},
+ cases:['maybank'],rel:[14,26,27,21],isbp:['E'],inco:['FOB','CFR','CIF']},
 {n:21,t:'Non-negotiable sea waybill',k:['sea waybill','waybill','non-negotiable','swb','express release','straight'],
  q:['Is a sea waybill the same as a bill of lading?'],
  sum:'A non-negotiable sea waybill must meet essentially the same requirements as a bill of lading under Art. 20: carrier, signature, on-board shipment, ports, sole original or full set, and the same transhipment rules.',
  pts:[['21(a)','Same carrier, signature, on-board and port requirements as Art. 20.'],['21(b)–(d)','Same transhipment and container rules as Art. 20.']],
  ex:{kind:'Typical discrepancy',s:'The credit calls for a full set of on-board bills of lading to order. The beneficiary presents a sea waybill consigned straight to the buyer.',why:'Wrong document. A waybill isn’t a bill of lading, and the bank loses control of the goods.',fix:'If the parties want a waybill, amend the credit to ask for one, usually consigned to the issuing bank.'},
- cases:[],rel:[20,14],isbp:'F1–F25'},
+ cases:[],rel:[20,14],isbp:['F']},
 {n:22,t:'Charter party bill of lading',k:['charter party','charter','cp bl','charter party bill','bulk','tanker','owner','charterer','voyage charter','range of ports'],
  q:['Does the bank examine the charter party?'],
  sum:'A bill of lading that says it’s subject to a charter party must be signed by the master, owner or charterer, or a named agent; show shipment on board at the credit’s port of loading; and show discharge at the credit’s port or a range of ports. Banks don’t examine the charter party itself.',
  pts:[['22(a)','Signed by the master, owner, charterer, or a named agent for one of them.'],['22(a)(iii)','Port of discharge may be a range or area of ports, if the credit allows it.'],['22(b)','Banks won’t examine charter party contracts, even if the credit requires them.']],
  ex:{kind:'Typical discrepancy',s:'The credit names "Helsinki" as port of discharge. The charter party B/L shows "one safe port, Baltic Sea".',why:'A range is only acceptable if the credit states one. Here the credit names a single port.',fix:'Get the applicant to amend the credit to a range, or have the B/L name Helsinki.'},
- cases:[],rel:[20,14],isbp:'G1–G27'},
+ cases:[],rel:[20,14],isbp:['G']},
 {n:23,t:'Air transport document',k:['air','air waybill','airway bill','awb','airport','flight','air freight','hawb','mawb','accepted for carriage'],
  q:['What is the shipment date on an air waybill?'],
  sum:'An air transport document must name the carrier and be signed by the carrier or a named agent; show the goods accepted for carriage; show an issue date, which is the shipment date unless a specific flight-date notation appears; show the credit’s airports; and be the original for consignor or shipper.',
  pts:[['23(a)(iii)','The issue date is the shipment date, unless a specific notation of the actual date of shipment appears.'],['23(a)(iii)','Flight number and date shown elsewhere on the document don’t count as that notation.'],['23(a)(v)','The original for consignor or shipper is needed, even if the credit asks for a full set.'],['23(c)','Transhipment may be shown, even if prohibited, when one document covers the whole carriage.']],
  ex:{kind:'Typical discrepancy',s:'Credit: from "Dhaka Airport". Air waybill: departure "Chattogram Airport".',why:'The airport of departure doesn’t match the credit.',fix:'Ship from the airport the credit names, or amend the credit first.'},
- cases:[],rel:[14,19],isbp:'H1–H24',inco:['FCA','CPT','CIP']},
+ cases:[],rel:[14,19],isbp:['H'],inco:['FCA','CPT','CIP']},
 {n:24,t:'Road, rail or inland waterway transport documents',k:['road','truck','lorry','cmr','rail','train','railway','inland waterway','barge','river'],
  q:['Is a CMR acceptable under a credit?'],
  sum:'A road, rail or inland waterway document must name the carrier and be signed, or for rail show the receiving station’s stamp; show the date of shipment or receipt; and show the places of shipment and destination stated in the credit.',
  pts:[['24(a)','Carrier named and a signature, or for rail a dated station stamp.'],['24(b)','A road document should look like the original for consignor or shipper, or bear no marking; a rail document marked "duplicate" counts as original.'],['24(c)','If no number of originals is shown, the one presented is treated as the full set.'],['24(e)','Transhipment within the same mode may be shown, even when prohibited, if one document covers the whole carriage.']],
  ex:{kind:'Typical discrepancy',s:'The credit says "from Helsinki". The CMR shows the place of taking over as Vantaa.',why:'The place of shipment doesn’t match the credit.',fix:'Match the places exactly, or have the credit amended.'},
- cases:[],rel:[14,19],isbp:'J1–J16'},
+ cases:[],rel:[14,19],isbp:['J']},
 {n:25,t:'Courier receipt, post receipt or certificate of posting',k:['courier','courier receipt','dhl','fedex','ups','express','post','postal','posting','certificate of posting','samples'],
  q:['What does a courier receipt need to show?'],
  sum:'A courier receipt must name the courier service and be stamped or signed by it at the place of dispatch in the credit, with a pickup or receipt date that counts as the shipment date. A post receipt or certificate of posting must be stamped or signed and dated at the place of shipment.',
  pts:[['25(a)','Courier named; stamped or signed by the courier at the place the credit states; dated.'],['25(b)','A requirement that courier charges are paid can be met by evidence that they’re for a party other than the consignee.'],['25(c)','A post receipt or certificate of posting must be stamped or signed and dated at the place of shipment.']],
  ex:{kind:'Typical discrepancy',s:'The beneficiary presents a receipt printed from the courier’s website, with no courier stamp or signature.',why:'It must appear stamped or signed by the named courier at the place of dispatch.',fix:'Get the stamped or signed pickup receipt from the courier.'},
- cases:[],rel:[14],isbp:''},
+ cases:[],rel:[14],isbp:['A10']},
 {n:26,t:'"On deck", "shipper’s load and count", "said by shipper to contain" and charges additional to freight',k:['on deck','deck','deck cargo','shipper’s load and count','shippers load and count','slac','said to contain','said by shipper to contain','stc','additional charges','demurrage','fio','charges additional to freight'],
  q:['Is an on-deck bill of lading acceptable?','Are "said to contain" clauses a problem?'],
  sum:'A transport document must not say the goods are or will be loaded on deck, though a clause saying they may be is fine. Clauses such as "shipper’s load and count" and "said by shipper to contain" are acceptable, and a document may refer to charges additional to freight.',
  pts:[['26(a)','"Loaded on deck" is a discrepancy; "may be loaded on deck" is acceptable.'],['26(b)','"Shipper’s load and count" and "said by shipper to contain" are acceptable.'],['26(c)','References to charges additional to freight are acceptable under UCP; ISBP deals with credits that say such charges aren’t.']],
  ex:{kind:'Typical discrepancy',s:'B/L notation: "cargo loaded on deck at shipper’s risk".',why:'It shows the goods were loaded on deck.',fix:'Arrange under-deck stowage, or have the credit amended to allow on-deck shipment.'},
- cases:[],rel:[20,27],isbp:'E27, D31'},
+ cases:[],rel:[20,27],isbp:['E27','D31']},
 {n:27,t:'Clean transport document',k:['clean','claused','foul','dirty bill','defective','damaged packaging','torn','wet','notation','unclean','clean on board'],
  q:['What makes a bill of lading unclean?','Does a B/L have to say "clean"?'],
  sum:'Banks accept only clean transport documents: ones with no clause or notation expressly declaring a defective condition of the goods or their packaging. The word "clean" needn’t appear, even if the credit asks for a "clean on board" document.',
  pts:[['27','A clause expressly declaring defective goods or packaging makes the document unclean.'],['27','The word "clean" isn’t required.']],
  ex:{kind:'Typical discrepancy',s:'B/L notation: "cartons wet and torn".',why:'It expressly declares defective packaging.',fix:'Repack before loading. A "clean" stamp won’t cancel a defect clause.'},
- cases:[],rel:[20,26,5],isbp:'E20–E21'},
+ cases:[],rel:[20,26,5],isbp:['E20']},
 {n:28,t:'Insurance document and coverage',k:['insurance','insure','insured','policy','insurance certificate','cover','coverage','110','110%','cover note','all risks','institute cargo clauses','icc','underwriter','open cover','cif value','cip value','deductible','excess','franchise','insurance date'],
  q:['How much insurance cover is needed?','Can the insurance certificate be dated after shipment?','Is a cover note acceptable?'],
  sum:'An insurance policy, certificate or declaration under an open cover must be issued and signed by an insurer, underwriter or their agent. Cover notes aren’t accepted. Cover must be in the credit’s currency, effective no later than shipment, and, unless the credit says otherwise, at least 110% of the CIF or CIP value, covering the route stated in the credit.',
  pts:[['28(a)','Issued and signed by an insurer, underwriter, or their agent or proxy.'],['28(b)','If it shows more than one original, all of them must be presented.'],['28(c)','Cover notes aren’t accepted.'],['28(e)','Dated no later than shipment, unless it shows cover effective from no later than shipment.'],['28(f)(i)','In the credit’s currency.'],['28(f)(ii)','If no amount is stated, at least 110% of the CIF or CIP value. If that can’t be worked out from the documents, 110% of the greater of the amount claimed and the gross invoice value.'],['28(f)(iii)','Cover from at least the place of taking in charge or shipment to the place of discharge or final destination in the credit.'],['28(g)–(j)','Risks as the credit states; vague terms like "usual risks" are ignored; "all risks" wording is accepted; exclusion clauses and a deductible may appear.']],
  ex:{kind:'Typical discrepancy',s:'CIF invoice for USD 250,000. Insurance certificate for EUR 250,000, dated two days after the on-board date.',why:'Wrong currency, below 110% (USD 275,000 needed), and dated after shipment without showing earlier cover.',fix:'Cover USD 275,000 or more, in USD, effective no later than the shipment date.'},
- cases:[],rel:[14,20],isbp:'K1–K23',inco:['CIF','CIP']},
+ cases:[],rel:[14,20],isbp:['K'],inco:['CIF','CIP']},
 {n:29,t:'Extension of expiry date or last day for presentation',k:['weekend','holiday','sunday','saturday','closed','bank holiday','public holiday','extension','extended','next banking day','expiry on holiday'],
  q:['What if the expiry date falls on a bank holiday?','Is the shipment date extended too?'],
  sum:'If the expiry date or the last day for presentation falls on a day the bank is closed, for reasons other than force majeure under Art. 36, it extends to the next banking day. The latest shipment date is never extended.',
  pts:[['29(a)','Closed for reasons other than Art. 36: expiry or last presentation day moves to the first following banking day.'],['29(b)','The nominated bank must tell the issuing or confirming bank that presentation was made within the extended period.'],['29(c)','The latest shipment date isn’t extended.']],
  ex:{kind:'Typical discrepancy',s:'Expiry and latest shipment date both fall on Sunday 15 November, when the bank is closed. The goods ship on Monday the 16th and the documents are presented the same day.',why:'Presentation on Monday is in time, because expiry moves to the next banking day. Shipment on Monday is late, because the latest shipment date never moves.',fix:'Plan shipment against the stated date, not the extended one.'},
- cases:[],rel:[6,36,33],isbp:''},
+ cases:[],rel:[6,36,33],isbp:[]},
 {n:30,t:'Tolerance in credit amount, quantity and unit prices',k:['tolerance','about','approximately','circa','more or less','quantity','amount','unit price','short shipment','over shipment','5%','10%','pieces','pcs','bulk','weight','excess'],
  q:['Can I ship 5% more than the credit says?','What does "about" allow?','Can I draw less than the full amount?'],
  sum:'"About" or "approximately" allows 10% more or less on the amount, quantity or unit price it qualifies. Without that, quantity may vary by 5% either way unless it’s stated in packing units or individual items, as long as the total drawing stays within the credit amount.',
  pts:[['30(a)','"About" or "approximately": plus or minus 10% on what it refers to.'],['30(b)','Plus or minus 5% on quantity, unless stated in packing units or individual items, and the drawing must not exceed the credit amount.'],['30(c)','Up to 5% less in amount is allowed when the full quantity is shipped (or no quantity is stated) and the unit price isn’t reduced. Doesn’t apply if the credit sets its own tolerance or uses "about".']],
  ex:{kind:'Typical discrepancy',s:'Credit: 50,000 pcs of T-shirts, no "about". Invoice: 52,000 pcs.',why:'Items counted individually get no 5% tolerance.',fix:'Ship the exact quantity, or ask for "about 50,000 pcs" in the credit.'},
- cases:[],rel:[18,31,14],isbp:'C14'},
+ cases:[],rel:[18,31,14],isbp:['C14']},
 {n:31,t:'Partial drawings or shipments',k:['partial','partial shipment','partial shipments','partial drawing','split shipment','two vessels','multiple shipments','part shipment','several vessels'],
  q:['Are partial shipments allowed by default?','Is shipping on two vessels a partial shipment?'],
  sum:'Partial drawings or shipments are allowed unless the credit says otherwise. Several sets of transport documents showing shipment on the same means of conveyance, for the same journey and destination, aren’t a partial shipment, even with different dates or ports of loading.',
  pts:[['31(a)','Partials allowed by default.'],['31(b)','Same vessel, same journey, same destination: not partial, even with different dates or loading ports. Shipment on more than one means of conveyance in the same mode is partial, even if they leave the same day for the same place.'],['31(c)','Several courier or post receipts from the same place, on the same date, to the same destination aren’t partial.']],
  ex:{kind:'Typical discrepancy',s:'The credit prohibits partial shipments. The goods go on two vessels on the same day to the same port.',why:'More than one means of conveyance counts as a partial shipment.',fix:'Use one vessel, or have the credit amended to allow partials.'},
- cases:[],rel:[30,32],isbp:''},
+ cases:[],rel:[30,32],isbp:['E17','D21']},
 {n:32,t:'Instalment drawings or shipments',k:['instalment','installment','instalments','schedule','monthly','period','missed shipment','staggered','shipment schedule'],
  q:['What happens if I miss one instalment?'],
  sum:'If a credit requires drawings or shipments by instalments within set periods and one isn’t drawn or shipped in its period, the credit stops being available for that instalment and every later one.',
  pts:[['32','Missing an instalment period ends availability for that instalment and all later ones.']],
  ex:{kind:'Typical discrepancy',s:'Monthly shipments January to June. February is missed; March ships on time.',why:'The credit is no longer available for February or any later instalment, March included.',fix:'Get an amendment before the missed period ends.'},
- cases:[],rel:[31,10],isbp:''},
+ cases:[],rel:[31,10],isbp:['C16']},
 {n:33,t:'Hours of presentation',k:['hours','banking hours','after hours','closing time','evening','opening hours','cut-off','late in the day'],
  q:['Can the bank refuse documents delivered after closing time?'],
  sum:'A bank has no obligation to accept a presentation outside its banking hours.',
  pts:[['33','No obligation to accept presentation outside banking hours.']],
  ex:{kind:'Typical situation',s:'The courier delivers the documents at 18:30 on the expiry date, after the bank has closed.',why:'The bank can treat the documents as presented the next banking day, which is after expiry.',fix:'Deliver during banking hours, and well before the last day.'},
- cases:[],rel:[6,29],isbp:''},
+ cases:[],rel:[6,29],isbp:[]},
 {n:34,t:'Disclaimer on effectiveness of documents',k:['forged','forgery','fake','fraud','fraudulent','genuine','genuineness','falsified','liability','accuracy','legal effect'],
  q:['Is the bank liable if a document is forged?'],
  sum:'A bank isn’t liable for the form, sufficiency, accuracy, genuineness, falsification or legal effect of any document, nor for the description, quantity, condition or value of the goods, nor for the good faith or performance of anyone involved.',
  pts:[['34','No liability for the genuineness or legal effect of documents.'],['34','No liability for the goods themselves or for the conduct of the shipper, carrier, insurer or anyone else.']],
  ex:{kind:'Typical situation',s:'After paying in good faith against complying documents, the bank learns the inspection certificate was forged.',why:'The bank examined on the face and isn’t liable for genuineness. Remedies against a fraudster are a question of law outside UCP.',fix:'Use reputable inspection companies and know your counterparty.'},
- cases:[],rel:[4,5,14],isbp:''},
+ cases:[],rel:[4,5,14],isbp:[]},
 {n:35,t:'Disclaimer on transmission and translation',k:['lost','lost in transit','lost documents','courier lost','delay','delayed','translation','translate','swift error','mutilated','transmission','technical terms'],
  q:['What if the documents are lost in the post?','Does the bank translate documents?'],
  sum:'A bank isn’t liable for delay, loss in transit, mutilation or other errors in sending messages or documents as the credit requires. If a nominated bank finds a presentation complying and forwards the documents, the issuing or confirming bank must still honour, negotiate or reimburse even if the documents are lost on the way.',
  pts:[['35','No liability for delays, losses or errors in transmission when sent as the credit requires.'],['35','Documents lost in transit after a nominated bank found them complying: the issuing or confirming bank must still honour or reimburse.'],['35','Banks may pass on technical terms without translating them.']],
  ex:{kind:'Typical situation',s:'The nominated bank finds the documents complying, pays, and couriers them to the issuing bank. The courier loses them.',why:'The issuing bank must still reimburse, because a nominated bank had determined compliance.',fix:'Keep scans, courier tracking and a record of the compliance decision.'},
- cases:['bulgrains'],rel:[16,15],isbp:''},
+ cases:['bulgrains'],rel:[16,15],isbp:[]},
 {n:36,t:'Force majeure',k:['force majeure','war','strike','riot','flood','disaster','pandemic','lockdown','terrorism','act of god','interruption','bank closed'],
  q:['What happens if the bank closes because of a strike or disaster?'],
  sum:'A bank isn’t liable for the interruption of its business by acts of God, riots, civil commotion, insurrection, wars, acts of terrorism, strikes, lockouts or other causes beyond its control. When it reopens, it won’t honour or negotiate under a credit that expired during the interruption.',
  pts:[['36','No liability for business interruption from causes beyond its control.'],['36','No honour or negotiation after reopening under a credit that expired during the interruption.']],
  ex:{kind:'Typical situation',s:'Floods close the nominated bank for a week, and the credit expires during the closure.',why:'Art. 29 extensions don’t cover force majeure. The bank won’t pay on reopening.',fix:'Ask the applicant and issuing bank for an amendment extending expiry.'},
- cases:[],rel:[29,6],isbp:''},
+ cases:[],rel:[29,6],isbp:[]},
 {n:37,t:'Disclaimer for acts of an instructed party',k:['charges','fees','commission','bank charges','correspondent','instructed bank','foreign law','who pays charges'],
  q:['Who pays the bank charges if the beneficiary doesn’t?'],
  sum:'A bank that uses another bank does so for the applicant’s account and risk, and isn’t liable if its instructions aren’t carried out. The instructing bank is liable for the other bank’s charges, and if the credit puts charges on the beneficiary but they can’t be collected, the issuing bank remains liable.',
  pts:[['37(a)–(b)','Using another bank is for the applicant’s account and risk; no liability if that bank doesn’t follow instructions.'],['37(c)','The instructing bank is liable for the instructed bank’s charges. If charges for the beneficiary can’t be collected, the issuing bank pays them. Advising shouldn’t be made conditional on receipt of charges.'],['37(d)','The applicant is bound by, and must indemnify banks against, foreign laws and usages.']],
  ex:{kind:'Typical situation',s:'The credit says all charges outside Finland are for the beneficiary. The credit expires unused, and the advising bank can’t collect its fee.',why:'The issuing bank remains liable for those charges.',fix:'Agree charges clearly in the sale contract, and budget for them.'},
- cases:[],rel:[9,13],isbp:''},
+ cases:[],rel:[9,13],isbp:[]},
 {n:38,t:'Transferable credits',k:['transfer','transferable','transferred','second beneficiary','first beneficiary','middleman','intermediary','trader','substitute invoice','transferring bank'],
  q:['Can I transfer the credit to my supplier?','What can be changed when a credit is transferred?'],
  sum:'A credit marked "transferable" can be made available, in whole or part, to a second beneficiary. It can be transferred only once, though a transfer back to the first beneficiary doesn’t count. Some terms may be reduced, and the first beneficiary may substitute its own invoice and draft.',
  pts:[['38(a)','No bank has to transfer beyond what it expressly agrees.'],['38(b)','Only a credit expressly stated to be "transferable" can be transferred.'],['38(d)','Partial transfers to several second beneficiaries are allowed if partials are; no further transfer by a second beneficiary.'],['38(g)','The amount, unit price, expiry, presentation period and latest shipment date may be reduced; the insurance percentage may be increased; the first beneficiary’s name may replace the applicant’s.'],['38(h)–(i)','The first beneficiary may substitute its own invoice and draft. If it fails to on first demand, the transferring bank may present the second beneficiary’s documents as they are.']],
  ex:{kind:'Typical situation',s:'A trading house transfers a credit to its Gazipur factory but doesn’t substitute its invoice when the transferring bank asks.',why:'The bank may send the factory’s documents straight to the issuing bank, revealing the supplier and its price.',fix:'Substitute invoices promptly on first demand.'},
- cases:[],rel:[39,18],isbp:''},
+ cases:[],rel:[39,18],isbp:['C1']},
 {n:39,t:'Assignment of proceeds',k:['assign','assignment','proceeds','assignment of proceeds','supplier payment','back to back','back-to-back'],
  q:['Can I assign the payment to my supplier?'],
  sum:'A credit not being transferable doesn’t affect the beneficiary’s right to assign its proceeds under the applicable law. This covers the money only, not the right to perform under the credit.',
  pts:[['39','Proceeds can be assigned under the applicable law.'],['39','Assignment covers money, not the right to present documents.']],
  ex:{kind:'Typical situation',s:'The beneficiary assigns the proceeds to its fabric supplier and assumes the supplier can now present documents.',why:'Assignment moves money, not the right to present.',fix:'If the supplier must present, use a transferable credit or a back-to-back credit.'},
- cases:[],rel:[38],isbp:''}
+ cases:[],rel:[38],isbp:[]}
 ];
 })();
 
@@ -1078,7 +1130,7 @@ TK.UCP=[
     if(!r.length){box.innerHTML='<div class="noresult"><b>No article matched "'+esc(raw)+'".</b> Try a single keyword such as <i>insurance</i>, <i>refusal</i> or <i>tolerance</i>, an article number, or pick from the list.</div>';return}
     var h='<p class="rs-h">'+(r.length===1?'Best match':'Best matches')+' for "'+esc(raw)+'"</p><ol class="rs">';
     r.forEach(function(x,i){
-      h+='<li><a href="#ucp/'+x.a.n+'" class="'+(i===0?'top':'')+'"><b>'+x.a.n+'</b><span><strong>'+esc(x.a.t)+'</strong><em>'+esc(x.a.sum.split('. ')[0])+'.</em></span></a></li>';
+      h+='<li><a href="#ucp/'+x.a.n+'" class="'+(i===0?'top':'')+'"><b>'+x.a.n+'</b><span><strong>'+esc(x.a.t)+'</strong><em>'+esc(x.a.sum.split('. ')[0].replace(/\.$/,''))+'.</em></span></a></li>';
     });
     box.innerHTML=h+'</ol>';
     open(r[0].a.n,false);
@@ -1102,7 +1154,7 @@ TK.UCP=[
     }
     var rel=a.rel.map(function(r){return '<a class="chip" href="#ucp/'+r+'">Art. '+r+' '+esc(BY[r].t.length>34?BY[r].t.slice(0,32)+'…':BY[r].t)+'</a>'}).join('');
     if(a.inco)rel+=a.inco.map(function(k){return '<a class="chip inco" href="#incoterms/'+k+'">'+k+' on the Incoterms map</a>'}).join('');
-    h+='<h4>Related</h4><p class="rel">'+rel+(a.isbp?'<span class="chip isbp">ISBP 821: '+esc(a.isbp)+'</span>':'')+'</p>';
+    h+='<h4>Related</h4><p class="rel">'+rel+(a.isbp&&a.isbp.length&&TK.isbp?TK.isbp.chips(a.isbp):'')+'</p>';
     var art=$('ucpArticle');art.innerHTML=h;
     if(focus){art.focus({preventScroll:true});art.scrollIntoView({behavior:'smooth',block:'start'})}
   }
@@ -1120,6 +1172,746 @@ TK.UCP=[
     open:function(n,focus){if(n&&BY[+n]){open(+n,focus!==false)}},
     current:function(){return cur},
     search:search
+  };
+})();
+
+/* ---------- ISBP 821 Explorer data: plain-English paraphrase by topic, not the ICC text ---------- */
+(function(){
+var TK=window.TK=window.TK||{};
+
+TK.ISBP_SECTIONS=[
+  {s:'A',n:'General principles',kw:['general']},
+  {s:'B',n:'Drafts and maturity dates',kw:['draft','drafts','bill of exchange']},
+  {s:'C',n:'Invoices',kw:['invoice','commercial invoice']},
+  {s:'D',n:'Multimodal transport document',kw:['multimodal','combined transport','mto','fbl']},
+  {s:'E',n:'Bill of lading',kw:['bill of lading','b/l','bl','lading','ocean bill']},
+  {s:'F',n:'Non-negotiable sea waybill',kw:['sea waybill','waybill','swb']},
+  {s:'G',n:'Charter party bill of lading',kw:['charter party','charter','cp bl']},
+  {s:'H',n:'Air transport document',kw:['air waybill','awb','air','airport','flight']},
+  {s:'J',n:'Road, rail and inland waterway documents',kw:['road','rail','cmr','truck','train','barge','inland waterway']},
+  {s:'K',n:'Insurance document and coverage',kw:['insurance','insurance certificate','policy','cover']},
+  {s:'L',n:'Certificate of origin',kw:['certificate of origin','origin']},
+  {s:'M',n:'Packing list',kw:['packing list','packing']},
+  {s:'N',n:'Weight list',kw:['weight list','weight']},
+  {s:'P',n:'Beneficiary’s certificate',kw:['beneficiary certificate','beneficiary statement']},
+  {s:'Q',n:'Analysis, inspection and other certificates',kw:['inspection certificate','analysis certificate','quality certificate','phytosanitary','health certificate','certificate']}
+];
+
+TK.ISBP=[
+/* ---------------- A. General principles ---------------- */
+{s:'A',a:1,b:2,t:'Abbreviations, slashes and commas',k:['abbreviation','abbreviations','ltd','int’l','slash','comma','and/or'],
+ q:['Are abbreviations like Ltd or Int’l acceptable?','What does a slash between two ports mean?'],
+ sum:'Commonly accepted abbreviations can replace full words, and the other way round. Where a credit lists options with a slash or a comma and nothing else explains it, any one of them, or a combination, is allowed.',
+ pts:[['A1','Accepted abbreviations may stand in for full words, and full words for abbreviations.'],['A2(a)','A slash between options, without other context, allows any one of them or a combination.'],['A2(b)','A comma in a list of ports or origins, without other context, works the same way.']],
+ ex:{kind:'Typical situation',s:'Credit: port of loading "Chattogram/Mongla". The bill of lading shows Mongla.',why:'With no other context, the slash allows either port, or both.',fix:'If only one port is acceptable, the credit should name just that port.'},
+ ucp:[3,14]},
+{s:'A',a:3,b:5,t:'Certificates, declarations and statements',k:['certificate','certification','declaration','statement','signed certificate','beneficiary statement'],
+ q:['Does a certificate need to be signed?','Does a certificate need a date?'],
+ sum:'Any certificate, certification, declaration or statement the credit asks for must be signed. Whether it also needs a date depends on the kind of document and the wording required.',
+ pts:[['A3','A required certificate, certification, declaration or statement must be signed.'],['A4','Whether it must be dated depends on its type, the wording the credit asks for and what the document itself says.'],['A5','A certification inside a document that is already signed and dated by the same issuer needs no separate signature or date.']],
+ ex:{kind:'Typical discrepancy',s:'The credit asks for a statement that samples were sent to the buyer. The beneficiary presents it unsigned on its letterhead.',why:'Required certificates and statements must be signed.',fix:'Sign every certificate or statement the credit calls for.'},
+ ucp:[14,3]},
+{s:'A',a:6,b:6,t:'Copies of transport documents',k:['copy of bill of lading','copy b/l','non-negotiable copy','copies','21 days','copy transport document'],
+ q:['Do copies of the B/L have to be presented within 21 days?'],
+ sum:'Copies of transport documents fall outside UCP 600 Articles 19 to 25. They are examined only against what the credit says, must not conflict with other data, and are not caught by the 21-day presentation rule.',
+ pts:[['A6(a)','Copies are not governed by Articles 19–25 and are examined only as the credit states.'],['A6(b)','Their data need not match other documents exactly, but must not conflict.'],['A6(c)','The 21-day limit does not apply, so they can be presented any time before expiry.']],
+ ex:{kind:'Typical situation',s:'The credit asks only for a copy of the bill of lading, because the originals went to the buyer. Documents arrive 35 days after shipment, before expiry.',why:'The 21-day rule in Art. 14(c) applies to original transport documents. Copies only have to arrive before expiry.',fix:'Present before expiry, and make sure the copy doesn’t conflict with the invoice.'},
+ ucp:[14,17]},
+{s:'A',a:7,b:9,t:'Corrections and alterations',k:['correction','corrections','alteration','altered','crossed out','authenticate','authentication','initials','legalised','legalized','font','handwriting'],
+ q:['Who must authenticate a correction?','Is a different font a correction?'],
+ sum:'Corrections in documents the beneficiary issues need no authentication, unless the document is legalised or certified. Corrections in anyone else’s document must be authenticated by the issuer or its agent. Mixed fonts or handwriting are not, on their own, corrections.',
+ pts:[['A7(a)','Beneficiary documents: no authentication needed, unless legalised or certified, when the certifying body must authenticate.'],['A7(b)','Other issuers’ documents: the issuer or its agent authenticates, plus any legalising body.'],['A7(c)','Corrections on copies need no authentication.'],['A8','One authentication can cover several corrections, or each can be authenticated separately.'],['A9','Different fonts, sizes or handwriting don’t by themselves show a correction.']],
+ ex:{kind:'Typical discrepancy',s:'On a certificate of origin legalised by a chamber of commerce, the quantity is crossed out and rewritten, initialled only by the exporter.',why:'In a legalised document, the body that legalised it must also authenticate the correction.',fix:'Have the chamber authenticate the change, or reissue the certificate.'},
+ ucp:[14]},
+{s:'A',a:10,b:10,t:'Courier receipts for sending documents',k:['courier receipt','proof of dispatch','documents sent to applicant','copy documents sent','dhl receipt','post receipt'],
+ q:['How is a courier receipt for sending documents to the buyer examined?'],
+ sum:'When a credit asks for a courier or postal receipt as proof that documents or samples were sent, for example copy documents to the buyer, it is not examined under Article 25. It is checked only against what the credit states.',
+ pts:[['A10','Receipts for sending documents, notices and the like are examined only to the extent the credit states.']],
+ ex:{kind:'Typical situation',s:'The credit asks for a courier receipt showing one set of copy documents sent to the applicant. The receipt shows the courier, the date and the applicant’s name.',why:'It is checked only for what the credit asks. Art. 25’s rules for receipts covering goods don’t apply.',fix:'Make sure it shows the addressee and anything else the credit names.'},
+ ucp:[25]},
+{s:'A',a:11,b:16,t:'Dates',k:['date','dated','undated','issue date','after shipment','before shipment','within','not later than','from','after','date format','signing date'],
+ q:['Which documents must be dated?','Can an inspection certificate be dated after shipment?','How do I count days "after" shipment?'],
+ sum:'Drafts, insurance documents and original transport documents must always carry a date. Other documents may be dated after shipment, unless they show something that had to happen before it. ISBP also explains how "within", "not later than", "from" and "after" work when you count days.',
+ pts:[['A11','Drafts, insurance documents and original transport documents must be dated even if the credit doesn’t ask; other documents can meet a dating requirement through an issue date, a reference date or an event date.'],['A12','Certificates such as analysis or inspection may be dated after shipment, but a pre-shipment event must be shown to have happened by the shipment date.'],['A13','If a document shows an issue date and a later signing date, it is treated as issued on the signing date.'],['A14','"Not later than" and "at least … before" set a latest date; how "within" counts depends on the wording around it.'],['A15','"From" and "after" exclude the starting date when counting maturity or presentation periods.'],['A16','Any date format is fine if the date is clear; writing the month in words avoids confusion.']],
+ ex:{kind:'Typical discrepancy',s:'The credit calls for a pre-shipment inspection certificate. It is dated two days after the on-board date and doesn’t say when the inspection took place.',why:'A pre-shipment event must be shown to have occurred on or before shipment.',fix:'Date it no later than shipment, or state the inspection date.'},
+ ucp:[3,14]},
+{s:'A',a:17,b:17,t:'Boxes, fields and blank spaces',k:['box','field','blank','empty box','space','not completed','applicant box'],
+ q:['Must every box on a form be filled in?'],
+ sum:'A box, field or space on a form doesn’t have to be completed just because it is there. The applicant’s details on an invoice needn’t sit under a heading that says "Applicant".',
+ pts:[['A17(a)','Having a box on the form doesn’t mean it must be filled in.'],['A17(b)','Applicant details on an invoice needn’t appear in a particular box or under an "Applicant" heading.']],
+ ex:{kind:'Typical situation',s:'A bill of lading leaves the "Pre-carriage by" box empty.',why:'An empty box isn’t a discrepancy unless the credit or the rules need that data.',fix:'Complete only what the credit or UCP calls for.'},
+ ucp:[14,18]},
+{s:'A',a:18,b:18,t:'Forwarder receipts and delivery notes',k:['delivery note','delivery order','cargo receipt','forwarder certificate of receipt','fcr','mate’s receipt','forwarder’s certificate'],
+ q:['Is a forwarder’s cargo receipt a transport document?'],
+ sum:'Delivery notes, delivery orders, cargo receipts, forwarder’s certificates of receipt and similar documents are not transport documents under UCP 600. They are examined only as the credit states, and shipment-based day limits don’t apply to them.',
+ pts:[['A18(a)','These documents are examined only as the credit states, not under the transport articles.'],['A18(b)','Shipment-based day limits are ignored; only a period tied to the document’s own date applies.']],
+ ex:{kind:'Typical situation',s:'The credit calls for a forwarder’s cargo receipt (FCR). It is presented 30 days after its issue date, before expiry.',why:'The 21-day rule for transport documents doesn’t apply. Only a period the credit sets for this document counts.',fix:'Check whether the credit sets its own presentation period for the FCR.'},
+ ucp:[14,19]},
+{s:'A',a:19,b:19,t:'Expressions UCP 600 doesn’t define',k:['shipping documents','stale documents acceptable','third party documents acceptable','third party documents not acceptable','exporting country','shipping company','documents acceptable as presented','undefined'],
+ q:['What does "shipping documents" mean?','What does "stale documents acceptable" allow?'],
+ sum:'Credits often use expressions that UCP 600 doesn’t define. ISBP gives each a standard meaning, so everyone reads them the same way.',
+ pts:[['A19','"Shipping documents": every required document except drafts, teletransmission reports and receipts for sending documents.'],['A19','"Stale documents acceptable": documents may be presented more than 21 days after shipment, as long as it is before expiry.'],['A19','"Third party documents acceptable": any document with no named issuer, other than a draft, may come from someone other than the beneficiary.'],['A19','"Third party documents not acceptable" has no meaning and is disregarded.'],['A19','"Exporting country": the beneficiary’s country, the country of origin, the country where the carrier took the goods, or the country of shipment.'],['A19','"Shipping company" (in a certificate about a transport document): the carrier, master or, for charter party bills, owner or charterer, or an agent.'],['A19','"Documents acceptable as presented": a partial set is fine within expiry and the available amount; other compliance checks don’t apply.']],
+ ex:{kind:'Typical situation',s:'Field 47A says "stale documents acceptable". Documents arrive 30 days after shipment, five days before expiry.',why:'The 21-day limit no longer applies; presentation only has to be before expiry.',fix:'Still present before expiry.'},
+ ucp:[14,1]},
+{s:'A',a:20,b:20,t:'Issuer of documents',k:['issuer','issued by','letterhead','named issuer','who issues'],
+ q:['How do I show that a named party issued a document?'],
+ sum:'When the credit says a named party must issue a document, that is shown by the document being on its letterhead or, without letterhead, by that party completing or signing it.',
+ pts:[['A20','A named issuer is shown by its letterhead or, if there is none, by its completion or signature of the document.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: inspection certificate issued by "SGS". The certificate is on plain paper, signed by a person with no reference to SGS.',why:'Nothing shows that SGS issued it.',fix:'Use the named issuer’s letterhead or a signature block identifying it.'},
+ ucp:[14,3]},
+{s:'A',a:21,b:21,t:'Language',k:['language','english','translation','foreign language','bilingual'],
+ q:['Can documents be in a different language from the credit?'],
+ sum:'If the credit names a language, the data it or UCP requires must appear in that language. If it is silent, any language will do, though a confirming or nominated bank may limit what it accepts.',
+ pts:[['A21(a)','A stated language applies to all required data.'],['A21(b)','No language stated: documents may be in any language.'],['A21(c)','A confirming or nominated bank may restrict the languages it accepts.'],['A21(d)','Banks don’t examine data in languages beyond those required or allowed.'],['A21(e)','Names, stamps, endorsements and printed headings may be in another language.']],
+ ex:{kind:'Typical discrepancy',s:'The credit requires documents in English. The certificate of origin is entirely in Bengali.',why:'The required data must appear in the stated language.',fix:'Issue it in English, or bilingually. Stamps and printed headings may stay as they are.'},
+ ucp:[14]},
+{s:'A',a:22,b:22,t:'Calculations',k:['calculation','arithmetic','totals','unit price times quantity','wrong total','maths'],
+ q:['Do banks check the arithmetic in documents?'],
+ sum:'Banks don’t check the detailed arithmetic in a document. They only check that the totals don’t conflict with the credit or other required documents.',
+ pts:[['A22','Only stated totals are checked, against the credit and other documents.']],
+ ex:{kind:'Typical situation',s:'One invoice line has a rounding error, but the grand total matches the credit and the draft.',why:'Detailed calculations aren’t examined, only totals.',fix:'Fix it anyway: the buyer will notice.'},
+ ucp:[14,18]},
+{s:'A',a:23,b:23,t:'Misspellings and typing errors',k:['typo','typing error','misspelling','spelling mistake','misspelt','misspelled','mistyped'],
+ q:['Is a typo a discrepancy?'],
+ sum:'A misspelling or typing error that doesn’t change the meaning of a word or sentence isn’t a discrepancy. One that changes a figure or what a word means is.',
+ pts:[['A23','Harmless typos are acceptable; errors that change a figure or meaning are not.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: "Model 321 sewing machines". Invoice: "Model 312 sewing machines".',why:'A changed model number changes the meaning. That’s a conflict, not a harmless typo. "Machnes" for "machines" would be fine.',fix:'Proofread every figure and code against the credit.'},
+ ucp:[14]},
+{s:'A',a:24,b:25,t:'Multiple pages and attachments',k:['pages','multi-page','attachment','rider','continuation sheet','page numbering','which page to sign'],
+ q:['Where must a multi-page document be signed?'],
+ sum:'Pages that are bound, numbered in sequence or cross-referenced count as one document. If a multi-page document must be signed and the credit doesn’t say where, a signature anywhere on it is enough.',
+ pts:[['A24','Linked pages, attachments and riders form one document.'],['A25','If no position is specified, the signature may be on any page.']],
+ ex:{kind:'Typical situation',s:'A three-page packing list is signed only on page 3.',why:'Linked pages are one document, and one signature covers it.',fix:'Number the pages ("page 1 of 3") so they clearly belong together.'},
+ ucp:[14]},
+{s:'A',a:26,b:26,t:'Non-documentary conditions',k:['non-documentary','non documentary','condition','47a','conflict with condition','vessel age'],
+ q:['What is a non-documentary condition?','Do I need a document for every condition in field 47A?'],
+ sum:'A condition in the credit that no document is required to show doesn’t need to be evidenced. But the documents presented must not conflict with it.',
+ pts:[['A26','No document is needed to show a non-documentary condition, but stipulated documents must not contradict it.']],
+ ex:{kind:'Typical discrepancy',s:'Field 47A: "goods to be packed in wooden crates". No document has to show packing, but the packing list says "cartons".',why:'The condition needs no evidence, but the documents mustn’t contradict it.',fix:'Check every document against the conditions in 47A.'},
+ ucp:[14]},
+{s:'A',a:27,b:31,t:'Originals and copies',k:['original','originals','copy','copies','duplicate','triplicate','full set','number of originals','photocopy','second original'],
+ q:['How many originals must be presented?','Is a "duplicate" an original?'],
+ sum:'A document with an apparently original signature, mark, stamp or label is an original unless it says it is a copy, and words like "duplicate" don’t stop it being one. Present at least the number of originals the credit or UCP asks for; for transport and insurance documents, every original the document says was issued.',
+ pts:[['A27','Apparently original signature, mark, stamp or label: an original, unless marked as a copy.'],['A28','"Duplicate", "triplicate" or "second original" can still be originals.'],['A29','Present at least the number the credit or UCP requires; for transport and insurance documents, the number stated on them. A full set is fine where fewer were asked for.'],['A30','If the credit forbids originals, or disposes of all originals elsewhere, none may be presented.'],['A31','Originals are signed where required; copies need neither signature nor date.']],
+ ex:{kind:'Typical discrepancy',s:'The bill of lading says three originals were issued. The credit asks for a full set; two are presented and one went to the buyer.',why:'For transport documents, the number stated on the document is the full set.',fix:'Present all of them, or have the credit ask for two out of three.'},
+ ucp:[17,20]},
+{s:'A',a:32,b:34,t:'Shipping marks',k:['shipping marks','marks and numbers','container number','carton marks','marks'],
+ q:['Must every document show the same shipping marks?'],
+ sum:'Where a document shows shipping marks, they must include what the credit specifies, though not necessarily in the same order. Extra information is fine, and a container number alone on a transport document is acceptable.',
+ pts:[['A32','Marks must show the details the credit specifies, in any order.'],['A33','Additional information in the marks is acceptable.'],['A34','A transport document showing only the container number doesn’t conflict with fuller marks elsewhere.']],
+ ex:{kind:'Typical situation',s:'The packing list shows full marks; the bill of lading shows only the container number.',why:'That’s normal for container shipments and isn’t a conflict.',fix:'Make sure any marks that do appear include what the credit requires.'},
+ ucp:[14]},
+{s:'A',a:35,b:38,t:'Signatures',k:['signature','signed','sign','stamp','chop','facsimile','electronic signature','countersigned','countersignature','signed and stamped','letterhead'],
+ q:['Is a stamp a signature?','What does "signed and stamped" require?'],
+ sum:'A signature needn’t be handwritten: facsimile, perforated, stamped, symbolic and electronic signatures all count. A signature on a party’s letterhead is that party’s signature. A signature box doesn’t always need filling, but a document "not valid unless countersigned" must be countersigned.',
+ pts:[['A35','Many signature methods qualify; "signed and stamped" means a signature plus the signer’s name. A bare statement that a document is electronically authenticated is not a signature, but a statement that it can be verified on a website is (banks won’t visit the site).'],['A36','A signature on a named party’s letterhead counts as that party’s; a branch signature counts as the issuer’s.'],['A37','A box for a signature doesn’t always need one, for example the shipper’s box on an air waybill.'],['A38','A "not valid unless countersigned" document needs the countersignature and name in the designated place.']],
+ ex:{kind:'Typical discrepancy',s:'The credit requires a "signed commercial invoice". The invoice only says "electronically authenticated", with no signature.',why:'A bare statement of electronic authentication isn’t an electronic signature.',fix:'Add a signature by any recognised method.'},
+ ucp:[3,18]},
+{s:'A',a:39,b:41,t:'Document titles and combined documents',k:['title','document title','combined document','named document','two functions','packing and weight list'],
+ q:['Does the document title have to match the credit?','Can one document serve as packing list and weight list?'],
+ sum:'A document’s title doesn’t decide compliance: its content must fulfil the function of the required document. Documents the credit lists separately are normally presented separately, but a single document covering several functions can be accepted when it shows all the data each one needs.',
+ pts:[['A39','Content and function matter, not the title.'],['A40','Separately required documents are presented separately; a combined document can work if it shows everything each requires.'],['A41','One document covering several required functions is acceptable if each function is shown.']],
+ ex:{kind:'Typical situation',s:'The credit asks for a packing list and a weight list. The beneficiary presents one "packing and weight list".',why:'It can satisfy both if it fulfils each function and shows all the required data.',fix:'Check the credit doesn’t require separate documents or different issuers.'},
+ ucp:[14]},
+
+/* ---------------- B. Drafts ---------------- */
+{s:'B',a:1,b:3,t:'Drawee and tenor',k:['drawee','tenor','usance','sight','days after','maturity','draft drawn on'],
+ q:['Who must the draft be drawn on?','How is maturity worked out from the B/L date?'],
+ sum:'A draft must be drawn on the bank the credit names, and its tenor must follow the credit. The maturity date must be possible to work out from the draft itself; where tenor runs from the bill of lading date, the on-board date counts.',
+ pts:[['B1','Drawn on the bank named in the credit; drafts are examined only to the extent of this section.'],['B2','Tenor follows the credit; maturity must be determinable from the draft; the on-board date is the B/L date; "from" and "after" start the day after; rules for multiple on-board dates.'],['B3','The same approach applies to any other basis for maturity.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: draft at 60 days after B/L date on the confirming bank. The draft reads "60 days sight" and is drawn on the buyer.',why:'Wrong tenor and wrong drawee. A credit can never be available by a draft on the applicant.',fix:'Copy the tenor wording and drawee straight from the credit.'},
+ ucp:[6,2]},
+{s:'B',a:4,b:7,t:'Maturity date and payment',k:['maturity date','due date','payment date','deferred payment','grace days','banking day','non-banking day'],
+ q:['What if maturity falls on a weekend?'],
+ sum:'A maturity date written on the draft must reflect the credit. For tenors after sight, maturity runs from a complying presentation; with discrepancies it depends on the refusal. Payment is due in immediately available funds on the due date, or the next banking day, with no grace days. The same rules apply to deferred payment credits without a draft.',
+ pts:[['B4','An actual maturity date written on the draft must reflect the credit’s terms.'],['B5','After-sight tenors run from presentation of complying documents; with discrepancies, it depends on whether and when a refusal is given.'],['B6','The same calculations apply to deferred payment, and to negotiation without a draft.'],['B7','Pay on the due date, or the next banking day, in immediately available funds; grace days and remittance delays don’t extend it.']],
+ ex:{kind:'Typical situation',s:'Maturity falls on a Saturday.',why:'Payment is due on the next banking day, with no grace days added.',fix:'Plan cash flow around the next banking day.'},
+ ucp:[7,2]},
+{s:'B',a:8,b:15,t:'Drawing, signing, amounts and endorsement',k:['drawer','amount in words','amount in figures','words and figures','endorsement','swift address','formerly known as'],
+ q:['What if the amount in words differs from the figures?'],
+ sum:'The beneficiary draws, signs and dates the draft. It must be for the amount demanded, in the credit’s currency, with words and figures agreeing; where they conflict, the words prevail. It is endorsed where needed.',
+ pts:[['B8','The beneficiary draws, signs and dates it; a name change is fine if shown as "formerly known as".'],['B9','A drawee given by SWIFT address may be shown by that address or the bank’s full name.'],['B10–B12','Who to draw on for negotiation and acceptance credits, and what to do if a nominated bank won’t act.'],['B13','The draft is for the amount demanded.'],['B14','Words must match figures and show the credit’s currency; if they conflict, words govern.'],['B15','Endorse where necessary.']],
+ ex:{kind:'Typical discrepancy',s:'Draft: figures USD 52,500.00, words "US Dollars Fifty Two Thousand".',why:'Words and figures must agree; where they don’t, the words are taken as the amount, which no longer matches the invoice.',fix:'Check words against figures before signing.'},
+ ucp:[6,18]},
+{s:'B',a:16,b:18,t:'Corrections and drafts on the applicant',k:['draft correction','altered draft','draft on applicant','drawn on the buyer'],
+ q:['Can a draft be corrected?','What if the credit asks for a draft on the applicant?'],
+ sum:'Corrections on a draft need the beneficiary’s signature or initials, and the issuing bank should say in the credit if it won’t accept them. A credit must not be available by a draft on the applicant; if one is asked for as a document, it is examined only as the credit states.',
+ pts:[['B16','Corrections are authenticated by the beneficiary.'],['B17','If corrections aren’t allowed, the credit should say so.'],['B18','No availability by drafts on the applicant; if one is required as a document, it is checked only as stated.']],
+ ex:{kind:'Typical situation',s:'The credit lists "draft drawn on applicant" among the documents.',why:'It can be a required document, examined only as the credit says, but payment still comes from the bank.',fix:'Present it as asked.'},
+ ucp:[6]},
+
+/* ---------------- C. Invoices ---------------- */
+{s:'C',a:1,b:2,t:'Title and issuer of the invoice',k:['invoice title','pro-forma','proforma','provisional invoice','tax invoice','commercial invoice','issued by beneficiary','second beneficiary'],
+ q:['Is a tax invoice acceptable as a commercial invoice?','Can I present a pro-forma invoice?'],
+ sum:'Any type of invoice meets a request for an "invoice", but not one marked provisional or pro-forma. An invoice titled simply "invoice" meets a request for a commercial invoice. It must appear issued by the beneficiary, or the second beneficiary under a transfer.',
+ pts:[['C1','Any invoice type qualifies, except provisional or pro-forma; "invoice" meets "commercial invoice", even with a tax statement.'],['C2','Issued by the beneficiary or second beneficiary; a name change is fine as "formerly known as".']],
+ ex:{kind:'Typical discrepancy',s:'The beneficiary presents a "Pro-forma Invoice" because the commercial invoice wasn’t ready.',why:'Pro-forma and provisional invoices don’t meet an invoice requirement.',fix:'Issue the final commercial invoice.'},
+ ucp:[18,38]},
+{s:'C',a:3,b:5,t:'Goods description',k:['description of goods','goods description','corresponds','mirror image','additional data','hs code','partial shipment invoice'],
+ q:['Must the invoice repeat the credit’s description word for word?','Can I add detail to the goods description?'],
+ sum:'The invoice’s description must correspond with the credit. It needn’t mirror it word for word and can be spread across the invoice. It must reflect what was actually shipped, and extra detail is fine unless it changes the nature, classification or category of the goods.',
+ pts:[['C3','Correspond, not mirror; the description may appear in several places on the invoice.'],['C4','Show what was actually shipped, for example a partial shipment, while keeping the credit’s wording.'],['C5','Extra data is allowed unless it changes the nature, classification or category of the goods.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: "100% cotton knitted T-shirts". Invoice: "cotton/polyester blend knitted T-shirts".',why:'The added detail changes the nature of the goods.',fix:'Add detail only where it doesn’t change what the goods are.'},
+ ucp:[18]},
+{s:'C',a:6,b:8,t:'Value, unit prices, currency and deductions',k:['unit price','currency','value','discount','deduction','advance payment','dollar sign','$','usd'],
+ q:['Must the invoice show unit prices?','Is "$" acceptable on a USD credit?'],
+ sum:'The invoice must show the value of the goods, any unit prices the credit states, the credit’s currency and any discount the credit requires. A "$" sign under a USD credit counts as USD unless something points elsewhere, and deductions the credit doesn’t mention, such as an advance payment, may be shown.',
+ pts:[['C6','Show value, stated unit prices, the credit’s currency and any required discount.'],['C7','"$" means USD on a USD credit unless other data suggests a different dollar.'],['C8','Deductions not mentioned in the credit, such as advance payment or discount, may appear.']],
+ ex:{kind:'Typical discrepancy',s:'The credit states a unit price of USD 5.00 per piece. The invoice shows only a lump-sum total.',why:'Unit prices stated in the credit must appear on the invoice.',fix:'Show quantity times unit price, as in the credit.'},
+ ucp:[18,30]},
+{s:'C',a:9,b:10,t:'Trade terms and charges',k:['trade term','incoterms','fob','cif','cfr','cip','fca','dap','incoterms 2020','freight charges','documentation charges'],
+ q:['Must the invoice show the trade term?','Can freight be charged on top of a CIF price?'],
+ sum:'If the credit states a trade term, the invoice must show it, and if the credit names the source, such as Incoterms® 2020, the same source. Charges such as documentation, freight or insurance must sit within the value under that trade term, not on top of it.',
+ pts:[['C9','Show the credit’s trade term and stated source; if the credit gives no source, a revision year may be added.'],['C10','Documentation, freight and insurance charges fall within the value under the stated trade term.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: "CIF Helsinki Incoterms 2020". Invoice: "CIF Helsinki", with freight added as a separate charge.',why:'The source is missing, and freight is part of a CIF price, not an extra.',fix:'Show "CIF Helsinki Incoterms® 2020" and keep freight within the CIF value.'},
+ ucp:[18],inco:['CIF']},
+{s:'C',a:11,b:13,t:'Signature, totals and over-shipment',k:['unsigned invoice','signed invoice','invoice signature','sign the invoice','invoice date','total quantity','weight','measurement','over-shipment','free samples','samples','excess goods'],
+ q:['Does an invoice need a signature or date?','Can I add free samples to the invoice?'],
+ sum:'An invoice needn’t be signed or dated. Its total quantity, weight and measurements must not conflict with other documents, and it must not show goods the credit doesn’t call for, not even free samples.',
+ pts:[['C11','No signature or date needed.'],['C12','Totals must not conflict with other documents.'],['C13','No over-shipment, and no goods outside the credit, even free samples.']],
+ ex:{kind:'Typical discrepancy',s:'The invoice adds "20 pcs free samples, no commercial value" to the 50,000 pieces ordered.',why:'Goods not called for in the credit can’t appear, even free of charge.',fix:'Send samples separately, outside the credit.'},
+ ucp:[18,14]},
+{s:'C',a:14,b:15,t:'Quantity and amount tolerances',k:['tolerance','5%','more or less','quantity variation','short shipment','less than full amount','bulk'],
+ q:['Can I ship 5% more than the credit says?','Can I draw slightly less than the full amount?'],
+ sum:'Unless the credit fixes the quantity in packing units or items, quantity may vary by 5% either way, as long as the amount drawn stays within the credit. Where no quantity is stated and partial shipments are prohibited, an invoice up to 5% below the credit amount counts as full.',
+ pts:[['C14','±5% on quantity, never above the credit amount; no tolerance where quantity is in packing units or items.'],['C15','No quantity stated and partials prohibited: up to 5% below the amount is treated as full.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: 10,000 kg sugar, USD 10,000. Invoice: 10,500 kg at USD 1.00, total USD 10,500.',why:'The 5% quantity tolerance applies, but it can’t take the drawing above the credit amount.',fix:'Invoice no more than the credit amount, or have the credit say "about".'},
+ ucp:[30,18]},
+{s:'C',a:16,b:16,t:'Instalment drawings and shipments',k:['instalment','installment','schedule','monthly shipments','latest dates'],
+ q:['Is a list of shipment dates an instalment schedule?'],
+ sum:'If an instalment isn’t drawn or shipped within its period, the credit ends for that and every later instalment; partial shipments are allowed within each one. A list of latest dates on its own isn’t an instalment schedule.',
+ pts:[['C16(a)','A missed instalment ends availability for it and all later ones; partials are fine within an instalment.'],['C16(b)','A schedule of latest dates alone isn’t instalments; partials are allowed on or before each date.']],
+ ex:{kind:'Typical situation',s:'Credit: "shipment not later than 31 Jan, 28 Feb and 31 Mar", with no quantity per date.',why:'That is a list of latest dates, not an instalment schedule.',fix:'Check whether the credit sets quantities per period before treating it as instalments.'},
+ ucp:[32,31]},
+
+/* ---------------- D. Multimodal ---------------- */
+{s:'D',a:1,b:5,g:'issue',t:'Applying Article 19, issuer and signing',k:['multimodal','combined transport','forwarder','house bill','carrier','signed as agent','fiata'],
+ q:['Is a forwarder’s multimodal document acceptable?'],
+ sum:'A credit calling for a document covering at least two modes brings in UCP Article 19. "Multimodal" and "combined transport" documents are treated alike and the title needn’t match. A forwarder may issue it if Article 19 is met, and a clause rejecting "forwarder" documents is ignored unless the credit sets out how it must be issued. The carrier must be named, and agents must say whom they sign for.',
+ pts:[['D1','Two or more modes: Article 19 applies.'],['D2','Multimodal and combined transport documents are the same; the title needn’t match.'],['D3','A forwarder or other non-carrier may issue it.'],['D4','"Forwarder documents not acceptable" is ignored without detailed issuing rules.'],['D5','Name the carrier; agents state they act for it; a master’s signature is identified as such.']],
+ ex:{kind:'Typical situation',s:'The credit asks for a "combined transport bill of lading". The document is titled "multimodal transport document" and issued by a forwarder signing as carrier.',why:'The titles are interchangeable, and a forwarder may issue it if it signs in a capacity Article 19 allows.',fix:'Check the signature shows the capacity clearly.'},
+ ucp:[19]},
+{s:'D',a:6,b:11,g:'onboard',t:'Dispatch, taking in charge and date of shipment',k:['place of receipt','taking in charge','dispatch','date of shipment','on board notation','first leg by sea'],
+ q:['What is the shipment date on a multimodal document?'],
+ sum:'The issue date is the shipment date unless a dated notation shows dispatch, taking in charge or loading at the place in the credit. If the first leg is by sea from a port, a dated on-board notation is needed. The places must match the credit, though the country may be left out, and "laden on board" style wording equals "shipped on board".',
+ pts:[['D6','Issue date is the shipment date unless a dated notation shows otherwise.'],['D7','First leg by sea from a port: a dated on-board notation is required.'],['D8','A loading port may appear as place of receipt if a dated on-board notation confirms loading there.'],['D9','Places must match the credit; the country can be omitted.'],['D10','For a range, show the actual place.'],['D11','"Laden on board" and similar wording equals "shipped on board".']],
+ ex:{kind:'Typical discrepancy',s:'Credit: taking in charge at Gazipur, final destination Vantaa. The document shows place of receipt "Chattogram".',why:'The place of taking in charge doesn’t match the credit.',fix:'Show Gazipur as the place of receipt.'},
+ ucp:[19,14]},
+{s:'D',a:12,b:14,g:'discharge',t:'Final destination',k:['final destination','place of delivery','port of discharge','range of destinations'],
+ q:['Where must the destination appear?'],
+ sum:'The final destination, port of discharge or airport of destination must match the credit; the country may be omitted. A port of discharge can sit under final destination with a confirming notation, and for a range the document must show the actual place.',
+ pts:[['D12','A discharge port may appear as final destination with a confirming notation.'],['D13','Must match the credit; country optional.'],['D14','For a range, show the actual place.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: final destination Vantaa. Document: final destination Helsinki.',why:'The destination doesn’t match the credit.',fix:'Issue the document to the destination in the credit.'},
+ ucp:[19]},
+{s:'D',a:15,b:20,g:'parties',t:'Originals, consignee, endorsement and notify party',k:['originals','to order','consignee','endorsement','notify party','straight consignment'],
+ q:['Who must endorse a "to order" multimodal document?'],
+ sum:'The same approach as for bills of lading: state how many originals were issued, keep straight consignments free of "to order" wording, have "to order" documents endorsed by or for the shipper, and don’t let applicant details conflict with the credit.',
+ pts:[['D15','State the number of originals; "duplicate" still counts.'],['D16','No "to order" wording for a straight consignment.'],['D17','"To order" needs the shipper’s endorsement, which another party may make for it.'],['D18','Extra notify parties are fine; applicant details mustn’t conflict.'],['D19','Consigned to the issuing bank or applicant: the name is enough.'],['D20','Applicant address and contact details mustn’t conflict with the credit.']],
+ ex:{kind:'Typical discrepancy',s:'The credit requires consignment "to order of the issuing bank". The document is consigned straight to the applicant.',why:'The consignee doesn’t follow the credit, and the bank loses control of the goods.',fix:'Consign as the credit instructs.'},
+ ucp:[19,17]},
+{s:'D',a:21,b:23,g:'tranship',t:'Transhipment, partial shipment and presentation period',k:['transhipment','partial shipment','more than one conveyance','multiple sets','presentation period'],
+ q:['Is transhipment allowed on a multimodal document?'],
+ sum:'Transhipment means unloading and reloading between means of conveyance during the carriage, including between modes, which is normal in multimodal transport. More than one means of conveyance is a partial shipment. With partials prohibited, sets must show the same conveyance and journey, and the latest date sets the presentation period.',
+ pts:[['D21','Transhipment includes reloading between different modes.'],['D22','More than one means of conveyance is a partial shipment.'],['D23','Partials prohibited: same conveyance and journey; the latest date governs.']],
+ ex:{kind:'Typical situation',s:'The credit prohibits transhipment. The document shows truck from Gazipur to Chattogram, then vessel to Helsinki.',why:'One document covering the whole carriage may show transhipment even when the credit prohibits it (Art. 19(c)(ii)).',fix:'Make sure a single document covers the entire carriage.'},
+ ucp:[19,31]},
+{s:'D',a:24,b:26,g:'clean',t:'Clean document and goods description',k:['clean','claused','defective','damaged packaging','goods description'],
+ q:['Does a multimodal document have to say "clean"?'],
+ sum:'The document must not expressly declare the goods or packaging defective. The word "clean" isn’t needed, and goods may be described in general terms that don’t conflict with the credit.',
+ pts:[['D24','No express declaration of defective goods or packaging.'],['D25','"Clean" isn’t required; deleting it isn’t a defect.'],['D26','General description is fine if it doesn’t conflict.']],
+ ex:{kind:'Typical discrepancy',s:'Notation on the document: "12 drums dented".',why:'It expressly declares defective packaging.',fix:'Replace damaged packaging before handing the goods over.'},
+ ucp:[27,19]},
+{s:'D',a:27,b:32,g:'freight',t:'Delivery agent, corrections, freight and release',k:['delivery agent','correction','authenticated','freight prepaid','freight collect','additional costs','demurrage','release of goods'],
+ q:['Who authenticates a correction on a multimodal document?'],
+ sum:'The delivery agent’s address needn’t be at the destination. Corrections must be authenticated by the carrier, master or a named agent. Freight wording may differ from the credit if it doesn’t conflict, costs additional to freight mustn’t appear where the credit bans them, and goods mustn’t be released only against other documents unless all are presented together.',
+ pts:[['D27','The delivery agent may be elsewhere.'],['D28–D29','Corrections authenticated by the carrier, master or named agent; copies need not repeat it.'],['D30','Freight wording may differ if it doesn’t conflict.'],['D31','No additional costs if the credit forbids them; demurrage or detention references don’t count.'],['D32','No release-only-with-other-documents clause unless all are in the presentation.']],
+ ex:{kind:'Typical discrepancy',s:'A change to the consignee name is authenticated only by the shipper’s stamp.',why:'Corrections must be authenticated by the carrier, master or a named agent.',fix:'Have the carrier or its agent authenticate it, or reissue.'},
+ ucp:[19,26]},
+
+/* ---------------- E. Bill of lading ---------------- */
+{s:'E',a:1,b:5,g:'issue',t:'Applying Article 20, issuer and signing',k:['port to port','ocean bill','marine bill','house bill','forwarder bill','carrier','signed as agent','master','charter party indication'],
+ q:['Is a forwarder’s (house) bill of lading acceptable?','How must an agent sign a B/L?'],
+ sum:'A port-to-port bill is examined under UCP Article 20 and must not indicate a charter party. Its title doesn’t matter. Anyone may issue it, and a clause rejecting "forwarder" bills is ignored unless the credit sets out how the bill must be issued. The carrier must be named, and an agent must say it signs for the carrier or master.',
+ pts:[['E1','Port-to-port shipment: Article 20 applies; no charter party indication.'],['E2','No "marine" or "ocean" title needed.'],['E3','A non-carrier may issue it; house bills may be signed without capacity where the credit allows them.'],['E4','"Forwarder bills not acceptable" is ignored without detailed issuing rules.'],['E5','Name the carrier; agents say whom they act for; a master may sign with the ship’s stamp.']],
+ ex:{kind:'Typical discrepancy',s:'The bill is signed "ABC Logistics as agent", without naming the carrier it acts for.',why:'An agent must show it signs for the carrier or master, and the carrier must be identified.',fix:'Signature block: "ABC Logistics as agent for XYZ Line, the carrier".'},
+ ucp:[20]},
+{s:'E',a:6,b:7,g:'onboard',t:'On-board notation and date of shipment',k:['on board','on-board notation','shipped on board','laden on board','date of shipment','received for shipment','pre-carriage','place of receipt'],
+ q:['When does a B/L need an on-board notation?','What is the shipment date on a B/L?'],
+ sum:'A pre-printed "shipped on board" bill takes its issue date as the shipment date. A "received for shipment" bill needs a dated on-board notation. Where pre-carriage is shown, a dated notation naming the vessel and the credit’s port of loading is needed whichever form is used. Wording like "laden on board" equals "shipped on board".',
+ pts:[['E6','Pre-printed "shipped on board": issue date is the shipment date, unless a dated notation shows otherwise. "Received for shipment": a dated on-board notation is needed. Pre-carriage shown: a dated notation with the vessel and port of loading is needed on either form.'],['E7','Wording that includes "shipped" or "on board" works like "shipped on board".']],
+ ex:{kind:'Typical discrepancy',s:'The bill shows pre-carriage by truck from Dhaka ICD, port of loading Chattogram, and pre-printed "shipped on board", but no on-board notation.',why:'Where pre-carriage is shown, a dated on-board notation naming the vessel and Chattogram is needed, even on a "shipped on board" form.',fix:'Have the carrier add the dated notation.'},
+ ucp:[20,14]},
+{s:'E',a:8,b:10,g:'discharge',t:'Port of discharge',k:['port of discharge','destination','final destination','range of ports','any baltic port'],
+ q:['Must the B/L name the actual port when the credit gives a range?'],
+ sum:'The credit’s port of discharge should appear in the port of discharge field, or under final destination with a notation confirming it is the discharge port. The country can be left out, and for a range of ports the bill must show the actual port.',
+ pts:[['E8','Discharge port field, or final destination with a confirming notation.'],['E9','Must show the credit’s port; country optional.'],['E10','For a range, show the actual port.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: discharge "any Baltic port". The bill shows "Baltic port".',why:'Where the credit gives a range, the bill must name the actual port.',fix:'Show the actual port, for example Helsinki.'},
+ ucp:[20]},
+{s:'E',a:11,b:16,g:'parties',t:'Originals, consignee, endorsement and notify party',k:['number of originals','full set','to order','consignee','endorsement','endorsed','blank endorsed','notify party','straight bill'],
+ q:['Does a "to order" B/L need endorsing?','Can there be extra notify parties?'],
+ sum:'The bill must show how many originals were issued; "duplicate" or "second original" still count. A straight bill to a named consignee must not carry "to order" wording. A "to order" bill must be endorsed by the shipper, or someone acting for it. Extra notify parties are fine, and applicant details mustn’t conflict with the credit.',
+ pts:[['E11','State the number of originals; marked duplicates count as originals.'],['E12','No "to order" wording for a straight consignment.'],['E13','"To order" needs the shipper’s endorsement, which an agent may make.'],['E14','Extra notify parties are fine; applicant details mustn’t conflict.'],['E15','Consigned to the issuing bank or applicant: name only is enough.'],['E16','Applicant address and contact details mustn’t conflict with the credit.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: bills "to order, blank endorsed". The presented bill is "to order of shipper" but not endorsed.',why:'A "to order" bill needs the shipper’s endorsement.',fix:'Endorse it on the back, by or for the shipper.'},
+ ucp:[20,17]},
+{s:'E',a:17,b:19,g:'tranship',t:'Transhipment, partial shipment and presentation period',k:['transhipment','partial shipment','two vessels','multiple bills','presentation period','same voyage'],
+ q:['Is shipment on two vessels a partial shipment?','Which date counts when several B/Ls are presented?'],
+ sum:'Transhipment means unloading and reloading between the ports of loading and discharge; if the bill doesn’t show that, there is no transhipment. More than one vessel is a partial shipment, even on the same day to the same port. With partials prohibited, sets must show the same vessel and voyage and the latest on-board date sets the presentation period; with partials allowed, the earliest date does.',
+ pts:[['E17','Transhipment only if the bill shows unloading and reloading between the two ports.'],['E18','More than one vessel is a partial shipment.'],['E19','Rules for multiple sets: same vessel, voyage and destination when partials are prohibited; which date sets the period.']],
+ ex:{kind:'Typical discrepancy',s:'Partial shipments prohibited. Two bills: same day, same port, vessels "MSC A" and "MSC B".',why:'More than one vessel is a partial shipment.',fix:'Load on one vessel, or have the credit allow partials.'},
+ ucp:[20,31,14]},
+{s:'E',a:20,b:22,g:'clean',t:'Clean bill and goods description',k:['clean','claused','unclean','packaging may not be sufficient','torn','wet','damaged','goods description'],
+ q:['What makes a bill of lading unclean?'],
+ sum:'The bill must not expressly declare the goods or packaging defective; a clause that packaging "may not be sufficient" is acceptable. The word "clean" isn’t needed, and deleting it doesn’t make a bill unclean. Goods may be described in general terms that don’t conflict with the credit.',
+ pts:[['E20','No express declaration of defect; "may not be sufficient" wording is fine.'],['E21','"Clean" isn’t required; deleting it isn’t a defect.'],['E22','General description is fine if it doesn’t conflict.']],
+ ex:{kind:'Typical discrepancy',s:'Notation on the bill: "25 cartons torn and wet".',why:'It expressly declares defective packaging.',fix:'Repack before loading. A clause can’t be stamped away later.'},
+ ucp:[27,20,14]},
+{s:'E',a:23,b:28,g:'freight',t:'Delivery agent, corrections, freight and release',k:['delivery agent','correction','authenticated','freight prepaid','freight collect','freight payable at destination','fi','fo','fio','fios','demurrage','detention','additional costs','release of goods','surrender'],
+ q:['Who authenticates a correction on a B/L?','Is "freight collect" acceptable when the credit says "freight payable at destination"?'],
+ sum:'Corrections must be authenticated by the carrier, master or a named agent; non-negotiable copies needn’t repeat that. Freight wording can differ from the credit if it doesn’t conflict. If the credit bans costs additional to freight, the bill mustn’t show them: FI, FO, FIO and FIOS terms count, demurrage and detention references don’t. A clause releasing goods only against other bills is a problem unless all are presented together.',
+ pts:[['E23','The delivery agent needn’t be at the port of discharge.'],['E24–E25','Corrections by the carrier, master or named agent; copies needn’t show it.'],['E26','Freight wording may differ if it doesn’t conflict, e.g. "freight collect" for "payable at destination".'],['E27','No additional costs where banned; FI/FO/FIO/FIOS count, demurrage and detention don’t.'],['E28','No release-only-with-other-bills clause unless all are presented.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: "costs additional to freight not acceptable". The bill shows "freight prepaid, FIO".',why:'FIO signals loading and unloading costs on top of freight.',fix:'Have the carrier issue without FIO terms, or have the clause removed from the credit.'},
+ ucp:[26,20]},
+
+/* ---------------- F. Sea waybill ---------------- */
+{s:'F',a:1,b:4,g:'issue',t:'Applying Article 21, issuer and signing',k:['sea waybill','non-negotiable','carrier','signed as agent','charter party indication'],
+ q:['Who can issue a sea waybill?'],
+ sum:'A port-to-port sea waybill is examined under UCP Article 21 and must not indicate a charter party. A non-carrier may issue it, "forwarder waybills not acceptable" clauses are ignored without detailed rules, and the carrier must be named with agents stating their capacity.',
+ pts:[['F1','Article 21 applies; no charter party indication.'],['F2','A non-carrier may issue it.'],['F3','"Forwarder waybills not acceptable" is ignored without detailed rules.'],['F4','Name the carrier; agents state their capacity.']],
+ ex:{kind:'Typical discrepancy',s:'The sea waybill says "freight payable as per charter party".',why:'A sea waybill must not indicate that it’s subject to a charter party.',fix:'Use a liner waybill, or have the credit call for a charter party document.'},
+ ucp:[21]},
+{s:'F',a:5,b:6,g:'onboard',t:'On-board notation and date of shipment',k:['on board','shipped on board','date of shipment','pre-carriage','received for shipment'],
+ q:['When does a sea waybill need an on-board notation?'],
+ sum:'The same rules as for bills of lading: a pre-printed "shipped on board" waybill takes its issue date as the shipment date, while "received for shipment" forms, or pre-carriage, call for a dated on-board notation.',
+ pts:[['F5','On-board and shipment date rules mirror the bill of lading.'],['F6','"Laden on board" wording equals "shipped on board".']],
+ ex:{kind:'Typical discrepancy',s:'A "received for shipment" waybill with no on-board notation.',why:'There’s no evidence of loading on a named vessel, or of the shipment date.',fix:'Add a dated on-board notation naming the vessel.'},
+ ucp:[21,14]},
+{s:'F',a:7,b:9,g:'discharge',t:'Port of discharge',k:['port of discharge','destination','range of ports'],
+ q:['Where must the port of discharge appear on a sea waybill?'],
+ sum:'As for bills of lading: the credit’s port of discharge must appear, country optional, and for a range the waybill must show the actual port.',
+ pts:[['F7','Discharge field, or final destination with a confirming notation.'],['F8','Must match the credit; country optional.'],['F9','For a range, show the actual port.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: discharge Helsinki. Waybill: discharge Kotka.',why:'The port doesn’t match the credit.',fix:'Ship to the named port, or amend the credit first.'},
+ ucp:[21]},
+{s:'F',a:10,b:14,g:'parties',t:'Originals, consignee and notify party',k:['originals','consignee','straight consignment','to order','notify party'],
+ q:['Can a sea waybill be issued "to order"?'],
+ sum:'State how many originals were issued. A straight consignment must not carry "to order" wording. Because a waybill isn’t negotiable, there is no endorsement rule. Extra notify parties are fine, and applicant details mustn’t conflict.',
+ pts:[['F10','State the number of originals.'],['F11','No "to order" wording for a straight consignment; a plain "to order" consignment is to the issuing bank or applicant.'],['F12','Extra notify parties are fine.'],['F13','Consigned to the issuing bank or applicant: name only is enough.'],['F14','Applicant details mustn’t conflict.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: waybill consigned to Nordic Apparel Oy. Waybill: "to order of Nordic Apparel Oy".',why:'A straight consignment must not carry "to order" wording.',fix:'Consign straight to the named party.'},
+ ucp:[21]},
+{s:'F',a:15,b:17,g:'tranship',t:'Transhipment, partial shipment and presentation period',k:['transhipment','partial shipment','more than one vessel','multiple waybills'],
+ q:['Is shipment on two vessels a partial shipment?'],
+ sum:'The same rules as for bills of lading: transhipment means reloading between vessels between the two ports, more than one vessel is a partial shipment, and with partials prohibited the latest date sets the presentation period.',
+ pts:[['F15','Transhipment: unloading and reloading between vessels between the two ports.'],['F16','More than one vessel is a partial shipment.'],['F17','Multiple waybills follow the bill of lading rules.']],
+ ex:{kind:'Typical discrepancy',s:'Partials prohibited. Two waybills for two different vessels sailing the same day.',why:'More than one vessel is a partial shipment.',fix:'Use one vessel, or have partials allowed.'},
+ ucp:[21,31]},
+{s:'F',a:18,b:20,g:'clean',t:'Clean waybill and goods description',k:['clean','claused','packaging may not be sufficient','goods description'],
+ q:['Is "packaging may not be sufficient" a problem?'],
+ sum:'The waybill must not expressly declare goods or packaging defective. "Clean" isn’t needed, and goods may be described in general terms.',
+ pts:[['F18','No express declaration of defect.'],['F19','"Clean" isn’t required.'],['F20','General description is fine.']],
+ ex:{kind:'Typical situation',s:'Waybill clause: "packaging may not be sufficient for the sea journey".',why:'It doesn’t expressly declare a defect, so the waybill is still clean.',fix:'No action needed.'},
+ ucp:[27,21]},
+{s:'F',a:21,b:25,g:'freight',t:'Delivery agent, corrections and freight',k:['delivery agent','correction','freight prepaid','freight collect','additional costs','demurrage'],
+ q:['Can freight wording differ from the credit?'],
+ sum:'The delivery agent can be anywhere. Corrections are authenticated by the carrier, master or a named agent. Freight wording may differ if it doesn’t conflict, and costs additional to freight mustn’t appear where the credit bans them.',
+ pts:[['F21','The delivery agent may be elsewhere.'],['F22–F23','Corrections by the carrier, master or named agent; copies needn’t show it.'],['F24','Freight wording may differ if it doesn’t conflict.'],['F25','No additional costs where banned; demurrage and detention don’t count.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: freight prepaid. Waybill: "freight payable at destination".',why:'That conflicts with the credit and the CIF or CFR trade term.',fix:'Correct the freight notation, authenticated by the carrier.'},
+ ucp:[21,26]},
+
+/* ---------------- G. Charter party B/L ---------------- */
+{s:'G',a:1,b:4,g:'issue',t:'Identifying a charter party bill and signing it',k:['charter party','cp bill','congenbill','freight as per charter party','master','owner','charterer'],
+ q:['What makes a bill a charter party bill of lading?','Who may sign a charter party bill?'],
+ sum:'A credit that calls for, or allows, a charter party bill brings in Article 22. Any reference to a charter party makes a document a charter party bill; a standard form name such as Congenbill doesn’t by itself. It must be signed by the master, owner or charterer, with agents naming whom they act for.',
+ pts:[['G1','Article 22 applies where the credit calls for or allows it.'],['G2','Any charter party reference, such as freight payable as per charter party, makes it one.'],['G3','A form name like Congenbill alone is not a reference.'],['G4','Signed by master, owner or charterer; agents name their principal.']],
+ ex:{kind:'Typical discrepancy',s:'The credit doesn’t allow charter party bills. A bill on a liner form says "freight payable as per charter party dated 1 March".',why:'That wording makes it a charter party bill.',fix:'Use a liner bill, or have the credit allow charter party bills.'},
+ ucp:[22]},
+{s:'G',a:5,b:6,g:'onboard',t:'On-board notation and date of shipment',k:['shipped on board','date of shipment','on board notation','clean on board'],
+ q:['What is the shipment date on a charter party bill?'],
+ sum:'A pre-printed "shipped on board" form takes its issue date as the shipment date, unless a separate dated notation shows loading. Wording like "laden on board" or "clean on board" means the same.',
+ pts:[['G5','Issue date is the shipment date unless a dated on-board notation exists.'],['G6','"Laden on board" and similar wording equals "shipped on board".']],
+ ex:{kind:'Typical situation',s:'A charter party bill issued 5 October carries a notation "loaded on board 3 October".',why:'The notation date, 3 October, is the shipment date.',fix:'Check it against the latest shipment date.'},
+ ucp:[22,14]},
+{s:'G',a:7,b:9,g:'discharge',t:'Port of discharge and ranges',k:['port of discharge','range of ports','one safe port'],
+ q:['Can a charter party bill show a range of ports?'],
+ sum:'The port of discharge must match the credit, country optional. Where the credit gives a range, a charter party bill may show either one actual port in it or the range itself.',
+ pts:[['G7','Discharge field, or final destination with a notation.'],['G8','Must match the credit; country optional.'],['G9','For a range, show an actual port or the range itself.']],
+ ex:{kind:'Typical situation',s:'Credit: discharge "one safe port Baltic Sea range". The bill shows the range.',why:'For charter party bills, the range itself is acceptable.',fix:'No action needed.'},
+ ucp:[22]},
+{s:'G',a:10,b:15,g:'parties',t:'Originals, consignee, endorsement and notify party',k:['originals','to order','endorsement','consignee','notify party'],
+ q:['Does a charter party bill to shipper’s order need endorsing?'],
+ sum:'State how many originals were issued. A straight consignment has no "to order" wording, a bill to the shipper’s order must be endorsed by or for the shipper, and applicant details mustn’t conflict with the credit.',
+ pts:[['G10','State the number of originals; duplicates count.'],['G11','No "to order" wording for a straight consignment.'],['G12','To shipper’s order: endorsed by the shipper or its agent.'],['G13–G15','Notify parties and applicant details, as for bills of lading.']],
+ ex:{kind:'Typical discrepancy',s:'A bill made out "to order of shipper", presented without endorsement.',why:'It must be endorsed by or for the shipper.',fix:'Endorse it before presenting.'},
+ ucp:[22,17]},
+{s:'G',a:16,b:17,g:'tranship',t:'Partial shipment and presentation period',k:['partial shipment','more than one vessel','multiple sets'],
+ q:['Are two vessels a partial shipment under a charter party bill?'],
+ sum:'Shipment on more than one vessel is a partial shipment, even on the same day to the same port. With partials prohibited, sets must show the same vessel and journey, and the latest date sets the presentation period.',
+ pts:[['G16','More than one vessel is a partial shipment.'],['G17','Partials prohibited: same vessel and journey; the latest date governs.']],
+ ex:{kind:'Typical discrepancy',s:'Partials prohibited. Two charter party bills for two vessels.',why:'More than one vessel is a partial shipment.',fix:'Ship on one vessel, or have partials allowed.'},
+ ucp:[22,31]},
+{s:'G',a:18,b:21,g:'clean',t:'Clean bill and goods description',k:['clean','claused','commingled','without segregation','bulk cargo','goods description'],
+ q:['Can goods be described as part of a larger commingled cargo?'],
+ sum:'The bill must not expressly declare goods or packaging defective, and "clean" isn’t needed. Goods may be described in general terms, and as part of a larger consignment, for example "without segregation" or "commingled".',
+ pts:[['G18','No express declaration of defect; "may not be sufficient" wording is fine.'],['G19','"Clean" isn’t required.'],['G20','General description is fine.'],['G21','Goods may be shown as part of a larger, commingled cargo.']],
+ ex:{kind:'Typical situation',s:'Bill: "5,000 MT wheat, part of 25,000 MT commingled cargo".',why:'Showing the goods as part of a larger consignment is acceptable.',fix:'No action needed.'},
+ ucp:[22,27]},
+{s:'G',a:22,b:27,g:'freight',t:'Corrections, freight, release and the charter party itself',k:['correction','freight','additional costs','demurrage','release','charter party contract'],
+ q:['Does the bank check the charter party contract?'],
+ sum:'Corrections are authenticated by the master, owner, charterer or a named agent. Freight wording may differ if it doesn’t conflict, and banned additional costs mustn’t appear. Banks don’t examine the charter party contract, even when it is presented, unless the credit specifically requires it.',
+ pts:[['G22–G23','Corrections by master, owner, charterer or named agent; copies needn’t show it.'],['G24','Freight wording may differ if it doesn’t conflict.'],['G25','No additional costs where banned; demurrage references are fine.'],['G26','No release-only-with-other-bills clause unless all are presented.'],['G27','Charter party contracts aren’t examined unless the credit specifically requires it.']],
+ ex:{kind:'Typical situation',s:'The credit requires a copy of the charter party, which the beneficiary presents.',why:'The bank doesn’t examine its terms unless the credit specifically asks it to.',fix:'Present it as asked.'},
+ ucp:[22]},
+
+/* ---------------- H. Air transport document ---------------- */
+{s:'H',a:1,b:6,g:'issue',t:'Applying Article 23, issuer and signing',k:['air waybill','awb','house air waybill','airline','iata code','carrier name','signed as agent'],
+ q:['Can the carrier be shown by its IATA code?'],
+ sum:'An airport-to-airport shipment is examined under Article 23, and the document needn’t be titled "air waybill". Anyone may issue it if Article 23 is met. The carrier must be named in full, not by its IATA code, and agents must be named and say they sign for the carrier.',
+ pts:[['H1','Article 23 applies.'],['H2','No "air waybill" title needed.'],['H3','Any entity may issue it; house air waybills may be signed without capacity where the credit allows.'],['H4','"Forwarder air waybills not acceptable" is ignored without detailed rules.'],['H5','Name the carrier in full, not by IATA code; branch signatures count.'],['H6','Agents are named and identified as signing for the carrier.']],
+ ex:{kind:'Typical discrepancy',s:'The air waybill identifies the carrier only as "AY".',why:'The carrier must be named in full, not by its IATA code.',fix:'Show "Finnair" as carrier.'},
+ ucp:[23]},
+{s:'H',a:7,b:8,g:'onboard',t:'Goods accepted and date of shipment',k:['accepted for carriage','date of shipment','flight date','actual date of shipment','issue date'],
+ q:['What is the shipment date on an air waybill?'],
+ sum:'The document must show the goods were accepted for carriage. Its issue date is the shipment date, unless it carries a specific notation of the actual date of shipment. Flight details in the boxes don’t count as that notation.',
+ pts:[['H7','Must show the goods were accepted for carriage.'],['H8','Issue date is the shipment date unless a specific actual-date notation appears.']],
+ ex:{kind:'Typical situation',s:'The air waybill is issued 2 November; the flight box shows a flight on 5 November. The latest shipment date is 3 November.',why:'Flight details aren’t a shipment-date notation, so 2 November is the shipment date and it’s in time.',fix:'No action needed.'},
+ ucp:[23,14]},
+{s:'H',a:9,b:11,g:'discharge',t:'Airports of departure and destination',k:['airport','departure airport','destination airport','iata airport code','dac','hel'],
+ q:['Can airport codes replace airport names?'],
+ sum:'The airports of departure and destination must match the credit, country optional. IATA airport codes may replace full names, and for a range the document must show the actual airport.',
+ pts:[['H9','Airports must match the credit; country optional.'],['H10','IATA airport codes may be used.'],['H11','For a range, show the actual airport.']],
+ ex:{kind:'Typical situation',s:'Credit: departure "Dhaka Airport". Air waybill: "DAC".',why:'IATA airport codes may replace airport names.',fix:'No action needed.'},
+ ucp:[23]},
+{s:'H',a:12,b:16,g:'parties',t:'Original, consignee and notify party',k:['original for shipper','original 3','full set air waybill','consignee','to order','notify party'],
+ q:['What if the credit asks for a full set of air waybills?'],
+ sum:'The document must appear to be the original for consignor or shipper, which satisfies a request for a full set. "To order of" a named party may be shown as consigned to that party, a plain "to order" means the issuing bank or applicant, and applicant details mustn’t conflict.',
+ pts:[['H12','The original for consignor or shipper satisfies a full set.'],['H13','"To order of" a named party may be shown as consigned to it.'],['H14–H16','Notify parties and applicant details, as for other documents.']],
+ ex:{kind:'Typical situation',s:'The credit requires a "full set of original air waybills". Only "Original 3 (for shipper)" is presented.',why:'The original for consignor or shipper satisfies a full-set requirement.',fix:'No action needed.'},
+ ucp:[23]},
+{s:'H',a:17,b:19,g:'tranship',t:'Transhipment, partial shipment and presentation period',k:['transhipment','partial shipment','more than one aircraft','multiple air waybills'],
+ q:['Is dispatch on two flights a partial shipment?'],
+ sum:'Transhipment applies only if the document shows unloading and reloading between the departure and destination airports. Dispatch on more than one aircraft is a partial shipment, even on the same day. With partials prohibited, documents must show the same aircraft and flight.',
+ pts:[['H17','Transhipment only where reloading between the two airports is shown.'],['H18','More than one aircraft is a partial shipment.'],['H19','Partials prohibited: same aircraft and flight; the latest date governs.']],
+ ex:{kind:'Typical discrepancy',s:'Partials prohibited. Two air waybills, same day, different flights.',why:'More than one aircraft is a partial shipment.',fix:'Ship on one flight, or have partials allowed.'},
+ ucp:[23,31]},
+{s:'H',a:20,b:22,g:'clean',t:'Clean document and goods description',k:['clean','claused','crushed','damaged','goods description'],
+ q:['What makes an air waybill unclean?'],
+ sum:'The document must not expressly declare goods or packaging defective. "Clean" isn’t needed, and goods may be described in general terms.',
+ pts:[['H20','No express declaration of defect.'],['H21','"Clean" isn’t required.'],['H22','General description is fine.']],
+ ex:{kind:'Typical discrepancy',s:'Notation: "3 cartons crushed".',why:'It expressly declares defective packaging.',fix:'Repack before handing over to the airline.'},
+ ucp:[27,23]},
+{s:'H',a:23,b:27,g:'freight',t:'Corrections and freight',k:['correction','freight prepaid','freight collect','prepaid box','collect box','additional costs'],
+ q:['Does a figure in the "Prepaid" box show freight prepaid?'],
+ sum:'Corrections are authenticated by the carrier or a named agent. Freight wording can differ if it doesn’t conflict, and separate prepaid and collect boxes satisfy the matching freight requirement. Banned additional costs mustn’t appear; delay-related costs don’t count.',
+ pts:[['H23–H24','Corrections by the carrier or named agent; copies needn’t show it.'],['H25','Freight wording may differ if it doesn’t conflict.'],['H26','Prepaid and collect boxes satisfy the matching requirement.'],['H27','No additional costs where banned; delay costs don’t count.']],
+ ex:{kind:'Typical situation',s:'Credit: "freight prepaid". The air waybill shows the charges in the "Prepaid" box.',why:'Completing the prepaid box satisfies the requirement.',fix:'No action needed.'},
+ ucp:[23,26]},
+
+/* ---------------- J. Road, rail and inland waterway ---------------- */
+{s:'J',a:1,b:4,g:'issue',t:'Applying Article 24, carrier and signing',k:['cmr','consignment note','rail','railway','station stamp','road transport','carrier'],
+ q:['Does a rail document need a signature?'],
+ sum:'Road, rail and inland waterway documents are examined under Article 24. The carrier must be named and the document signed, with a branch signature counting as the carrier’s. Receipt can be shown by the carrier, a named agent, or the railway or departure station, and a rail date stamp can be enough.',
+ pts:[['J1','Article 24 applies.'],['J2','Signed per Article 24; carrier named; branch signatures count.'],['J3','Receipt shown by the carrier, a named agent or the railway or station.'],['J4','The carrier label may be left off the signature if identified elsewhere; a rail date stamp can suffice.']],
+ ex:{kind:'Typical situation',s:'A rail consignment note carries only the dated stamp of the departure station, no signature.',why:'For rail, the station’s dated stamp can evidence receipt.',fix:'No action needed.'},
+ ucp:[24]},
+{s:'J',a:5,b:6,g:'onboard',t:'Place of shipment and destination',k:['place of shipment','place of destination','range of places'],
+ q:['Must the CMR show the exact place in the credit?'],
+ sum:'The places of shipment and destination must match the credit, country optional. For a range, the document must show the actual place.',
+ pts:[['J5','Places must match the credit; country optional.'],['J6','For a range, show the actual place.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: from Vantaa. The CMR shows Helsinki as the place of taking over.',why:'The place of shipment doesn’t match the credit.',fix:'Match the place exactly, or amend the credit.'},
+ ucp:[24]},
+{s:'J',a:7,b:11,g:'parties',t:'Originals, consignee and notify party',k:['original','duplicate','copy for consignor','cmr copy','consignee','notify party'],
+ q:['Which CMR copy counts as the original?'],
+ sum:'Rail and inland waterway documents count as originals however they are marked. A road document must appear to be the original for the consignor or shipper. Consignee and notify party rules follow the other transport documents.',
+ pts:[['J7','Rail and waterway documents are originals regardless of marking; a road document must appear to be the original for consignor or shipper; a rail duplicate stamped by the railway counts as an original.'],['J8','"To order of" a named party may be shown as consigned to it; plain "to order" means the issuing bank or applicant.'],['J9–J11','Notify parties and applicant details, as for other documents.']],
+ ex:{kind:'Typical discrepancy',s:'A road CMR copy marked "for consignee" is presented as the original.',why:'A road document must appear to be the original for the consignor or shipper.',fix:'Present the sender’s copy.'},
+ ucp:[24]},
+{s:'J',a:12,b:14,g:'tranship',t:'Transhipment, partial shipment and presentation period',k:['transhipment','partial shipment','two trucks','more than one vehicle','train','barge'],
+ q:['Are two trucks a partial shipment?'],
+ sum:'Transhipment applies only where the document shows unloading and reloading within the same mode. More than one vehicle, train or barge is a partial shipment, even on the same day. With partials prohibited, documents must show the same conveyance and journey.',
+ pts:[['J12','Transhipment means reloading within the same mode.'],['J13','More than one vehicle, train or barge is a partial shipment.'],['J14','Partials prohibited: same conveyance and journey; the latest date governs.']],
+ ex:{kind:'Typical discrepancy',s:'Partials prohibited. Two CMRs for two trucks leaving the same day.',why:'More than one vehicle is a partial shipment.',fix:'Use one vehicle, or have partials allowed.'},
+ ucp:[24,31]},
+{s:'J',a:15,b:17,g:'clean',t:'Clean document and goods description',k:['clean','claused','goods description'],
+ q:['Does a CMR need to say "clean"?'],
+ sum:'The document must not expressly declare goods or packaging defective. "Clean" isn’t needed, and goods may be described in general terms.',
+ pts:[['J15','No express declaration of defect; "may not be sufficient" wording is fine.'],['J16','"Clean" isn’t required.'],['J17','General description is fine.']],
+ ex:{kind:'Typical discrepancy',s:'CMR remark: "pallets broken on loading".',why:'It expressly declares defective packaging.',fix:'Replace damaged pallets before collection.'},
+ ucp:[27,24]},
+{s:'J',a:18,b:20,g:'freight',t:'Corrections and freight',k:['correction','franco','non-franco','freight prepaid','freight collect'],
+ q:['Does a "Franco" box show freight prepaid?'],
+ sum:'Corrections are authenticated by the carrier or a named agent. Freight wording can differ if it doesn’t conflict, and marked "Franco" or "Non-Franco" boxes satisfy prepaid or collect requirements.',
+ pts:[['J18–J19','Corrections by the carrier or named agent; copies needn’t show it.'],['J20','Freight wording may differ; Franco and Non-Franco boxes satisfy prepaid and collect.']],
+ ex:{kind:'Typical situation',s:'The CMR marks the "Franco" box; the credit requires freight prepaid.',why:'A marked Franco box satisfies a freight prepaid requirement.',fix:'No action needed.'},
+ ucp:[24,26]},
+
+/* ---------------- K. Insurance ---------------- */
+{s:'K',a:1,b:8,t:'Issuer, signing and originals',k:['insurer','underwriter','broker','insurance company','signed','countersigned','originals','open cover'],
+ q:['Can a broker issue the insurance certificate?','Must all insurance originals be presented?'],
+ sum:'Insurance documents are examined under Article 28 and must appear issued and signed by an insurer, underwriter or their agent. A broker may use its own stationery if it signs for a named insurer. Countersignature is needed if the credit asks for it, one agent may sign for several insurers, and every original indicated must be presented, signed.',
+ pts:[['K1','Article 28 applies to any insurance document.'],['K2','Issued and signed by an insurer, underwriter or agent; "insurer" alone is enough.'],['K3','Brokers may use their stationery if they sign for a named insurer.'],['K4','Agents name the insurer they act for, unless named elsewhere.'],['K5','Countersign if the credit requires it.'],['K6','A trading name in the signature is fine if the full name appears elsewhere.'],['K7','One agent may sign for several insurers, or a leading insurer for its co-insurers.'],['K8','All originals indicated are presented and signed.']],
+ ex:{kind:'Typical discrepancy',s:'An insurance certificate on a broker’s letterhead, signed "XYZ Brokers", without naming the insurer.',why:'A broker may issue it on its stationery only if it signs as agent for a named insurer or underwriter.',fix:'Sign "XYZ Brokers as agent for [insurer]".'},
+ ucp:[28]},
+{s:'K',a:9,b:11,t:'Dates',k:['insurance date','effective date','date of cover','warehouse to warehouse','dated after shipment','expiry date for claims'],
+ q:['Can the insurance certificate be dated after shipment?'],
+ sum:'An insurance document shouldn’t state an expiry date for claims. Cover must take effect no later than shipment; if it’s dated later, it must say cover started on or before shipment, and "warehouse to warehouse" wording alone doesn’t do that.',
+ pts:[['K9','No expiry date for presenting claims.'],['K10','Effective no later than shipment; a later issue date needs wording showing earlier cover; "warehouse to warehouse" isn’t enough.'],['K11','With no other date, the countersignature date is the effective date.']],
+ ex:{kind:'Typical discrepancy',s:'The certificate is dated two days after shipment and says only "warehouse to warehouse".',why:'That doesn’t show cover started by the shipment date.',fix:'Add "cover effective from [shipment date or earlier]".'},
+ ucp:[28]},
+{s:'K',a:12,b:16,t:'Amount and percentage of cover',k:['110%','110','insured amount','cif value','cip value','deductible','excess','split cover','currency'],
+ q:['How much insurance cover is needed?','Can cover be split across several insurers?'],
+ sum:'If the credit states no amount, cover must be in its currency and at least the UCP minimum of 110% of the CIF or CIP value, with no upper limit. Deductibles are fine unless the credit requires cover irrespective of percentage. Cover is based on the full gross value even if only part is drawn, and split cover works only if each document shows its share and they add up.',
+ pts:[['K12','No amount stated: credit currency, at least the UCP minimum, no cap.'],['K13','No need for more than two decimals.'],['K14','Deductibles allowed unless "irrespective of percentage" is required.'],['K15','Cover on the full gross value even if a partial amount is drawn.'],['K16','Split cover only with shares shown, several liability and the right total.']],
+ ex:{kind:'Typical discrepancy',s:'CIF invoice for USD 250,000. Insurance cover USD 250,000.',why:'The minimum is 110% of the CIF value, USD 275,000.',fix:'Cover at least USD 275,000, in the credit currency.'},
+ ucp:[28],inco:['CIF','CIP']},
+{s:'K',a:17,b:18,t:'Risks covered',k:['all risks','institute cargo clauses','icc a','icc c','icc air','war','strikes','exclusion clauses','risks'],
+ q:['Does ICC (A) satisfy "all risks"?'],
+ sum:'Cover must include the risks the credit requires, and may refer to exclusion clauses. An "all risks" requirement is met by any all-risks clause, even with exclusions, and by Institute Cargo Clauses (A), or (Air) for air shipments.',
+ pts:[['K17','Cover the risks the credit names; exclusion clauses may be referenced.'],['K18','Any all-risks clause, ICC (A), or ICC (Air) for air, meets "all risks".']],
+ ex:{kind:'Typical situation',s:'The credit requires "all risks". The certificate shows Institute Cargo Clauses (A).',why:'ICC (A) satisfies an all-risks requirement.',fix:'No action needed.'},
+ ucp:[28],inco:['CIP']},
+{s:'K',a:19,b:21,t:'Insured party and endorsement',k:['insured','assured','endorsement','endorsed','to order','to bearer','claims payable'],
+ q:['Who should be the insured, and does the certificate need endorsing?'],
+ sum:'The document must be in the form the credit requires and endorsed by whoever claims are payable to, where needed. Credits should name the insured rather than use bearer or order wording. If the credit is silent, claims mustn’t be payable only to the beneficiary unless it endorses the document, so rights pass with the documents.',
+ pts:[['K19','Match the required form; endorse by the claims payee where needed.'],['K20','The credit should name the insured; "to order of" a named party is fine.'],['K21','Credit silent: claims to the beneficiary need its endorsement so rights pass on release.']],
+ ex:{kind:'Typical discrepancy',s:'The credit is silent on the insured. The certificate names the beneficiary as insured and isn’t endorsed.',why:'Without endorsement, the right to claim doesn’t pass with the documents.',fix:'Endorse in blank, or as the credit requires.'},
+ ucp:[28]},
+{s:'K',a:22,b:23,t:'General terms and premium',k:['general terms','conditions','premium','premium unpaid','premium payable'],
+ q:['Does the bank check whether the premium was paid?'],
+ sum:'Banks don’t review the general terms and conditions printed in an insurance document. Remarks about premium payment are ignored, unless the document says it isn’t valid until the premium is paid and shows it hasn’t been.',
+ pts:[['K22','General terms and conditions aren’t examined.'],['K23','Premium remarks are disregarded unless validity depends on payment and non-payment is shown.']],
+ ex:{kind:'Typical situation',s:'The certificate says "premium payable by the insured".',why:'Premium remarks are disregarded unless the document says it isn’t valid without payment and shows non-payment.',fix:'No action needed.'},
+ ucp:[28]},
+
+/* ---------------- L to Q. Other documents ---------------- */
+{s:'L',a:1,b:8,t:'Certificate of origin',k:['certificate of origin','origin','gsp','form a','chamber of commerce','exporter','country of origin'],
+ q:['Who may issue a certificate of origin?','What if the credit asks for a specific form?'],
+ sum:'Any signed document that relates to the invoiced goods and certifies their origin meets the requirement, unless the credit asks for a specific form such as GSP Form A. It must be issued by whoever the credit names; if none is named, anyone may issue it. It must link to the invoiced goods, its consignee mustn’t conflict with the transport document, and other documents mustn’t show a different origin.',
+ pts:[['L1–L2','Signed, relates to the goods, certifies origin; a specified form must be used.'],['L3','Issued by the named entity; if none, anyone; chamber-type bodies can stand in for each other.'],['L4','Links to the invoiced goods by description or reference.'],['L5–L6','Consignee mustn’t conflict with the transport document; the exporter may differ from the beneficiary.'],['L7','If the credit states origin without requiring a certificate, no document may show a different origin.'],['L8','Invoice details may differ if the exporter isn’t the beneficiary.']],
+ ex:{kind:'Typical discrepancy',s:'The credit requires a certificate of origin issued by a named chamber of commerce. The exporter presents one it issued itself.',why:'It must be issued by the entity the credit names.',fix:'Get the certificate from the named chamber.'},
+ ucp:[14]},
+{s:'M',a:1,b:6,t:'Packing list',k:['packing list','packing','cartons','packing note','packing slip'],
+ q:['Who may issue a packing list?','Does the bank check every line of a packing list?'],
+ sum:'A document containing packing information meets the requirement, whatever its title. It must come from the named issuer, or anyone if none is named. Packing data mustn’t conflict with any packing requirement in the credit, and banks check only the totals against the credit and other documents.',
+ pts:[['M1','Any title, as long as it shows packing information.'],['M2–M3','Issued by the named entity; if none, anyone.'],['M4','No conflict with packing requirements in the credit.'],['M5','Invoice details may differ if the issuer isn’t the beneficiary.'],['M6','Only totals are checked for conflicts.']],
+ ex:{kind:'Typical discrepancy',s:'The packing list totals 500 cartons; the bill of lading shows 520.',why:'Totals are checked against other documents, and these conflict.',fix:'Reconcile carton counts before the B/L is issued.'},
+ ucp:[14]},
+{s:'N',a:1,b:6,t:'Weight list',k:['weight list','weight note','weight slip','gross weight','net weight'],
+ q:['What does a weight list need to show?'],
+ sum:'A document stating the weight of the goods meets the requirement, whatever its title. It must come from the named issuer, or anyone if none is named. Weight data mustn’t conflict with the credit, and banks check only totals.',
+ pts:[['N1','Any title, as long as it shows weight.'],['N2–N3','Issued by the named entity; if none, anyone.'],['N4','No conflict with weight requirements in the credit.'],['N5','Invoice details may differ if the issuer isn’t the beneficiary.'],['N6','Only totals are checked for conflicts.']],
+ ex:{kind:'Typical discrepancy',s:'The weight list shows a total gross weight of 10,200 kg; the bill of lading shows 10,500 kg.',why:'Totals conflict between documents.',fix:'Use the same weighbridge figure on every document.'},
+ ucp:[14]},
+{s:'P',a:1,b:4,t:'Beneficiary’s certificate',k:['beneficiary certificate','beneficiary’s certificate','beneficiary statement','certify','we certify'],
+ q:['Does a beneficiary’s certificate have to repeat the credit’s wording?'],
+ sum:'A signed certificate containing the required data and certification meets the requirement, whatever its title. The beneficiary, or someone acting for it, signs it. Its wording needn’t mirror the credit but must clearly show the requirement was met, and it needs no goods description or credit reference.',
+ pts:[['P1','Any fitting title, as long as it has the required data and certification.'],['P2','Signed by or for the beneficiary.'],['P3','Data mustn’t conflict with the credit.'],['P4','Wording needn’t mirror the credit but must clearly show compliance.']],
+ ex:{kind:'Typical discrepancy',s:'Credit: certify that one set of copy documents was couriered to the applicant within 3 days of shipment. Certificate: "documents sent to applicant".',why:'It doesn’t show the 3-day requirement was met.',fix:'Certify every element the credit asks for.'},
+ ucp:[14]},
+{s:'Q',a:1,b:11,t:'Analysis, inspection and other certificates',k:['inspection certificate','analysis certificate','quality certificate','quantity certificate','health certificate','phytosanitary','sgs','independent','pre-shipment inspection'],
+ q:['Can the beneficiary issue the inspection certificate?','Must an inspection certificate be dated before shipment?'],
+ sum:'A signed certificate reporting the result of the required test or inspection meets the requirement, whatever its title. A pre-shipment certificate must show the action happened by shipment. It comes from the named issuer; if none is named, anyone, even the beneficiary, may issue it, but "independent" or "official" excludes the beneficiary. It may cover a sample, and its data mustn’t conflict with the credit or other documents.',
+ pts:[['Q1','Signed, reports the outcome of the required action; any title.'],['Q2','Pre-shipment actions: dated by shipment, worded to show it, or titled as such.'],['Q3–Q5','Named issuer; if none, anyone including the beneficiary; "independent" or "official" excludes the beneficiary.'],['Q6','May cover a sample or a larger quantity.'],['Q7–Q8','Data mustn’t conflict with the credit or other documents; cautionary remarks such as "not fit for human consumption" are fine if they don’t conflict.'],['Q9–Q11','Consignee, exporter and invoice details, as for certificates of origin.']],
+ ex:{kind:'Typical discrepancy',s:'The credit requires an inspection certificate from an independent inspection company. The beneficiary issues it itself.',why:'"Independent" means anyone except the beneficiary.',fix:'Use a third-party inspection company.'},
+ ucp:[14,3]}
+];
+})();
+
+/* ---------- ISBP 821 Explorer ---------- */
+(function(){
+  var TK=window.TK=window.TK||{};
+  var $=function(i){return document.getElementById(i)};
+  var T=TK.ISBP, SEC={}, BY={}, ORDER=[];
+  TK.ISBP_SECTIONS.forEach(function(S){SEC[S.s]=S;S.topics=[]});
+  T.forEach(function(t,i){
+    t.id=t.s+t.a+(t.a===t.b?'':'-'+t.s+t.b);
+    t.range=t.s+t.a+(t.a===t.b?'':'–'+t.s+t.b);
+    t.short=t.a===t.b?String(t.a):t.a+'–'+t.b;
+    t.i=i;BY[t.id]=t;ORDER.push(t.id);SEC[t.s].topics.push(t);
+  });
+  TK.ISBP_SECTIONS.forEach(function(S){var L=S.topics;S.last=L[L.length-1].b;S.range=S.s+'1–'+S.s+S.last});
+
+  /* 'C14', 'A17(b)', 'E20, E21', 'C3-C5', 'K', 'E6-E7' -> topic */
+  function find(ref){
+    if(!ref)return null;
+    var r=String(ref).trim().toUpperCase();
+    if(BY[r])return BY[r];
+    var m=r.match(/^([A-HJ-NPQ])\s*(\d{1,2})?/);
+    if(!m||!SEC[m[1]])return null;
+    if(!m[2])return SEC[m[1]].topics[0];
+    var n=+m[2];
+    return SEC[m[1]].topics.filter(function(t){return n>=t.a&&n<=t.b})[0]||null;
+  }
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  /* badges for the discrepancy checker: one link per topic, keeping the paragraph refs as written */
+  function badges(str){
+    if(!str)return '';
+    var parts=String(str).replace(/(\d)-([A-Q])/g,'$1–$2').split(/\s*,\s*/),groups=[];
+    parts.forEach(function(p){
+      var t=find(p),last=groups[groups.length-1];
+      if(last&&t&&last.t===t)last.p.push(p);else groups.push({t:t,p:[p]});
+    });
+    return groups.map(function(g){
+      var txt='ISBP 821 '+esc(g.p.join(', '));
+      return g.t?'<a class="art isbp" href="#isbp/'+g.t.id+'" title="Open '+esc(g.t.range)+' in the ISBP 821 explorer">'+txt+'</a>':'<span class="art isbp">'+txt+'</span>';
+    }).join('');
+  }
+
+  /* chips for a UCP article: a section letter or a paragraph ref */
+  function chips(arr){
+    return (arr||[]).map(function(ref){
+      if(/^[A-Q]$/.test(ref)&&SEC[ref]){var S=SEC[ref];return '<a class="chip isbp" href="#isbp/'+S.topics[0].id+'">ISBP 821 '+esc(S.range)+': '+esc(S.n.toLowerCase())+'</a>'}
+      var t=find(ref);if(!t)return '';
+      return '<a class="chip isbp" href="#isbp/'+t.id+'">ISBP 821 '+esc(t.range)+': '+esc(t.t.charAt(0).toLowerCase()+(t.t.length>34?t.t.slice(1,32)+'…':t.t.slice(1)))+'</a>';
+    }).join('');
+  }
+
+  /* ---- search ---- */
+  var STOP=('a an the is are was were be been do does did can could would should shall will may might must i we you my our your it its this that these those '+
+    'what how when where which who whom why if then than to of in on at for with by from as or and not no yes about under over into out up down '+
+    'there here have has had get got any some all each every per isbp 821 ucp 600 paragraph para rule rules bank banks credit lc l/c letter please tell me need want say says').split(' ');
+  var SYN={
+    stamp:['signature','stamp'],stamped:['signature','signed and stamped'],chop:['signature'],sign:['signature','signed'],signed:['signature','signed'],unsigned:['signature','unsigned'],signature:['signature'],
+    typo:['typing error','misspelling'],spelling:['misspelling'],mistake:['typing error','correction'],error:['typing error'],wrong:['typing error','conflict'],
+    corrected:['correction'],correct:['correction'],altered:['alteration','correction'],change:['correction','alteration'],crossed:['crossed out','correction'],
+    photocopy:['copy'],copies:['copy','copies'],duplicate:['duplicate','original'],
+    late:['stale','after shipment','21 days'],stale:['stale documents acceptable','21 days'],old:['stale'],deadline:['date','presentation period'],
+    dated:['date','dated'],undated:['date','undated'],days:['date','after'],
+    endorse:['endorsement'],endorsed:['endorsement'],blank:['endorsement','blank endorsed'],order:['to order'],
+    ship:['vessel','on board','shipment'],ships:['vessel','partial shipment'],vessel:['vessel','on board'],vessels:['more than one vessel','partial shipment'],boat:['vessel'],loaded:['on board'],
+    two:['more than one','partial shipment'],several:['more than one','multiple'],split:['partial shipment','split cover'],partial:['partial shipment'],
+    damaged:['clean','claused','defective'],damage:['clean','claused'],torn:['clean','claused'],wet:['clean','claused'],dented:['clean','claused'],broken:['clean','claused'],dirty:['claused'],unclean:['claused','clean'],
+    freight:['freight'],prepaid:['freight prepaid'],collect:['freight collect'],fio:['fio','additional costs'],demurrage:['demurrage','additional costs'],costs:['additional costs'],
+    insure:['insurance'],insured:['insured','insurance'],cover:['insurance','cover'],covered:['insurance','cover'],policy:['insurance'],risks:['all risks'],risk:['all risks'],premium:['premium'],
+    percent:['110%','5%'],more:['tolerance','5%'],extra:['tolerance','excess goods'],less:['tolerance','less than full amount'],short:['tolerance','short shipment'],
+    currency:['currency'],dollar:['currency','$'],usd:['currency','$'],price:['unit price','value'],prices:['unit price'],discount:['discount','deduction'],
+    total:['totals','calculation'],totals:['totals'],maths:['calculation'],math:['calculation'],arithmetic:['calculation'],sum:['calculation'],
+    english:['language'],translation:['language'],translated:['language'],bengali:['language'],finnish:['language'],
+    title:['title','document title'],titled:['title'],heading:['title'],named:['title','issuer'],
+    combined:['combined document'],combine:['combined document'],
+    forwarder:['forwarder','house bill'],house:['house bill'],agent:['signed as agent','agent'],carrier:['carrier'],master:['master'],
+    awb:['air waybill'],airline:['air waybill','carrier'],flight:['flight','air'],truck:['road'],lorry:['road'],train:['rail'],railway:['rail'],cmr:['cmr','road'],barge:['inland waterway'],
+    port:['port of discharge','port'],ports:['range of ports'],range:['range of ports','range'],destination:['destination','final destination'],
+    transship:['transhipment'],transshipment:['transhipment'],transhipped:['transhipment'],
+    samples:['samples','free samples'],sample:['samples'],free:['free samples'],
+    origin:['certificate of origin','origin'],chamber:['chamber of commerce'],gsp:['gsp'],
+    packing:['packing list'],cartons:['packing','cartons'],weight:['weight','weight list'],weights:['weight list'],
+    inspection:['inspection certificate'],inspected:['inspection certificate'],analysis:['analysis certificate'],independent:['independent'],quality:['quality certificate'],
+    pro:['pro-forma'],proforma:['pro-forma'],provisional:['provisional invoice'],tax:['tax invoice'],
+    draft:['draft','drafts'],bill:['draft','bill of lading'],tenor:['tenor'],usance:['usance','tenor'],maturity:['maturity','maturity date'],due:['maturity date','due date'],
+    weekend:['banking day','non-banking day'],holiday:['banking day','non-banking day'],sunday:['non-banking day'],
+    words:['amount in words'],figures:['amount in figures'],
+    instalment:['instalment'],installment:['instalment'],monthly:['instalment','schedule'],
+    box:['box','field','blank'],boxes:['box','field'],empty:['empty box','blank'],
+    marks:['shipping marks'],container:['container number','shipping marks'],
+    courier:['courier receipt'],dhl:['courier receipt'],posted:['courier receipt'],
+    buyer:['applicant'],importer:['applicant'],seller:['beneficiary'],exporter:['beneficiary','exporter'],supplier:['beneficiary'],
+    expression:['undefined'],meaning:['undefined'],mean:['undefined'],means:['undefined'],
+    condition:['non-documentary','condition'],conditions:['non-documentary','general terms'],
+    trade:['trade term'],incoterms:['incoterms','trade term'],fob:['fob','trade term'],cif:['cif','trade term','110%'],cip:['cip','110%'],cfr:['cfr','trade term'],
+    language:['language'],abbreviation:['abbreviation'],abbreviated:['abbreviation'],ltd:['abbreviation'],slash:['slash']
+  };
+  var EXAMPLES=['Is a stamp a signature?','Does the invoice need to be signed?','Can I ship 5% more?','Is a "duplicate" an original?','Who must endorse a "to order" B/L?','Does ICC (A) meet "all risks"?','E6'];
+
+  function norm(s){return (' '+String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9%/$ -]+/g,' ').replace(/-/g,' ').replace(/\s+/g,' ')+' ')}
+  var IDX=T.map(function(t){
+    return {t:t,kw:t.k.map(function(k){return norm(k).trim()}),title:norm(t.t),q:norm(t.q.join(' ')),
+      body:norm(t.sum+' '+t.pts.map(function(p){return p[1]}).join(' ')+' '+t.ex.s),
+      sec:SEC[t.s].kw.map(function(k){return norm(k).trim()})};
+  });
+  function variants(x){var v=[x];if(x.length>4){v.push(x.replace(/ies$/,'y'),x.replace(/es$/,''),x.replace(/s$/,''),x.replace(/ing$/,''),x.replace(/ed$/,''))}return v.filter(function(y,i,arr){return y&&arr.indexOf(y)===i})}
+  function has(hay,term){return hay.indexOf(' '+term)>-1}
+
+  function search(raw){
+    var q=norm(raw);
+    var ref=q.trim().split(' ').filter(function(w){return /^[a-hj-npq]\d{1,2}$/.test(w)})[0];
+    if(ref){var hit=find(ref);if(hit)return [{t:hit,score:99}]}
+    var toks=q.trim().split(' ').filter(function(w){return w&&STOP.indexOf(w)<0});
+    var terms=[];
+    toks.forEach(function(w){variants(w).forEach(function(v){terms.push({t:v,w:1})});(SYN[w]||[]).forEach(function(s){terms.push({t:norm(s).trim(),w:.8})})});
+    var res=IDX.map(function(I){
+      var sc=0;
+      I.kw.forEach(function(k){if(k.length>3&&q.indexOf(' '+k+' ')>-1)sc+=8});
+      I.sec.forEach(function(k){if(k.length>2&&q.indexOf(' '+k+' ')>-1)sc+=7});
+      terms.forEach(function(Tm){
+        var x=Tm.t,s=0;
+        if(I.kw.some(function(k){return k===x||has(' '+k+' ',x)}))s+=6;
+        if(has(I.title,x))s+=4;
+        if(has(I.q,x))s+=2;
+        if(has(I.body,x))s+=1;
+        sc+=s*Tm.w;
+      });
+      return {t:I.t,score:sc};
+    }).filter(function(r){return r.score>=4});
+    res.sort(function(x,y){return y.score-x.score||x.t.i-y.t.i});
+    var top=res.length?res[0].score:0;
+    return res.filter(function(r){return r.score>=top*.4}).slice(0,5);
+  }
+
+  /* ---- index ---- */
+  function list(){
+    var h='';
+    TK.ISBP_SECTIONS.forEach(function(S){
+      h+='<details class="isec" data-s="'+S.s+'"><summary><b>'+S.s+'</b><span>'+esc(S.n)+'</span><i>'+S.topics.length+'</i></summary><ol class="il">';
+      S.topics.forEach(function(t){h+='<li><a href="#isbp/'+t.id+'" data-id="'+t.id+'"><b>'+t.short+'</b><span>'+esc(t.t)+'</span></a></li>'});
+      h+='</ol></details>';
+    });
+    $('isbpList').innerHTML=h;
+  }
+
+  function showResults(raw){
+    var box=$('isbpResults');
+    if(!raw.trim()){box.innerHTML='';return}
+    var r=search(raw);
+    if(!r.length){box.innerHTML='<div class="noresult"><b>No topic matched "'+esc(raw)+'".</b> Try one keyword such as <i>signature</i>, <i>endorsement</i> or <i>insurance</i>, a paragraph number such as <i>C14</i>, or open a section from the list.</div>';return}
+    var h='<p class="rs-h">'+(r.length===1?'Best match':'Best matches')+' for "'+esc(raw)+'"</p><ol class="rs rs-isbp">';
+    r.forEach(function(x,i){
+      h+='<li><a href="#isbp/'+x.t.id+'" class="'+(i===0?'top':'')+'"><b>'+x.t.range+'</b><span><strong>'+esc(x.t.t)+'</strong><em>'+esc(SEC[x.t.s].n)+'. '+esc(x.t.sum.split('. ')[0].replace(/\.$/,''))+'.</em></span></a></li>';
+    });
+    box.innerHTML=h+'</ol>';
+    open(r[0].t.id,false);
+  }
+
+  /* ---- topic view ---- */
+  var cur=T[0].id;
+  function open(id,focus){
+    var t=BY[id]||find(id);if(!t)return;cur=t.id;
+    [].forEach.call($('isbpList').querySelectorAll('a'),function(l){var on=l.getAttribute('data-id')===t.id;l.classList.toggle('on',on);if(on)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')});
+    [].forEach.call($('isbpList').querySelectorAll('details.isec'),function(d){d.open=d.getAttribute('data-s')===t.s});
+    var nav=$('isbpList').closest('.isbp-index'),on=$('isbpList').querySelector('a.on');
+    if(nav&&on&&nav.scrollHeight>nav.clientHeight+4){var r=on.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)nav.scrollTop+=r.top-n.top-nav.clientHeight/3}
+    var S=SEC[t.s];
+    var h='<header class="ah ah-isbp"><div class="an" aria-hidden="true">'+t.s+'</div><div><p class="ag">Section '+t.s+', '+esc(S.n)+'</p><h3>'+esc(t.t)+'</h3><p class="prange">'+(t.a===t.b?'Paragraph ':'Paragraphs ')+t.range+'</p></div></header>';
+    h+='<p class="asum">'+esc(t.sum)+'</p>';
+    h+='<h4>Point by point</h4><dl class="apts">'+t.pts.map(function(p){return '<dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd>'}).join('')+'</dl>';
+    var disc=t.ex.kind==='Typical discrepancy';
+    h+='<section class="ex '+(disc?'disc':'sit')+'"><h4>'+t.ex.kind+' <small>illustrative</small></h4><dl><dt>What happened</dt><dd>'+esc(t.ex.s)+'</dd><dt>'+(disc?'Why it fails':'What the practice means here')+'</dt><dd>'+esc(t.ex.why)+'</dd><dt>How to avoid it</dt><dd>'+esc(t.ex.fix)+'</dd></dl></section>';
+    var U={};(TK.UCP||[]).forEach(function(a){U[a.n]=a});
+    var rel=t.ucp.map(function(n){var a=U[n];return a?'<a class="chip" href="#ucp/'+n+'">UCP 600 Art. '+n+' '+esc(a.t.length>34?a.t.slice(0,32)+'…':a.t)+'</a>':''}).join('');
+    if(t.inco)rel+=t.inco.map(function(k){return '<a class="chip inco" href="#incoterms/'+k+'">'+k+' on the Incoterms map</a>'}).join('');
+    h+='<h4>The rules behind it</h4><p class="rel">'+rel+'</p>';
+    var prev=T[t.i-1],next=T[t.i+1];
+    h+='<nav class="isbp-pn" aria-label="Previous and next topic">'+
+      (prev?'<a href="#isbp/'+prev.id+'" class="pv"><small>Previous</small><b>'+prev.range+'</b> '+esc(prev.t)+'</a>':'<span></span>')+
+      (next?'<a href="#isbp/'+next.id+'" class="nx"><small>Next</small><b>'+next.range+'</b> '+esc(next.t)+'</a>':'<span></span>')+'</nav>';
+    var art=$('isbpArticle');art.innerHTML=h;
+    if(focus){art.focus({preventScroll:true});art.scrollIntoView({behavior:'smooth',block:'start'})}
+  }
+
+  TK.isbp={
+    init:function(){
+      list();
+      $('isbpCount').textContent=T.length;
+      if(window.matchMedia('(max-width: 860px)').matches)$('isbpIdx').removeAttribute('open');
+      $('isbpTry').innerHTML='<span>Try</span>'+EXAMPLES.map(function(e){return '<button type="button">'+esc(e)+'</button>'}).join('');
+      $('isbpTry').addEventListener('click',function(e){var b=e.target.closest('button');if(b){$('isbpQ').value=b.textContent;showResults(b.textContent)}});
+      $('isbpForm').addEventListener('submit',function(e){e.preventDefault();showResults($('isbpQ').value)});
+      var tm;$('isbpQ').addEventListener('input',function(){clearTimeout(tm);var v=this.value;tm=setTimeout(function(){if(v.trim().length>2||/^[a-q]\d/i.test(v.trim()))showResults(v)},350)});
+      open(cur,false);
+    },
+    open:function(id,focus){var t=BY[id]||find(id);if(t)open(t.id,focus!==false)},
+    current:function(){return cur},
+    label:function(){return BY[cur].range},
+    find:find,badges:badges,chips:chips,search:search
   };
 })();
 
@@ -1468,7 +2260,7 @@ TK.UCP=[
     });
     if(name==='incoterms')TK.inco.shown();
   }
-  function hashNow(){var t=currentTab();if(t==='ucp')return 'ucp/'+TK.ucp.current();if(t==='incoterms')return 'incoterms/'+TK.inco.current();return 'spotter'}
+  function hashNow(){var t=currentTab();if(t==='ucp')return 'ucp/'+TK.ucp.current();if(t==='isbp')return 'isbp/'+TK.isbp.current();if(t==='incoterms')return 'incoterms/'+TK.inco.current();return 'spotter'}
   function setHash(h,push){
     try{if(push)history.pushState({tk:1},'','#'+h);else history.replaceState(history.state,'','#'+h);return true}catch(e){return false}
   }
@@ -1480,10 +2272,11 @@ TK.UCP=[
     });
   }
 
-  /* show a place: 'spotter', 'ucp', 'ucp/14', 'incoterms', 'incoterms/CIF' */
+  /* show a place: 'spotter', 'ucp', 'ucp/14', 'isbp', 'isbp/E6-E7', 'incoterms', 'incoterms/CIF' */
   function go(target){
     var p=String(target||'').split('/');
     if(p[0]==='ucp'){show('ucp');if(p[1]){TK.ucp.open(+p[1],false);scrollToId('ucpArticle')}else scrollToId('tab-ucp')}
+    else if(p[0]==='isbp'){show('isbp');if(p[1]){TK.isbp.open(p[1],false);scrollToId('isbpArticle')}else scrollToId('tab-isbp')}
     else if(p[0]==='incoterms'){show('incoterms');TK.inco.open(p[1]);scrollToId(p[1]?'incoRuleBar':'tab-incoterms')}
     else{show('spotter');scrollToId('tab-spotter')}
   }
@@ -1492,12 +2285,13 @@ TK.UCP=[
     var t=currentTab();
     if(t==='spotter')return document.querySelector('#out .sum')?'Back to your results':'Back to the discrepancy checker';
     if(t==='ucp')return 'Back to Art. '+TK.ucp.current();
+    if(t==='isbp')return 'Back to ISBP '+TK.isbp.label();
     return 'Back to '+TK.inco.current()+' on the map';
   }
 
   /* follow a cross-reference and remember where we came from */
   function follow(target,from){
-    var s={tab:currentTab(),y:window.pageYOffset,ucp:TK.ucp.current(),inco:TK.inco.current(),label:labelHere(),hash:hashNow(),from:from,href:from&&from.getAttribute('href')};
+    var s={tab:currentTab(),y:window.pageYOffset,ucp:TK.ucp.current(),isbp:TK.isbp.current(),inco:TK.inco.current(),label:labelHere(),hash:hashNow(),from:from,href:from&&from.getAttribute('href')};
     stack.push(s);
     setHash(s.hash,false);            // make sure this history entry matches what we saved
     go(target);
@@ -1509,6 +2303,7 @@ TK.UCP=[
     var s=stack.pop();if(!s)return;
     show(s.tab);
     if(s.tab==='ucp')TK.ucp.open(s.ucp,false);
+    if(s.tab==='isbp')TK.isbp.open(s.isbp,false);
     if(s.tab==='incoterms')TK.inco.open(s.inco);
     renderBack();
     requestAnimationFrame(function(){requestAnimationFrame(function(){
@@ -1542,9 +2337,9 @@ TK.UCP=[
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     var a=e.target.closest('a[href^="#"]');if(!a)return;
     var h=decodeURIComponent(a.getAttribute('href').slice(1));
-    if(!/^(spotter|ucp|incoterms)\b/.test(h))return;
+    if(!/^(spotter|ucp|isbp|incoterms)\b/.test(h))return;
     e.preventDefault();
-    if(a.closest('.ucp-index, #ucpResults')){go(h);setHash(h,false);return}   // browsing the explorer: no back step
+    if(a.closest('.ucp-index, #ucpResults, #isbpResults, .isbp-pn')){go(h);setHash(h,false);return}   // browsing an explorer: no back step
     follow(h,a);
   });
 
@@ -1557,9 +2352,10 @@ TK.UCP=[
   });
 
   TK.ucp.init();
+  TK.isbp.init();
   TK.inco.init();
   var start=decodeURIComponent(location.hash.replace(/^#/,''));
-  if(start){var p=start.split('/');if(p[0]==='ucp'){show('ucp');if(p[1])TK.ucp.open(+p[1],false)}else if(p[0]==='incoterms'){show('incoterms');TK.inco.open(p[1])}}
+  if(start){var p=start.split('/');if(p[0]==='ucp'){show('ucp');if(p[1])TK.ucp.open(+p[1],false)}else if(p[0]==='isbp'){show('isbp');if(p[1])TK.isbp.open(p[1],false)}else if(p[0]==='incoterms'){show('incoterms');TK.inco.open(p[1])}}
   setHash(hashNow(),false);
   renderBack();
 })();
