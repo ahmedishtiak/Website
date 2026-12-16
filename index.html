@@ -453,12 +453,14 @@ nav.scrolled {
   font-size: 11px;
   font-weight: 600;
   margin-bottom: 20px;
-  white-space: nowrap;
+  max-width: 100%;
+  line-height: 1.5;
   text-align: center;
 }
 
 .work-badge::before {
   content: '';
+  flex-shrink: 0;
   width: 7px;
   height: 7px;
   background: #4ade80;
@@ -2029,7 +2031,7 @@ footer {
         <p class="profile-skills" data-i18n="profile_skills">Documentary Credits · SWIFT · Nostro · TBML</p>
 
         <div class="cdcs-badge">🏅 CDCS® Certified · ICC</div>
-        <div class="work-badge" data-i18n="work_badge">Open to Work · Helsinki</div>
+        <div class="work-badge" data-i18n="work_badge">Open to work · On site in Finland · Remote for employers abroad</div>
 
         <div class="social-row">
           <a href="https://www.linkedin.com/in/ishtiak-ahmed-cdcs/" target="_blank"
@@ -3068,7 +3070,7 @@ const TRANSLATIONS = {
     btn_cv: 'Download CV', btn_contact: 'Get in Touch',
     profile_role: 'Senior Trade Finance Professional · CDCS®',
     profile_skills: 'Documentary Credits · SWIFT · Nostro · TBML',
-    work_badge: 'Open to Work · Helsinki',
+    work_badge: 'Open to work · On site in Finland · Remote for employers abroad',
     stat_years: 'Years Exp.', stat_ops: 'Annual Ops', stat_trained: 'Professionals Trained',
     // Expertise
     exp_label: 'Core Competencies', exp_title: 'Areas of Expertise',
@@ -3152,7 +3154,7 @@ const TRANSLATIONS = {
     btn_cv: 'Lataa CV', btn_contact: 'Ota yhteyttä',
     profile_role: 'Senior kaupparahoituksen ammattilainen · CDCS®',
     profile_skills: 'Remburssit · SWIFT · Nostro · TBML',
-    work_badge: 'Avoin töille · Helsinki',
+    work_badge: 'Avoin töille · Paikan päällä Suomessa · Etänä ulkomaisille työnantajille',
     stat_years: 'Vuotta kokemusta', stat_ops: 'Vuosittaiset operaatiot', stat_trained: 'Koulutettua ammattilaista',
     // Expertise
     exp_label: 'Ydinosaaminen', exp_title: 'Asiantuntemusalueet',
@@ -3236,7 +3238,7 @@ const TRANSLATIONS = {
     btn_cv: 'Ladda ned CV', btn_contact: 'Kontakta mig',
     profile_role: 'Senior specialist inom handelsfinansiering · CDCS®',
     profile_skills: 'Dokumentärkrediter · SWIFT · Nostro · TBML',
-    work_badge: 'Öppen för arbete · Helsingfors',
+    work_badge: 'Öppen för arbete · På plats i Finland · På distans för utländska arbetsgivare',
     stat_years: 'Års erfarenhet', stat_ops: 'Årliga operationer', stat_trained: 'Utbildade proffs',
     // Expertise
     exp_label: 'Kärnkompetens', exp_title: 'Expertisområden',
