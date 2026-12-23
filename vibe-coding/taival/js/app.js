@@ -7,7 +7,7 @@ function applyTheme() { document.documentElement.dataset.theme = S.settings.them
 let PAL = null, palSel = 0, palList = [];
 function buildPalette() {
   PAL = [];
-  [["Today", "#/today", "home"], ["Path", "#/path", "path"], ["Grammar", "#/learn/grammar", "book"], ["Words", "#/learn/words", "cards"], ["Phrases", "#/learn/phrases", "quote"], ["Dialogues", "#/learn/dialogues", "chat"], ["Spoken Finnish", "#/learn/spoken", "mic"], ["Reading", "#/learn/reading", "read"], ["Idioms", "#/learn/idioms", "star"], ["Inflector", "#/tools/inflect", "layers"], ["Word X-ray", "#/tools/xray", "scan"], ["Number lab", "#/tools/numbers", "hash"], ["YKI exam", "#/yki", "exam"], ["Progress and settings", "#/me", "chart"], ["Copyright and terms", "#/legal", "eye"],["Start daily session", "#/practice/session", "play"], ["Placement test", "#/practice/placement", "target"]]
+  [["Today", "#/today", "home"], ["Path", "#/path", "path"], ["Grammar", "#/learn/grammar", "book"], ["Words", "#/learn/words", "cards"], ["Phrases", "#/learn/phrases", "quote"], ["Comparison", "#/learn/comparison", "layers"], ["Dialogues", "#/learn/dialogues", "chat"], ["Spoken Finnish", "#/learn/spoken", "mic"], ["Reading", "#/learn/reading", "read"], ["Idioms", "#/learn/idioms", "star"], ["Inflector", "#/tools/inflect", "layers"], ["Word X-ray", "#/tools/xray", "scan"], ["Number lab", "#/tools/numbers", "hash"], ["YKI exam", "#/yki", "exam"], ["Progress and settings", "#/me", "chart"], ["Copyright and terms", "#/legal", "eye"],["Start daily session", "#/practice/session", "play"], ["Placement test", "#/practice/placement", "target"]]
     .forEach(([t, h, ic]) => PAL.push({ k: "Page", t, s: "", h, ic, q: norm(t) }));
   GRAMMAR.forEach(c => PAL.push({ k: c.lvl, t: c.te, s: c.tf, h: "#/learn/grammar/" + c.id, ic: "book", q: norm(c.te + " " + c.tf + " " + (c.tags || []).join(" ")) }));
   UNITS.forEach(u => PAL.push({ k: u.id, t: u.t, s: u.can, h: "#/path/" + u.id, ic: "path", q: norm(u.id + " " + u.t) }));
@@ -16,6 +16,7 @@ function buildPalette() {
   C.situations.forEach(s => PAL.push({ k: s.lvl, t: s.te, s: s.tf, h: "#/learn/dialogues/" + s.id, ic: "chat", q: norm(s.te + " " + s.tf) }));
   C.spoken.forEach(s => PAL.push({ k: "puhe", t: s.te, s: s.tf, h: "#/learn/spoken/" + s.id, ic: "mic", q: norm(s.te + " " + s.tf) }));
   C.idioms.forEach(i => PAL.push({ k: i.lvl, t: i.fi, s: i.en, h: "#/learn/idioms", ic: "star", q: norm(i.fi + " " + i.en) }));
+  CMP_ALL.forEach(r => PAL.push({ k: "Compare", t: `${r.w} – ${r.cmp} – ${r.sup}`, s: r.en, h: "#/learn/comparison", ic: "layers", q: norm(`${r.w} ${r.cmp} ${r.sup}`) }));
   ADV.readers.forEach(r => PAL.push({ k: r.lvl, t: r.t, s: r.te, h: "#/learn/reading/" + r.id, ic: "read", q: norm(r.t + " " + r.te) }));
 }
 function palRender() {

@@ -136,6 +136,7 @@ const HUB = [
   ["grammar", "book", "Grammar", () => GRAMMAR.length + " chapters, A0 to C2", "var(--green)"],
   ["words", "cards", "Words", () => VOCAB.length.toLocaleString() + " words with examples", "var(--blue)"],
   ["phrases", "quote", "Phrases", () => (C.phrases.length + C.sentences.length) + " sentences with spoken forms", "var(--violet)"],
+  ["comparison", "layers", "Comparison", () => window.TV_COMPARE.reduce((n, g) => n + g.rows.length, 0) + " words like hyvä, parempi, paras", "var(--green)"],
   ["dialogues", "chat", "Dialogues", () => C.situations.length + " real-life situations", "var(--pink)"],
   ["spoken", "mic", "Spoken Finnish", () => C.spoken.length + " lessons on puhekieli", "var(--amber)"],
   ["reading", "read", "Reading", () => (ADV.readers.length + C.yki.reading.length) + " graded texts, tap any word", "var(--green)"],
@@ -218,6 +219,7 @@ route(/^\/learn\/grammar\/([\w-]+)$/, id => {
     </article>
     <aside class="toc rise d2"><div class="tile pad"><div class="lbl">In this chapter</div><div style="margin-top:8px">${heads.map(([i, t]) => `<a href="javascript:void(0)" data-jump="h-${i}">${esc(t)}</a>`).join("")}${(c.drills || []).length ? `<a href="javascript:void(0)" data-jump="drills">Drills · ${c.drills.length}</a>` : ""}</div></div>
       ${c.unit ? `<a class="tile pad" href="#/path/${c.unit}"><div class="lbl">Part of unit</div><div style="font-weight:600;margin-top:6px">${c.unit} · ${esc(UNIT_BY[c.unit].t)}</div></a>` : ""}
+      ${c.id === "vertailu" ? `<a class="tile pad" href="#/learn/comparison"><div class="lbl">Word list and practice</div><div style="font-weight:600;margin-top:6px">hyvä – parempi – paras</div></a>` : ""}
       ${see.length ? `<div class="tile pad"><div class="lbl">Related</div><div class="chips" style="margin-top:10px">${see.map(s => `<a class="rc" href="#/learn/grammar/${s.id}"><b>${s.lvl}·${s.n}</b>${esc(s.te.split(" — ")[0])}</a>`).join("")}</div></div>` : ""}
       <div class="tile pad"><div class="lbl">Colour key</div><div style="margin-top:8px;font-size:13px;display:grid;gap:4px"><span><b class="c">-ssa</b> case ending</span><span><b class="v">-n</b> verb person</span><span><b class="p">-ni</b> possessive</span><span><b class="k">-kin</b> clitic</span></div></div></aside></div>`;
 });
@@ -414,7 +416,7 @@ function predict(w) {
 const exH = (x, ex) => !ex || (x.predicted && ex.src === "pattern") ? "" : IEX.html(ex);
 function inflBody(x, kind) {
   if (kind !== "verb") return `<div class="infl">${["sg", "pl"].map(num => `<div class="tile pad"><div class="lbl">${num === "sg" ? "Singular" : "Plural"}</div><div class="tblw" style="margin-top:10px"><table class="tbl"><tbody>${CASE_ORDER.filter(c => x[num] && x[num][c]).map(c => `<tr><td class="dim" style="font-size:13px">${CASE_LABEL[c]}</td><td class="fi">${coloured(x[num][c], c, num)}${alt(x[num][c])}${exH(x, IEX.nominal(x, kind, num, c))}</td><td>${spk(first(x[num][c]))}</td></tr>`).join("")}</tbody></table></div></div>`).join("")}</div>
-    ${x.cmp ? `<div class="tile pad" style="margin-top:14px"><span class="lbl">Comparison</span><div class="grid g3" style="margin-top:10px;gap:18px">${[["basic", x.w, null], ["comparative · more", x.cmp, "cmp"], ["superlative · most", x.sup, "sup"]].map(([l, v, k]) => { v = v && v.sg ? v.sg.nom : v; return `<div><div class="dim" style="font-size:12px">${l}</div><div class="fi-line">${esc(first(v))} ${spk(first(v))}</div>${k ? exH(x, IEX.comparison(x, k)) : ""}</div>`; }).join("")}</div></div>` : ""}`;
+    ${x.cmp ? `<div class="tile pad" style="margin-top:14px"><div class="row between"><span class="lbl">Comparison</span><a class="rc" href="#/learn/comparison">All comparison words</a></div><div class="grid g3" style="margin-top:10px;gap:18px">${[["basic", x.w, null], ["comparative · more", x.cmp, "cmp"], ["superlative · most", x.sup, "sup"]].map(([l, v, k]) => { v = v && v.sg ? v.sg.nom : v; return `<div><div class="dim" style="font-size:12px">${l}</div><div class="fi-line">${esc(first(v))} ${spk(first(v))}</div>${k ? exH(x, IEX.comparison(x, k)) : ""}</div>`; }).join("")}</div></div>` : ""}`;
   const T = (t, arr, fn, slot) => `<div class="tile pad"><div class="lbl">${t}</div><div class="tblw" style="margin-top:10px"><table class="tbl"><tbody>${arr.map((f, i) => `<tr><td class="dim" style="font-size:13px">${["minä", "sinä", "hän", "me", "te", "he"][i]}</td><td class="fi">${fn ? fn(f, i) : esc(first(f))}${slot ? exH(x, IEX.verbSlot(x, slot, i)) : ""}</td><td>${spk(first(f))}</td></tr>`).join("")}</tbody></table></div></div>`;
   const neg = ["en", "et", "ei", "emme", "ette", "eivät"], nut = first(x.nut[0]), nutPl = first(x.nut[1]);
   const perf = ["olen " + nut, "olet " + nut, "on " + nut, "olemme " + nutPl, "olette " + nutPl, "ovat " + nutPl];
@@ -636,7 +638,7 @@ route(/^\/me$/, () => {
 const COPY_YEAR = "2026", COPY_HOLDER = "Ishtiak Ahmed", COPY_MAIL = "ahmedishtiak293@gmail.com", APP_NAME = "Taival";
 const SITE_MENU = [
   ["Start", [["Today", "#/today", "home"], ["Your path A0–C2", "#/path", "path"], ["Practice", "#/practice", "bolt"], ["Play: word games", "#/play", "game"], ["Daily session", "#/practice/session", "play"], ["Placement test", "#/practice/placement", "target"], ["Listening sprint", "#/practice/listening", "spk"]]],
-  ["Learn", [["Grammar", "#/learn/grammar", "book"], ["Words", "#/learn/words", "cards"], ["Phrases", "#/learn/phrases", "quote"], ["Dialogues", "#/learn/dialogues", "chat"], ["Spoken Finnish", "#/learn/spoken", "mic"], ["Reading", "#/learn/reading", "read"], ["Idioms", "#/learn/idioms", "star"], ["All learning", "#/learn", "grid"]]],
+  ["Learn", [["Grammar", "#/learn/grammar", "book"], ["Words", "#/learn/words", "cards"], ["Phrases", "#/learn/phrases", "quote"], ["Comparison", "#/learn/comparison", "layers"], ["Dialogues", "#/learn/dialogues", "chat"], ["Spoken Finnish", "#/learn/spoken", "mic"], ["Reading", "#/learn/reading", "read"], ["Idioms", "#/learn/idioms", "star"], ["All learning", "#/learn", "grid"]]],
   ["Tools and exam", [["Inflector", "#/tools/inflect", "layers"], ["Word X-ray", "#/tools/xray", "scan"], ["Number lab", "#/tools/numbers", "hash"], ["YKI exam practice", "#/yki", "exam"]]],
   ["You", [["Progress", "#/me", "chart"], ["Settings and backup", "#/me", "gear"], ["Copyright and terms", "#/legal", "eye"]]]
 ];
