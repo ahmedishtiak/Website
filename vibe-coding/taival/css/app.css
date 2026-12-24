@@ -776,3 +776,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
 @media (max-width:560px){.ckey{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ck{padding:10px 12px}.ck-hint{display:none}}
 /* four labelled endings need two lines on a phone; fixed height so the page doesn't jump */
 @media (max-width:760px){.wmeta{height:96px}.wmeta .chips{flex-wrap:wrap}}
+
+/* what -ko, -kin … add, under a sentence */
+.clits{margin-top:10px;font-size:14px;color:var(--ink2);display:grid;gap:2px}
+.tok .g b,.lit b.k{font-weight:700}

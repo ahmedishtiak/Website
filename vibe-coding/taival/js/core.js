@@ -325,14 +325,31 @@ function stemOfForm(form, lemma) {
   for (const o of stemsOf(lemma)) if (f.startsWith(o.st.toLowerCase()) && (!best || o.st.length > best.st.length)) best = o;
   return best;
 }
+// whole words that only look like a case form: hyvin is simply "well", suurin is "biggest"
+const PLAIN = { hyvin: ["hyvä", "well", "adverb · how"], paremmin: ["hyvä", "better", "adverb · how"], kovin: ["kova", "very", "adverb · how much"], harvoin: ["harva", "seldom", "adverb · how often"],
+  silloin: ["se", "then", "adverb · when"], "päin": ["pää", "towards", "adverb · which way"], suurin: ["suuri", "biggest", "superlative · the most"], tarkista: ["tarkistaa", "check!", "command · you"], "käynnistä": ["käynnistää", "start!", "command · you"], onnellisin: ["onnellinen", "happiest", "superlative · the most"] };
+// is the ending really a clitic, or just the tail of the word? pankin, pakko, tykkään and kiitos have none
+function cliticOK(word, t) {
+  const rest = word.slice(0, -t.length), k = t.replace(/ä/g, "a").replace(/ö/g, "o");
+  if (k === "s") return /(k[oö]|p[aä]|h[aä]n)s$/.test(word) || /^(mitäs|entäs|kukas|mikäs|missäs|mihinkäs|milläs|tules|katsos|siinäs)$/.test(word);
+  if (!/[aeiouyäönts]$/.test(rest)) return false;
+  if (k === "kin") return !/(pan|pen|tan|vin)kin$/.test(word);
+  if (k === "kaan") return !/aikaan$/.test(word);
+  if (k === "pa") return !/(lupa|tupa|tapa)$/.test(word);
+  return true;
+}
 function analyze(raw) {
   const word = String(raw).toLowerCase().replace(/[^a-zåäöšž-]/g, "");
   const res = { word, parts: [{ t: word }], hits: [], guess: false, labels: [] };
   if (!word) return res;
+  if (PLAIN[word]) { const [lemma, en, label] = PLAIN[word]; res.hits = [{ lemma, en, label }]; return res; }
+  // short verb forms the general rule below would leave whole: on+ko, ei+kö, en+kö, et+kö
+  const sq = word.match(/^(on|ei|en|et)(ko|kö)$/);
+  if (sq) { res.hits = (FORMS.get(sq[1]) || []).map(h => Object.assign({}, h, { label: (h.label || "") + " + -" + sq[2] })); res.parts = [{ t: sq[1] }, { t: sq[2], k: "clit", label: "-ko · yes/no question" }]; return res; }
   const exact = FORMS.get(word);
   if (exact) {
     res.hits = exact;
-    const h = exact.find(x => x.ending) || exact[0];
+    const h = exact.find(x => x.ending && !/instructive/.test(x.label || "")) || exact.find(x => x.ending) || exact[0]; // tein is "I did" first
     if (h.ending && word.endsWith(h.ending) && h.ending.length < word.length) res.parts = [{ t: word.slice(0, -h.ending.length) }, { t: h.ending, k: h.k === "verb" ? "verb" : "case", label: h.label }];
     // split on the real stem: vettä is vet + tä (consonant stem), not ve + ttä
     if (res.parts.length === 2 && res.parts[1].k === "case") {
@@ -353,17 +370,20 @@ function analyze(raw) {
     res.hits = inner.hits.map(h => Object.assign({}, h, { label: (h.label || "") + " + " + tl }));
     return true;
   };
-  peel(CLITICS, "clit"); if (known()) return res;
+  peel(CLITICS.filter(([a, b]) => { const t = [a, b].find(x => x && word.endsWith(x)); return t && cliticOK(word, t); }), "clit"); if (known()) return res;
   peel(POSS, "poss"); if (known()) return res;
   let caseHit = false;
-  for (const [a, b, cs] of CASE_SUFFIX) { for (const s of [a, b]) if (s && rest.endsWith(s) && rest.length - s.length >= 3) { rest = rest.slice(0, -s.length); tail.unshift({ t: s, k: "case", label: CASE_LABEL[cs] }); caseHit = true; break; } if (caseHit) break; }
+  // -inen words: paikallista is paikallis + ta (partitive), not paikalli + sta
+  const inen = rest.match(/^(.+i)s(ta|tä)$/);
+  if (inen && (/lli$|[aäeiouyö]mi$|(erinomai|pikai|erikoi|erityi|myöhäi|vaihei|selittei|aikai|sääntei|säätei|suurui|yhtei|hiljai)$/.test(inen[1]) || LEX.has(inen[1] + "nen"))) { rest = inen[1] + "s"; tail.unshift({ t: inen[2], k: "case", label: "partitive · some of, part of" }); caseHit = true; }
+  if (!caseHit) for (const [a, b, cs] of CASE_SUFFIX) { for (const s of [a, b]) if (s && rest.endsWith(s) && rest.length - s.length >= 3) { rest = rest.slice(0, -s.length); tail.unshift({ t: s, k: "case", label: CASE_LABEL[cs] }); caseHit = true; break; } if (caseHit) break; }
   if (!caseHit && rest.length > 4 && /[aeiouyäö]n$/.test(rest) && !LEX.has(rest)) { rest = rest.slice(0, -1); tail.unshift({ t: "n", k: "case", label: "genitive · of, or 'I' on a verb" }); caseHit = true; }
   if (!caseHit && rest.length > 4 && /(ta|tä|a|ä)$/.test(rest) && !LEX.has(rest)) { const m = rest.match(/(tta|ttä|ta|tä|a|ä)$/)[1]; const stem = rest.slice(0, -m.length); if (guessLemma(stem).length) { rest = stem; tail.unshift({ t: m, k: "case", label: "partitive · some of, part of" }); caseHit = true; } }
   if (tail.length) {
     const lem = guessLemma(rest.replace(/i$/, ""));
     const lem2 = lem.length ? lem : guessLemma(rest);
     const strongLocal = tail.length === 1 && /^(ssa|ssä|sta|stä|lla|llä|lta|ltä|lle)$/.test(tail[0].t) && rest.length >= 4;
-    if (lem2.length || tail.some(x => x.k !== "case") || strongLocal) {
+    if (lem2.length || tail.some(x => x.k !== "case") || strongLocal || inen) {
       res.parts = [{ t: rest }].concat(tail); res.guess = true;
       res.hits = lem2.map(e => ({ lemma: e.fi, en: e.en, lvl: e.lvl, label: "probably: " + tail.map(x => x.label.split(" · ")[0]).join(" + ") }));
     }
@@ -397,7 +417,7 @@ const GKEY = [
   [/partitiv|\bpart\b|-PART/i, "partitiivi"], [/illativ|into\b/i, "sisapaikallissijat"], [/inessiv|elativ/i, "sisapaikallissijat"], [/adessiv|ablativ|allativ/i, "ulkopaikallissijat"],
   [/genitiv/i, "genetiivi"], [/condition/i, "konditionaali"], [/imperativ|command/i, "imperatiivi"], [/passiv/i, "passiivi"], [/perfect|pluperfect/i, "perfekti"],
   [/past tense|imperfect|\bpast\b/i, "imperfekti"], [/necessiv|täytyy|pitää|must\b/i, "nesessiivilause"], [/possess|minulla on|have\b/i, "omistuslause"], [/negat|\bei\b/i, "kielto"],
-  [/question|-ko\b|-kö\b/i, "kysymykset"], [/clitic|-kin|-kaan|-han/i, "liitepartikkelit"], [/participle/i, "partisiipit"], [/infinitiv/i, "infinitiivit"], [/essiv|translativ/i, "essiivi-translatiivi"],
+  [/question|-ko\b|-kö\b|-Q\b/i, "kysymykset"], [/clitic|-kin|-kaan|-han/i, "liitepartikkelit"], [/participle/i, "partisiipit"], [/infinitiv/i, "infinitiivit"], [/essiv|translativ/i, "essiivi-translatiivi"],
   [/compar|superlat/i, "vertailu"], [/object/i, "akkusatiivi-objekti"], [/gradation|kpt/i, "kpt-vaihtelu"], [/numeral|number/i, "lukusanat"], [/time express|o'clock|weekday/i, "ajanilmaukset"],
   [/conjunction|että|koska|jos\b/i, "konjunktiot"], [/potential/i, "potentiaali"], [/plural/i, "monikko"], [/existential|there is/i, "eksistentiaalilause"], [/rection|governs|government/i, "rektio"],
   [/word order/i, "sanajarjestys"], [/spoken|colloquial|puhekieli/i, null]
@@ -412,29 +432,65 @@ function grammarRefs(o) {
   GKEY.forEach(([rx, id]) => { if (rx.test(txt)) add(id); });
   return ids.slice(0, 3);
 }
-/* spoken-Finnish rule detection by comparing written and spoken */
+/* spoken-Finnish rule detection. Each written word that changed is put through the real sound changes, one
+   after another, until it matches a spoken word; only the changes that were needed are reported. When a
+   sentence was simply worded differently, nothing is claimed. */
+const SPOKEN_STEPS = [
+  ["ts", x => x.includes("ts") ? [x.replace("ts", "tt")] : []],
+  ["d-katoaa", x => /[aeiouyäöh]d/.test(x) ? [x.replace(/([aeiouyäöh])d/, "$1"), x.replace(/ied/, "iid").replace(/([aeiouyäöh])d/, "$1")] : []],
+  ["loppu-i", x => { const o = []; if (/[nlrs][uy]t$/.test(x)) o.push(x.slice(0, -1));
+    if (/isi/.test(x)) o.push(x.replace(/isi/, "is"));
+    for (let i = 3; i < x.length; i++) if (x[i] === "i" && /[aouyäö]/.test(x[i - 1])) o.push(x.slice(0, i) + x.slice(i + 1));
+    if (/[klnrs]si$|[lnr]i$|[aeiouyäö]si$/.test(x)) o.push(x.slice(0, -1)); return o; }],
+  ["verbit", x => { const o = []; for (let i = 1; i < x.length - 1; i++) if (/[iueoy]/.test(x[i]) && /[aä]/.test(x[i + 1])) o.push(x.slice(0, i + 1) + x[i] + x.slice(i + 2));
+    const m = x.match(/^(tule|mene)(n|t)(k[oö])?$/); if (m) o.push((m[1] === "tule" ? "tuu" : "mee") + m[2] + (m[3] || "")); if (/^tarvits/.test(x)) o.push(x.replace(/^tarvitse/, "tarvii")); return o; }],
+  ["kysymykset", x => { const o = []; let m;
+    if ((m = x.match(/^(.+)tk[oö]$/))) o.push(m[1] + "ksä", m[1] + "tsä");
+    else if ((m = x.match(/^(.+)k[oö]$/))) o.push(m[1] + "ks");
+    if (x === "missä") o.push("mis"); if (x === "miksi") o.push("miks"); if (x === "milloin") o.push("millon"); return o; }],
+  ["loppuheitto", x => { const o = ({ mutta: ["mut"], "että": ["et"], sitten: ["sit"], vain: ["vaan", "vaa"], kanssa: ["kaa"], kun: ["ku"], kuin: ["ku"], "vielä": ["viel"], "kyllä": ["kyl"] })[x] || [];
+    if (/(ss[aä]|st[aä]|ll[aä]|lt[aä]|lle)$/.test(x) && x.length > 4) return o.concat(x.slice(0, -1), x.slice(0, -2)); if (/kin$/.test(x)) return o.concat(x.slice(0, -1)); return o; }]
+];
+const SPOKEN_PRON = /^(mä|sä|mun|sun|mua|sua|mulla|sulla|mul|sul|mulle|sulle|multa|sulta|musta|susta|muhun|suhun|mäki|säki)$/;
 function spokenRules(w, p) {
   if (!w || !p) return [];
-  const a = norm(w).split(" "), b = norm(p).split(" "), set = new Set(b), out = [];
+  const a = norm(w).split(" "), b = norm(p).split(" "), A = a.filter(x => !b.includes(x)), B = b.filter(x => !a.includes(x)), out = [];
   const add = id => { if (SPOKEN_BY[id] && !out.includes(id)) out.push(id); };
-  if (/\b(mä|sä|se|ne|mun|sun|mul|sul|mua|sua)\b/.test(b.join(" ")) && /\b(minä|sinä|hän|he|minun|sinun|minulla|sinulla|minua|sinua)\b/.test(a.join(" ")) || (b[0] === "mä" && a[0] !== "minä")) add("pronominit");
-  if (/\b(oon|oot|ollaan|oo)\b/.test(b.join(" "))) add("olla");
-  if (/\b(tää|toi|noi|nää|tos|täs|siel|tääl)\b/.test(b.join(" "))) add("demonstratiivit");
-  if (b.some(x => /(ks|kste)$/.test(x) && a.some(y => /(ko|kö)$/.test(y) || /(kos|kös)$/.test(y)))) add("kysymykset");
-  if (/\b(me \w+(aan|ään))\b/.test(b.join(" ")) && /\bme\b/.test(a.join(" "))) add("passiivi-me");
-  if (b.some(x => /tt/.test(x) && a.some(y => y.replace(/ts/g, "tt") === x))) add("ts");
-  if (/(kyt|toist)\b/.test(b.join(" "))) add("numerot");
-  a.forEach(x => {
-    if (set.has(x)) return;
-    if (x.endsWith("i") && set.has(x.slice(0, -1))) add("loppu-i");
-    if (/(ssa|ssä|sta|stä|lla|llä|lta|ltä)$/.test(x) && (set.has(x.slice(0, -1)) || set.has(x.slice(0, -2)))) add("loppuheitto");
-    if (/d/.test(x) && set.has(x.replace(/d/g, ""))) add("d-katoaa");
-    if (/(ia|iä|ea|eä)$/.test(x) && set.has(x.slice(0, -1) + x.slice(-2, -1))) add("verbit");
-    if (/(ni|nsa|nsä|mme|nne)$/.test(x) && x.length > 5 && /\b(mun|sun|meiän|teiän|niitten|niiden)\b/.test(b.join(" ")) && b.some(y => x.startsWith(y) && y.length >= 3)) add("possessiivi");
+  const hasA = rx => A.some(x => rx.test(x)), hasB = rx => B.some(x => rx.test(x));
+  if (hasB(SPOKEN_PRON) || (hasA(/^(hän|hänen|hänet|hänellä|hänelle|häntä|he|heidän|heillä)$/) && hasB(/^(se|sen|sillä|sille|sitä|ne|niiden|niitten|niillä)$/))) add("pronominit");
+  if (hasB(/^(oon|oot|ootte|oo|ollaan|ois|oisin|oisit|oisko|ootsä|ooksä)$/) || (hasA(/^ovat$/) && b.includes("on"))) add("olla");
+  if (hasB(/^(tää|toi|noi|nää|tän|ton|täs|tos|täst|tost|tota|täl|tol|tälle|tolle|näitten|noitten)$/)) add("demonstratiivit");
+  if (b.includes("me") && hasA(/mme(k[oö])?$/) && hasB(/([aä]{2}n|tiin|^ei|^ollaan)$/)) add("passiivi-me");
+  if (hasB(/(kyt|toist)$/) || (hasB(/^(yks|kaks|viis|kuus)$/) && hasA(/^(yksi|kaksi|viisi|kuusi)$/))) add("numerot");
+  if (hasB(/^(mun|sun|meiän|teiän|niiden|niitten|sen)$/) && A.some(x => x.length > 4 && analyze(x).parts.some(q => q.k === "poss"))) add("possessiivi");
+  if (hasB(/^(tosi|ihan|moi|moikka|niinku|siis)$/)) add("sanat");
+  if (hasA(/k[oö]$/) && B.some(x => /(ks|[kt]sä)$/.test(x) && !a.includes(x + "i"))) add("kysymykset");
+  const want = new Set(B);
+  A.forEach(x => {
+    let layer = [[x, []]]; const seen = new Set([x]);
+    for (let d = 0; d < 4 && layer.length; d++) {
+      const next = [];
+      for (const [cur, ids] of layer) for (const [id, step] of SPOKEN_STEPS) for (const y of step(cur)) {
+        if (y.length < 2 || seen.has(y)) continue; seen.add(y); const k = ids.includes(id) ? ids : ids.concat(id);
+        if (want.has(y)) { k.forEach(add); return; } next.push([y, k]);
+      }
+      layer = next;
+    }
   });
-  if (!out.length && norm(w) !== norm(p)) add("loppuheitto");
   return out.slice(0, 4);
 }
+/* what a clitic adds to its word, spelled out under the sentence */
+const CLIT_NOTE = { ko: "turns it into a yes/no question", kin: "“too, also”", kaan: "“(not) either”", han: "“you know, after all”", pa: "adds emphasis", s: "softens the tone" };
+// fixed words where the ending no longer means what it does elsewhere: jonkin "some", kunhan "as long as"
+const FIXED_CLIT = /^(kunhan|joskin|ollenkaan|ensinnäkin|vaikkapa|sanomattakin|puhumattakaan|kuitenkin|jo(n|ta|ssa|sta|hon|lla|lta|lle|na|ksi|nne|s)(a|ta)?kin)$/;
+function cliticNotes(words) {
+  const seen = new Set();
+  return words.map(w => { const an = analyze(w); if (FIXED_CLIT.test(an.word)) return ""; const ps = an.parts, c = ps.filter(p => p.k === "clit"); if (!c.length) return "";
+    return c.map(p => { const key = p.t.replace(/ö/g, "o").replace(/ä/g, "a"); if (!CLIT_NOTE[key] || seen.has(p.t)) return ""; seen.add(p.t);
+      return `<div><b class="k">-${esc(p.t)}</b> ${CLIT_NOTE[key]}: ${esc(ps.slice(0, ps.indexOf(p)).map(q => q.t).join(""))} + <b class="k">${esc(p.t)}</b></div>`; }).join(""); }).join("");
+}
+/* literal glosses write the question ending as "-Q"; say it in words, in the clitic colour */
+const litHTML = t => esc(t).replace(/-Q\b/g, '<b class="k">-question</b>');
 
 /* ---------- registry built after curriculum loads ---------- */
 let GRAMMAR = [], GBY = {}, SPOKEN_BY = {}, VOCAB = [];
@@ -449,16 +505,17 @@ function sentenceCard(o, opts = {}) {
   const toks = words.map((w, i) => {
     const a = analyze(w); let pos = 0;
     const f = a.parts.length > 1 ? a.parts.map(p => { const seg = w.slice(pos, pos + p.t.length); pos += p.t.length; return p.k ? `<span class="${({ case: "c", verb: "v", poss: "p", clit: "k" })[p.k]}">${esc(seg)}</span>` : esc(seg); }).join("") + esc(w.slice(pos)) : esc(w);
-    return `<button class="tok" data-w="${esc(w)}"><span class="f">${f}</span>${showGloss ? `<span class="g">${esc(litW[i])}</span>` : ""}</button>`;
+    return `<button class="tok" data-w="${esc(w)}"><span class="f">${f}</span>${showGloss ? `<span class="g">${litHTML(litW[i])}</span>` : ""}</button>`;
   }).join("");
   const refs = grammarRefs(o), sp = o.pu && norm(o.pu) !== norm(o.fi) ? spokenRules(o.fi, o.pu) : [];
-  const cid = o.id ? "s:" + o.id : "";
+  const clits = cliticNotes(words), cid = o.id ? "s:" + o.id : "";
   return `<article class="tile sc${o.big ? " big" : ""} ${mode === "clean" ? "hide-s hide-g" : mode === "nog" ? "hide-g" : ""}" data-card>
     <div class="sc-head"><div class="chips">${o.lvl ? lvTag(o.lvl) : ""}${o.tag ? `<span class="tg">${esc(o.tag)}</span>` : ""}</div>
       ${opts.noSeg ? "" : `<div class="seg" data-glossseg><button class="${mode === "all" ? "on" : ""}" data-gm="all">Full</button><button class="${mode === "nog" ? "on" : ""}" data-gm="nog">No gloss</button><button class="${mode === "clean" ? "on" : ""}" data-gm="clean">Written only</button></div>`}</div>
     <div class="tokens">${toks}</div>
     <div class="en">${esc(o.en)}</div>
-    ${o.lit && !showGloss ? `<div class="lit">LIT. ${esc(o.lit)}</div>` : ""}
+    ${o.lit && !showGloss ? `<div class="lit">LIT. ${litHTML(o.lit)}</div>` : ""}
+    ${clits ? `<div class="clits">${clits}</div>` : ""}
     ${o.pu && norm(o.pu) !== norm(o.fi) ? `<div class="spoken"><div><div class="lbl sp">${icon("mic", "s")} Puhekieli · how people say it</div><div class="ln">${spokenDiff(o.fi, o.pu)}</div>${sp.length ? `<div class="chips">${sp.map(id => `<button class="rc sp" data-rule="sp:${id}">${esc(SPOKEN_BY[id].te)}</button>`).join("")}</div>` : ""}</div>${playBtn(o.pu, "", { spoken: true })}</div>` : ""}
     ${o.note ? `<div class="note">${esc(o.note)}</div>` : ""}
     <div class="acts">${playBtn(o.fi, "Listen")}${playBtn(o.fi, "Slow", { rate: 0.6, wave: false })}
