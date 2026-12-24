@@ -23,7 +23,19 @@ const BUILDS = [
   [[["lapsi", ""], "a child"], [["lapse", ""], ["na", "c"], "as a child (i → e)"], [["lapse", ""], ["na", "c"], ["ni", "p"], "as my child"], [["lapse", ""], ["na", "c"], ["ni", "p"], ["kin", "k"], "as my child too"]],
   [[["käsi", ""], "a hand"], [["käde", ""], ["ssä", "c"], "in the hand (s → d)"], [["käde", ""], ["ssä", "c"], ["ni", "p"], "in my hand"], [["käde", ""], ["ssä", "c"], ["ni", "p"], ["hän", "k"], "in my hand, of course"]]
 ];
-const BUILD_TAG = { c: "case", sp: "marker", p: "possessive", k: "clitic", v: "ending" };
+const BUILD_TAG = { c: "case", sp: "marker", p: "possessive", k: "clitic", v: "verb" };
+// what each colour means, shown on Today and Me. Tapping an entry opens its grammar chapter.
+const COLOR_KEY = [
+  ["stem", "talo", "Stem", "the word itself", "vartalot"],
+  ["c", "-ssa", "Case ending", "in, from, to, with…", "sijat-yleiskatsaus"],
+  ["v", "-n", "Verb ending", "who does it", "preesens"],
+  ["p", "-ni", "Possessive", "whose it is", "omistusliitteet"],
+  ["k", "-kin", "Clitic", "too, either, a question", "liitepartikkelit"],
+  ["sp", "-i-", "Marker", "past, would, plural", "imperfekti"]
+];
+const colorKey = () => `<div class="row between"><div class="lbl">Colour key · what the colours mean</div><span class="dim ck-hint">Tap one to learn more</span></div>
+  <div class="ckey">${COLOR_KEY.map(([c, ex, name, note, ch]) => `<button class="ck ${c === "stem" ? "ck-stem" : c}" data-rule="g:${ch}"><b lang="fi">${ex}</b><span>${name}<small>${note}</small></span></button>`).join("")}</div>
+  <div class="dim ck-foot"><span class="sp">Amber</span> also marks spoken Finnish (puhekieli).</div>`;
 let buildTimer;
 function startBuilder() {
   clearInterval(buildTimer);
@@ -37,7 +49,7 @@ function startBuilder() {
     el.innerHTML = parts.map(([t, c], j) => `<span class="${c}" style="${same(j) ? "animation:none" : ""}">${t}</span>`).join("");
     el.dataset.say = parts.map(p => p[0]).join("");
     $("#wen").textContent = "“" + en + "”";
-    $("#wtags").innerHTML = parts.slice(1).map(([t, c]) => `<span class="tg ${c}" title="${BUILD_TAG[c] || ""}">-${t}${c === "sp" ? "-" : ""}</span>`).join("");
+    $("#wtags").innerHTML = parts.slice(1).map(([t, c]) => `<span class="tg ${c}">-${t}${c === "sp" ? "-" : ""}<small>${BUILD_TAG[c] || ""}</small></span>`).join("");
     if (++i >= steps.length) { i = 0; set = (set + 1) % BUILDS.length; hold = 1; }
   };
   tick(); buildTimer = setInterval(tick, 2100);
@@ -67,7 +79,7 @@ route(/^\/today$/, () => {
       <div><div class="lbl">${days[new Date().getDay()]} · ${streak() ? "Day " + streak() + " of your streak" : "Let's start a streak"} · Unit ${u.id}</div>
         <h1>${greet}<br><span class="grad">Let's build Finnish.</span></h1>
         <p>Finnish stacks meaning onto the end of a word. Tap it to hear it, then start today's ${S.settings.minutes}-minute session.</p>
-        <div class="builder"><button class="word" id="word" data-say="talo" aria-label="Listen"></button><div class="wmeta"><div class="en" id="wen"></div><div class="chips" id="wtags" style="margin-top:8px"></div><a class="rc" href="#/play/blocks" style="margin-top:10px;display:inline-flex">Build words like this ${icon("arr", "s")}</a></div></div></div>
+        <div class="builder"><button class="word" id="word" data-say="talo" aria-label="Listen"></button><div class="wmeta"><div class="en" id="wen"></div><div class="chips" id="wtags" style="margin-top:8px"></div></div><a class="rc" href="#/play/blocks" style="margin-top:10px;display:inline-flex">Build words like this ${icon("arr", "s")}</a></div></div>
       <div><div class="row" style="margin-top:26px"><a class="gbtn" href="#/practice/session"><span>${icon("play")}Start session · ${S.settings.minutes} min</span></a><a class="btn" style="height:52px;border-radius:16px" href="#/practice/session/5">Quick 5 min</a></div>
         <div class="mix"><span><i style="background:var(--red)"></i>${nRev} reviews</span><span><i style="background:var(--green)"></i>${nNew} new</span><span><i style="background:var(--blue)"></i>${nG} grammar</span><span><i style="background:var(--amber)"></i>listening</span><span><i style="background:var(--violet)"></i>shadowing</span></div></div>
     </div>
@@ -79,6 +91,7 @@ route(/^\/today$/, () => {
         <text x="100" y="124" text-anchor="middle" fill="var(--ink3)" style="font:500 11px 'Geist Mono',monospace;letter-spacing:2px">LEVEL ${lp.lvl}</text></svg>
       <div style="font-weight:600;margin-top:8px">${lp.left} unit${lp.left === 1 ? "" : "s"} left in ${lp.lvl}</div>
       <div class="dim" style="font-size:13px">Now: ${esc(u.t)}</div></a>
+    <div class="tile t-12 pad rise d3">${colorKey()}</div>
     <div class="tile t-s2 rise d3"><div class="lbl">Streak</div><div class="num" style="color:var(--amber)">${streak()}</div><div class="dim" style="font-size:13px">days</div></div>
     <div class="tile t-s2 rise d3"><div class="lbl">Recall</div><div class="num" style="color:var(--green)">${rec ? Math.round(rec * 100) + "%" : "—"}</div><div class="dim" style="font-size:13px">${st.words} words</div></div>
     <div class="tile t-8 pad rise d4">
@@ -95,7 +108,7 @@ route(/^\/today$/, () => {
     <div class="tile t-4 pad rise d5"><div class="row between"><div class="lbl">Reviews ahead · 14 days</div><span class="tg">${due} today</span></div>
       <div class="bars">${fc.map((v, i) => `<i class="${i === 0 ? "today" : ""}" style="height:${Math.max(2, v / mx * 100)}%;animation-delay:${.3 + i * .04}s" title="${v} due"></i>`).join("")}</div>
       <div class="axis"><span>today</span><span>+7</span><span>+13</span></div></div>
-    <div class="tile t-4 pad rise d6"><div class="row between"><div class="lbl">Activity · 24 weeks</div><span class="tg">${st.n} cards</span></div><div class="heat" id="heat"></div></div>
+    <div class="tile t-4 pad rise d6"><div class="row between"><div class="lbl">Activity · 24 weeks</div><span class="tg">${st.n} cards</span></div><div class="heat" id="heat"></div><div class="heat-k" aria-hidden="true">less<i></i>${[.3, .55, .8, 1].map(a => `<i style="background:rgba(61,245,176,${a});border-color:transparent"></i>`).join("")}more reviews</div></div>
   </div>`;
 });
 
@@ -615,6 +628,7 @@ route(/^\/me$/, () => {
   const totalR = Object.values(S.log).reduce((a, d) => a + (d.r || 0), 0);
   return ph(`Your <span class="grad">progress</span>`, "Everything is stored in this browser. Export a backup now and then.", `<a class="btn" href="#/practice/placement">${icon("target")} Retake placement</a>`) +
     `<div class="grid g4">${[["Streak", streak() + " days", "var(--amber)"], ["Words in memory", st.words, "var(--green)"], ["Known for 3+ weeks", st.known, "var(--blue)"], ["Recall · 30 days", st.n ? Math.round(SRS.recall(30) * 100) + "%" : "—", "var(--violet)"]].map(([l, v, c], i) => `<div class="tile stat rise d${i + 1}"><div class="lbl">${l}</div><div class="num" style="color:${c}">${v}</div></div>`).join("")}</div>
+    <div class="tile pad rise" style="margin-top:14px">${colorKey()}</div>
     <div class="grid g2" style="margin-top:14px"><div class="tile pad rise"><div class="row between"><span class="lbl">Reviews per day · last 30 days</span><span class="tg">${totalR} total</span></div><div class="chart" style="margin-top:14px">${hist.map(v => `<i class="g" style="height:${Math.max(1, v / hm * 100)}%" title="${v}"></i>`).join("")}</div><div class="axis"><span>30 days ago</span><span>today</span></div></div>
       <div class="tile pad rise"><div class="row between"><span class="lbl">Reviews ahead · next 30 days</span><span class="tg">${fc.reduce((a, b) => a + b, 0)} due</span></div><div class="chart" style="margin-top:14px">${fc.map(v => `<i style="height:${Math.max(1, v / mx * 100)}%" title="${v}"></i>`).join("")}</div><div class="axis"><span>today</span><span>+30</span></div></div></div>
     <div class="tile pad rise" style="margin-top:14px"><div class="lbl">Mastery by level</div>${LV.map(l => { const us = UNITS.filter(u => u.lvl === l); const p = us.reduce((a, u) => a + unitStats(u).p, 0) / us.length; return `<div class="mbar"><span class="lv-${l}">${l}</span><div class="pbar"><i style="width:${p * 100}%"></i></div><span class="dim">${pct(p)}</span></div>`; }).join("")}</div>
