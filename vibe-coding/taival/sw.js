@@ -2,13 +2,13 @@
    App files: network first (always fresh when online), cache fallback when offline.
    Pictures, recorded audio and fonts: cache first, in a media cache that survives app updates.
    Bump VERSION when the app file list changes. */
-const VERSION = "taival-202612241804";
+const VERSION = "taival-202612260949";
 const MEDIA = "taival-media-v1";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "data/core.js", "data/advanced.js", "data/grammar-adv2.js", "data/vocab-adv.js", "data/readers-adv.js",
-  "data/phrases-adv.js", "data/phrases-adv2.js", "data/idioms-adv.js", "data/dialogues-adv.js", "data/inflwords.js", "data/compare.js", "data/pics.js",
-  "audio/index.js", "js/inflect.js", "js/core.js", "js/audio.js", "js/examples.js", "js/curriculum.js", "js/srs.js", "js/views.js", "js/practice.js", "js/games.js", "js/blocks.js", "js/compare.js", "js/app.js", "js/pwa.js", "js/sky.js",
+  "data/phrases-adv.js", "data/phrases-adv2.js", "data/idioms-adv.js", "data/dialogues-adv.js", "data/inflwords.js", "data/vocab-common.js", "data/compare.js", "data/finland.js", "data/pics.js",
+  "audio/index.js", "js/inflect.js", "js/core.js", "js/audio.js", "js/examples.js", "js/curriculum.js", "js/srs.js", "js/views.js", "js/practice.js", "js/games.js", "js/blocks.js", "js/compare.js", "js/finland.js", "js/app.js", "js/pwa.js", "js/sky.js",
   "img/icons/icon-192.png", "img/icons/icon-512.png", "img/icons/maskable-512.png", "img/icons/apple-touch-180.png"
 ];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];

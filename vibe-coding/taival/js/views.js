@@ -153,9 +153,10 @@ const HUB = [
   ["dialogues", "chat", "Dialogues", () => C.situations.length + " real-life situations", "var(--pink)"],
   ["spoken", "mic", "Spoken Finnish", () => C.spoken.length + " lessons on puhekieli", "var(--amber)"],
   ["reading", "read", "Reading", () => (ADV.readers.length + C.yki.reading.length) + " graded texts, tap any word", "var(--green)"],
+  ["finland", "globe", "Finland", () => "Symbols, nature, history, holidays and a quiz", "var(--blue)"],
   ["idioms", "star", "Idioms", () => C.idioms.length + " idioms and sayings", "var(--violet)"]
 ];
-const TOOLS = [["tools/inflect", "layers", "Inflector", "Every case and tense for 150 words"], ["tools/xray", "scan", "Word X-ray", "Split any word into stem and endings"], ["tools/numbers", "hash", "Number lab", "Read, hear and type numbers"], ["yki", "exam", "YKI exam", "Reading, listening, writing, speaking"]];
+const TOOLS = [["tools/inflect", "layers", "Inflector", "Every case and tense for 750 words"], ["tools/xray", "scan", "Word X-ray", "Split any word into stem and endings"], ["tools/numbers", "hash", "Number lab", "Read, hear and type numbers"], ["yki", "exam", "YKI exam", "Reading, listening, writing, speaking"]];
 route(/^\/learn$/, () => ph(`Learn <span class="grad">anything</span>`, "Everything in Taival, in one place. The daily session pulls from all of it, but you can always explore on your own.") +
   `<div class="grid g3">${HUB.map(([id, ic, t, sub, c], i) => `<a class="tile pad rise d${i % 6 + 1}" href="#/learn/${id}" style="min-height:150px;display:flex;flex-direction:column;gap:10px"><span class="ib" style="color:${c}">${icon(ic)}</span><div style="font:700 20px var(--fd);letter-spacing:-.03em">${t}</div><div class="muted" style="font-size:14px">${sub()}</div></a>`).join("")}</div>
   <h2 class="sec">Tools and exam</h2><div class="grid g4">${TOOLS.map(([h, ic, t, s], i) => `<a class="tile pad rise d${i + 1}" href="#/${h}" style="display:flex;flex-direction:column;gap:8px"><span class="ib">${icon(ic)}</span><b>${t}</b><span class="muted" style="font-size:13px">${s}</span></a>`).join("")}</div>`);
@@ -244,19 +245,31 @@ function wordCard(w) {
     ${PICS[w.fi] ? picImg(w.fi, "wcpic") : `<span class="wcpic wcmono lv-${w.lvl}" aria-hidden="true">${esc(w.fi.charAt(0).toUpperCase())}</span>`}<div class="row between" style="flex-wrap:nowrap"><div class="w">${esc(w.fi)}</div>${spk(w.fi)}</div><div class="m">${esc(w.en)}</div>${stemChips(w.fi, { max: 2 }) ? `<div class="wcstem">${stemChips(w.fi, { max: 2 })}</div>` : ""}${w.exf ? `<div class="ex">${esc(w.exf)}</div>` : ""}</div>`;
 }
 let wf = { lvl: "all", t: "all", q: "", st: "all", n: 60 };
+/* topic tiles, shown while nothing is filtered */
+const TOPIC_PIC = { greet: "raised_hand", small: "label", q: "red_question_mark", num: "abacus", time: "alarm_clock", days: "spiral_calendar", months: "hourglass_not_done", abc: "pencil", col: "artist_palette", adj: "rainbow", verb: "person_running",
+  fam: "people_hugging", body: "ear", feel: "red_heart", person: "smiling_face_with_sunglasses", med: "thermometer", health2: "health_worker", free: "soccer_ball", hol: "party_popper", food: "fork_and_knife_with_plate", fruit: "red_apple", veg: "carrot", drink: "hot_beverage",
+  home: "house", furn: "couch_and_lamp", appl: "electric_plug", cloth: "coat", shop: "shopping_cart", city: "cityscape", dir: "world_map", trans: "bus", travel: "luggage", serv: "bank", land: "swan", cult: "performing_arts", hist: "scroll", seas: "sun_behind_small_cloud", nat: "evergreen_tree", plant: "seedling", anim: "bear", bird: "owl", fish: "fish",
+  work: "briefcase", prof: "construction_worker", edu: "graduation_cap", fin: "euro_banknote", tech: "laptop", soc: "newspaper", media: "microphone", pol: "classical_building", eco: "office_building", env: "recycling_symbol", law: "balance_scale",
+  abst: "light_bulb", verb2: "high_voltage", deriv: "building_construction", discourse: "speaking_head", nuance: "thinking_face", acad: "books", lit: "writing_hand", colloq: "smiling_face_with_smiling_eyes" };
+function topicTiles() {
+  const by = {}; VOCAB.forEach(w => { const x = by[w.t] = by[w.t] || { n: 0, s: 0 }; x.n++; if (SRS.status("w:" + w.fi) !== "new") x.s++; });
+  return `<div class="topics rise d1">${TOPIC_GROUPS.map(([t, ids]) => `<section><h2 class="lbl">${t}</h2><div class="topic-g">${ids.filter(id => by[id]).map(id => `<button class="topic" data-topic="${id}"><img src="img/w/${TOPIC_PIC[id]}.png" alt="" loading="lazy" draggable="false"><span><b>${TOPICS[id]}</b><small>${by[id].n} words${by[id].s ? ` · ${by[id].s} started` : ""}</small></span></button>`).join("")}</div></section>`).join("")}</div>`;
+}
 route(/^\/learn\/words(?:\/unit\/([\w.]+))?$/, uid => {
   const u = uid && UNIT_BY[uid];
   let list = u ? UNIT_WORDS[u.id] : VOCAB;
   if (!u) list = list.filter(w => (wf.lvl === "all" || w.lvl === wf.lvl) && (wf.t === "all" || w.t === wf.t));
   if (wf.q) { const q = norm(wf.q); list = list.filter(w => norm(w.fi).includes(q) || norm(w.en).includes(q)); }
-  if (wf.st !== "all") list = list.filter(w => SRS.status("w:" + w.fi) === wf.st);
+  if (wf.st !== "all") list = list.filter(w => wf.st === "added" ? w.added : SRS.status("w:" + w.fi) === wf.st);
+  const plain = !u && !wf.q && wf.lvl === "all" && wf.t === "all" && wf.st === "all", added = VOCAB.filter(w => w.added).length;
   const shown = list.slice(0, wf.n);
   later(() => { const i = $("#wq"); if (i && wf.q) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } });
   return ph(u ? `Words · ${esc(u.t)}` : "Words", `${list.length.toLocaleString()} words. Tap a card for its forms and examples; add the ones you want into your reviews.`, `<button class="btn pri" data-addwords="${u ? u.id : ""}">${icon("plus")} Add ${Math.min(10, list.filter(w => !SRS.has("w:" + w.fi)).length)} new to review</button>`, `<a href="#/learn">Learn</a> / Words${u ? " / " + u.id : ""}`) +
     `<div class="filters rise">${u ? "" : `<div class="seg" data-wf="lvl">${["all", "A1", "A2", "B1", "B2", "C1", "C2"].map(l => `<button class="${wf.lvl === l ? "on" : ""}" data-v="${l}">${l === "all" ? "All" : l}</button>`).join("")}</div>
       <select class="input" style="width:auto;min-width:180px" data-wf="t"><option value="all">All topics</option>${Object.keys(TOPICS).filter(t => VOCAB.some(w => w.t === t)).map(t => `<option value="${t}" ${wf.t === t ? "selected" : ""}>${TOPICS[t]}</option>`).join("")}</select>`}
-      <select class="input" style="width:auto" data-wf="st"><option value="all">Any status</option><option value="new" ${wf.st === "new" ? "selected" : ""}>Not started</option><option value="learning" ${wf.st === "learning" ? "selected" : ""}>Learning</option><option value="known" ${wf.st === "known" ? "selected" : ""}>Known</option></select>
+      <select class="input" style="width:auto" data-wf="st"><option value="all">Any status</option><option value="new" ${wf.st === "new" ? "selected" : ""}>Not started</option><option value="learning" ${wf.st === "learning" ? "selected" : ""}>Learning</option><option value="known" ${wf.st === "known" ? "selected" : ""}>Known</option><option value="added" ${wf.st === "added" ? "selected" : ""}>Newly added · ${added}</option></select>
       <div class="field" style="max-width:320px"><input class="input" id="wq" placeholder="Search Finnish or English" value="${esc(wf.q)}" data-wf="q"></div></div>
+    ${plain ? topicTiles() + `<h2 class="sec">All words</h2>` : !u && wf.t !== "all" ? `<div class="row topic-now rise"><button class="btn sm" data-topic="all">${icon("arr", "s flip")} All topics</button><b>${TOPICS[wf.t]}</b></div>` : ""}
     <div class="grid gauto">${shown.map(wordCard).join("")}</div>
     ${list.length > shown.length ? `<div style="text-align:center;margin-top:18px"><button class="btn" data-more="words">Show more · ${list.length - shown.length} left</button></div>` : ""}
     ${!list.length ? `<div class="empty">No words match. Try another search.</div>` : ""}`;
@@ -652,7 +665,7 @@ route(/^\/me$/, () => {
 const COPY_YEAR = "2026", COPY_HOLDER = "Ishtiak Ahmed", COPY_MAIL = "ahmedishtiak293@gmail.com", APP_NAME = "Taival";
 const SITE_MENU = [
   ["Start", [["Today", "#/today", "home"], ["Your path A0–C2", "#/path", "path"], ["Practice", "#/practice", "bolt"], ["Play: word games", "#/play", "game"], ["Daily session", "#/practice/session", "play"], ["Placement test", "#/practice/placement", "target"], ["Listening sprint", "#/practice/listening", "spk"]]],
-  ["Learn", [["Grammar", "#/learn/grammar", "book"], ["Words", "#/learn/words", "cards"], ["Phrases", "#/learn/phrases", "quote"], ["Comparison", "#/learn/comparison", "layers"], ["Dialogues", "#/learn/dialogues", "chat"], ["Spoken Finnish", "#/learn/spoken", "mic"], ["Reading", "#/learn/reading", "read"], ["Idioms", "#/learn/idioms", "star"], ["All learning", "#/learn", "grid"]]],
+  ["Learn", [["Grammar", "#/learn/grammar", "book"], ["Words", "#/learn/words", "cards"], ["Phrases", "#/learn/phrases", "quote"], ["Comparison", "#/learn/comparison", "layers"], ["Dialogues", "#/learn/dialogues", "chat"], ["Spoken Finnish", "#/learn/spoken", "mic"], ["Reading", "#/learn/reading", "read"], ["Idioms", "#/learn/idioms", "star"], ["Finland", "#/learn/finland", "globe"], ["All learning", "#/learn", "grid"]]],
   ["Tools and exam", [["Inflector", "#/tools/inflect", "layers"], ["Word X-ray", "#/tools/xray", "scan"], ["Number lab", "#/tools/numbers", "hash"], ["YKI exam practice", "#/yki", "exam"]]],
   ["You", [["Progress", "#/me", "chart"], ["Settings and backup", "#/me", "gear"], ["Copyright and terms", "#/legal", "eye"]]]
 ];

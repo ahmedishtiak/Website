@@ -7,7 +7,7 @@ function applyTheme() { document.documentElement.dataset.theme = S.settings.them
 let PAL = null, palSel = 0, palList = [];
 function buildPalette() {
   PAL = [];
-  [["Today", "#/today", "home"], ["Path", "#/path", "path"], ["Grammar", "#/learn/grammar", "book"], ["Words", "#/learn/words", "cards"], ["Phrases", "#/learn/phrases", "quote"], ["Comparison", "#/learn/comparison", "layers"], ["Dialogues", "#/learn/dialogues", "chat"], ["Spoken Finnish", "#/learn/spoken", "mic"], ["Reading", "#/learn/reading", "read"], ["Idioms", "#/learn/idioms", "star"], ["Inflector", "#/tools/inflect", "layers"], ["Word X-ray", "#/tools/xray", "scan"], ["Number lab", "#/tools/numbers", "hash"], ["YKI exam", "#/yki", "exam"], ["Progress and settings", "#/me", "chart"], ["Copyright and terms", "#/legal", "eye"],["Start daily session", "#/practice/session", "play"], ["Placement test", "#/practice/placement", "target"]]
+  [["Today", "#/today", "home"], ["Path", "#/path", "path"], ["Grammar", "#/learn/grammar", "book"], ["Words", "#/learn/words", "cards"], ["Phrases", "#/learn/phrases", "quote"], ["Comparison", "#/learn/comparison", "layers"], ["Dialogues", "#/learn/dialogues", "chat"], ["Spoken Finnish", "#/learn/spoken", "mic"], ["Reading", "#/learn/reading", "read"], ["Idioms", "#/learn/idioms", "star"], ["Finland", "#/learn/finland", "globe"], ["Finland quiz", "#/learn/finland/quiz", "globe"], ["Inflector", "#/tools/inflect", "layers"], ["Word X-ray", "#/tools/xray", "scan"], ["Number lab", "#/tools/numbers", "hash"], ["YKI exam", "#/yki", "exam"], ["Progress and settings", "#/me", "chart"], ["Copyright and terms", "#/legal", "eye"],["Start daily session", "#/practice/session", "play"], ["Placement test", "#/practice/placement", "target"]]
     .forEach(([t, h, ic]) => PAL.push({ k: "Page", t, s: "", h, ic, q: norm(t) }));
   GRAMMAR.forEach(c => PAL.push({ k: c.lvl, t: c.te, s: c.tf, h: "#/learn/grammar/" + c.id, ic: "book", q: norm(c.te + " " + c.tf + " " + (c.tags || []).join(" ")) }));
   UNITS.forEach(u => PAL.push({ k: u.id, t: u.t, s: u.can, h: "#/path/" + u.id, ic: "path", q: norm(u.id + " " + u.t) }));
@@ -17,11 +17,12 @@ function buildPalette() {
   C.spoken.forEach(s => PAL.push({ k: "puhe", t: s.te, s: s.tf, h: "#/learn/spoken/" + s.id, ic: "mic", q: norm(s.te + " " + s.tf) }));
   C.idioms.forEach(i => PAL.push({ k: i.lvl, t: i.fi, s: i.en, h: "#/learn/idioms", ic: "star", q: norm(i.fi + " " + i.en) }));
   CMP_ALL.forEach(r => PAL.push({ k: "Compare", t: `${r.w} – ${r.cmp} – ${r.sup}`, s: r.en, h: "#/learn/comparison", ic: "layers", q: norm(`${r.w} ${r.cmp} ${r.sup}`) }));
+  FIN_PAGES.forEach(p => PAL.push({ k: "Finland", t: p.en, s: p.fi, h: "#/learn/finland/" + p.id, ic: "globe", q: norm(p.en + " " + p.fi) }));
   ADV.readers.forEach(r => PAL.push({ k: r.lvl, t: r.t, s: r.te, h: "#/learn/reading/" + r.id, ic: "read", q: norm(r.t + " " + r.te) }));
 }
 function palRender() {
   const q = norm($("#palIn").value);
-  if (!q) palList = PAL.filter(p => p.k === "Page").slice(0, 16);
+  if (!q) palList = PAL.filter(p => p.k === "Page").slice(0, 18);
   else { const sc = p => p.q.startsWith(q) ? 0 : p.q.split(" ").some(w => w.startsWith(q)) ? 1 : p.q.includes(q) ? 2 : 9; palList = PAL.map(p => [sc(p), p]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1].t.length - b[1].t.length).slice(0, 40).map(x => x[1]); }
   palSel = Math.min(palSel, Math.max(0, palList.length - 1));
   $("#palRes").innerHTML = palList.length ? palList.map((p, i) => `<button class="pi${i === palSel ? " sel" : ""}" data-pi="${i}"><span class="ib sm">${icon(p.ic)}</span><span><span class="t">${esc(p.t)}</span>${p.s ? `<small>${esc(p.s)}</small>` : ""}</span><span class="tg">${esc(p.k)}</span></button>`).join("") : `<div class="empty">No matches. Try the X-ray tool for inflected forms.</div>`;
@@ -70,6 +71,7 @@ document.addEventListener("click", e => {
   const obm = t.closest("[data-obmin] button"); if (obm) { S.settings.minutes = +obm.dataset.v; save(); $$("[data-obmin] button").forEach(b => b.classList.toggle("on", b === obm)); return; }
   // filters
   const segF = t.closest("[data-gfilter] button"); if (segF) { gFilter = segF.dataset.v; render(); return; }
+  const tp = t.closest("[data-topic]"); if (tp) { wf.t = tp.dataset.topic; wf.n = 60; render(); return; }
   const wfs = t.closest("[data-wf] button"); if (wfs) { wf[wfs.parentElement.dataset.wf] = wfs.dataset.v; wf.n = 60; render(); return; }
   const pfs = t.closest("[data-pf] button"); if (pfs) { pf[pfs.parentElement.dataset.pf] = pfs.dataset.v; pf.n = 12; render(); return; }
   const idfb = t.closest("[data-idf] button"); if (idfb) { idf = idfb.dataset.v; if (location.hash !== "#/learn/idioms") location.hash = "#/learn/idioms"; else render(); return; }
