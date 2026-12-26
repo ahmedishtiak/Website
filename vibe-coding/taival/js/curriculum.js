@@ -10,8 +10,20 @@ const TOPICS = {
   pol: "Politics and society", env: "Environment and science", eco: "Economy and working life", law: "Law and administration", acad: "Academic language",
   nuance: "Nuance and attitude", verb2: "Advanced verbs", lit: "Literary and formal",
   media: "Media and culture", health2: "Health and care", tech: "Technology and digital life", person: "Personality and character",
-  deriv: "Word families", discourse: "Discourse words", colloq: "Colloquial and slang"
+  deriv: "Word families", discourse: "Discourse words", colloq: "Colloquial and slang",
+  small: "Little words", land: "Finland"
 };
+/* topics in groups, for browsing on the Words page: [title, topics] */
+const TOPIC_GROUPS = [
+  ["Everyday basics", ["greet", "small", "q", "num", "time", "days", "months", "abc", "col", "adj", "verb"]],
+  ["You and other people", ["fam", "body", "feel", "person", "med", "health2", "free", "hol"]],
+  ["Food and drink", ["food", "fruit", "veg", "drink"]],
+  ["Home and shopping", ["home", "furn", "appl", "cloth", "shop"]],
+  ["Out and about", ["city", "dir", "trans", "travel", "serv"]],
+  ["Finland and nature", ["land", "cult", "hist", "seas", "nat", "plant", "anim", "bird", "fish"]],
+  ["Work and society", ["work", "prof", "edu", "fin", "tech", "soc", "media", "pol", "eco", "env", "law"]],
+  ["Going further", ["abst", "verb2", "deriv", "discourse", "nuance", "acad", "lit", "colloq"]]
+];
 const PHRASE_CATS = {};
 C.phrases.forEach(p => { PHRASE_CATS[p.cat] = p.cl; });
 
@@ -20,20 +32,20 @@ const UNITS = [
   { id: "A0.2", lvl: "A0", t: "Vowel harmony and first numbers", can: "Hear front and back vowels; count to 20.", g: ["vokaalisointu"], v: ["num", "col"], ph: [], r: [] },
   { id: "A1.1", lvl: "A1", t: "Me, you and olla", can: "Say who you are, where you're from and what you do.", g: ["persoonapronominit", "olla-verbi"], v: ["fam", "prof"], ph: ["personal-info", "family"], sp: ["pronominit", "olla"], r: ["r-a1-paiva"] },
   { id: "A1.2", lvl: "A1", t: "Verbs in the present", can: "Describe your daily routine.", g: ["preesens", "verbityypit"], v: ["verb"], ph: ["daily-routine"], r: [] },
-  { id: "A1.3", lvl: "A1", t: "Questions, no, and word order", can: "Ask and answer simple questions.", g: ["kysymykset", "kielto", "sanajarjestys"], v: ["q", "days", "time"], ph: ["time"], sp: ["kysymykset"], r: [] },
+  { id: "A1.3", lvl: "A1", t: "Questions, no, and word order", can: "Ask and answer simple questions.", g: ["kysymykset", "kielto", "sanajarjestys"], v: ["q", "days", "time", "small"], ph: ["time"], sp: ["kysymykset"], r: [] },
   { id: "A1.4", lvl: "A1", t: "The case map", can: "Recognise what an ending does.", g: ["sijat-yleiskatsaus", "nominatiivi", "genetiivi"], v: ["home", "furn"], ph: ["home"], r: [] },
   { id: "A1.5", lvl: "A1", t: "In, out, on and off", can: "Say where things are and where you're going.", g: ["paikallissijat", "sisapaikallissijat", "ulkopaikallissijat"], v: ["city", "dir", "trans"], ph: ["directions", "transport"], sit: ["hsl"], r: [] },
   { id: "A1.6", lvl: "A1", t: "Partitive and having", can: "Shop, order food and say what you have.", g: ["partitiivi", "omistuslause"], v: ["food", "drink", "fruit", "veg", "shop"], ph: ["food-cooking", "shopping", "restaurant"], sit: ["kauppa", "kahvila"], r: [] },
   { id: "A2.1", lvl: "A2", t: "Stems and gradation", can: "Find the stem of any word and handle kk → k.", g: ["vartalot", "kpt-vaihtelu", "nominityypit"], v: ["body", "cloth"], ph: ["health"], sp: ["loppu-i", "d-katoaa"], r: [] },
-  { id: "A2.2", lvl: "A2", t: "Telling the past", can: "Say what you did yesterday and last summer.", g: ["imperfekti"], v: ["free", "hol"], ph: ["hobbies", "weather"], sit: ["ravintola"], r: ["r-a2-mokki"] },
+  { id: "A2.2", lvl: "A2", t: "Telling the past", can: "Say what you did yesterday and last summer.", g: ["imperfekti"], v: ["free", "hol", "land"], ph: ["hobbies", "weather"], sit: ["ravintola"], r: ["r-a2-mokki"] },
   { id: "A2.3", lvl: "A2", t: "Objects and plurals", can: "Use whole vs partial objects correctly.", g: ["akkusatiivi-objekti", "monikko"], v: ["appl", "months", "seas"], ph: ["money"], sit: ["apteekki"], r: [] },
   { id: "A2.4", lvl: "A2", t: "Would and do!", can: "Ask politely and give instructions.", g: ["konditionaali", "imperatiivi"], v: ["travel", "med"], ph: ["plans", "phone"], sit: ["sauna"], r: [] },
-  { id: "A2.5", lvl: "A2", t: "There is, must, more", can: "Describe places, needs and compare things.", g: ["eksistentiaalilause", "nesessiivilause", "vertailu", "essiivi-translatiivi"], v: ["adj", "nat", "anim"], ph: ["feelings", "sports"], r: [] },
+  { id: "A2.5", lvl: "A2", t: "There is, must, more", can: "Describe places, needs and compare things.", g: ["eksistentiaalilause", "nesessiivilause", "vertailu", "essiivi-translatiivi"], v: ["adj", "nat", "anim", "small"], ph: ["feelings", "sports"], r: [] },
   { id: "A2.6", lvl: "A2", t: "Numbers and time", can: "Handle prices, dates and times.", g: ["lukusanat", "ajanilmaukset"], v: ["plant", "bird"], ph: [], sp: ["numerot", "milloin"], r: [] },
   { id: "B1.1", lvl: "B1", t: "Perfect tense and plural cases", can: "Talk about experience and work.", g: ["perfekti", "monikko-sijat"], v: ["work", "edu"], ph: ["work", "study"], sit: ["tyohaastattelu", "tyopaikalla"], r: ["r-b1-tyo"] },
   { id: "B1.2", lvl: "B1", t: "The passive", can: "Deal with offices, rules and instructions.", g: ["passiivi"], v: ["serv", "fin"], ph: ["services"], sit: ["kela", "dvv", "te-toimisto"], sp: ["passiivi-me"], r: [] },
   { id: "B1.3", lvl: "B1", t: "Infinitives and verb government", can: "Link verbs together naturally.", g: ["infinitiivit", "rektio"], v: ["soc", "feel"], ph: ["problems"], sit: ["pankki", "puhelinasiointi"], r: [] },
-  { id: "B1.4", lvl: "B1", t: "Joining ideas", can: "Explain reasons, conditions and likelihood.", g: ["konjunktiot", "potentiaali", "harvinaiset-sijat"], v: ["hist", "cult"], ph: ["culture", "technology"], sit: ["vuokra", "taloyhtio", "terveysasema"], r: ["r-b1-sauna"] },
+  { id: "B1.4", lvl: "B1", t: "Joining ideas", can: "Explain reasons, conditions and likelihood.", g: ["konjunktiot", "potentiaali", "harvinaiset-sijat"], v: ["hist", "cult", "small", "land"], ph: ["culture", "technology"], sit: ["vuokra", "taloyhtio", "terveysasema"], r: ["r-b1-sauna"] },
   { id: "B1.5", lvl: "B1", t: "Participles, suffixes and word families", can: "Read everyday texts with confidence.", g: ["partisiipit", "omistusliitteet", "liitepartikkelit", "johtaminen"], v: ["abst", "fish"], ph: [], sp: ["possessiivi", "loppuheitto", "demonstratiivit", "sanat", "verbit", "ts"], r: [] },
   { id: "B2.1", lvl: "B2", t: "Participial constructions", can: "Read news sentences with compressed clauses.", g: ["lauseenvastikkeet", "agenttipartisiippi", "referatiivi", "relatiivilauseet"], v: ["pol", "media"], ph: ["reporting", "emotions"], sit: ["vanhempainvartti"], r: ["r-b2-eta", "r-b2-hiljaisuus"] },
   { id: "B2.2", lvl: "B2", t: "Time and purpose clauses", can: "Say when and why without full clauses.", g: ["temporaalirakenne", "finaalirakenne", "konditionaalin-perfekti"], v: ["env", "health2"], ph: ["society", "housing-adv"], sit: ["taloyhtion-kokous"], r: ["r-b2-joka", "r-b2-pyorat"] },

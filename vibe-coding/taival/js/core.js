@@ -192,7 +192,7 @@ function addForm(form, info) { if (!form) return; if (Array.isArray(form) || /,/
 function endingOf(form, rx) { const m = rx && String(form).match(rx); return m ? m[1] : ""; }
 /* merge generated inflection tables (data/inflwords.js + js/inflect.js) into the word stock */
 function compSup(w, t, f) {
-  const sylls = (w.match(/[aeiouyäö]+/g) || []).length;
+  const sylls = (w.replace(/^epä/, "").match(/[aeiouyäö]+/g) || []).length;
   let st = String(f.sg.gen).split(",")[0].slice(0, -1);
   if ([9, 10].includes(+t) && sylls === 2) st = st.replace(/[aä]$/, "e");
   let sup;
