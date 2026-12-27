@@ -334,14 +334,14 @@ gameRoute("sort", el => {
 });
 
 /* ---------- 6. scramble ---------- */
-/* The English word is the question. The Finnish word never shows at the start: the easy steps have a button that reveals it
-   (see = its label, clue = which letters it shows), the hard ones bring longer words and letters that don't belong. */
+/* The English word is the question. The line of Finnish letters under it shows only after Hint: clue = the letters the first
+   hint gives, and each further hint adds one. Harder steps give less, and bring longer words and letters that don't belong. */
 const LTR_STEPS = [
-  { len: [3, 5], t: "Short words. You can look at the Finnish word if you need it.", see: "See the word", clue: () => true },
-  { len: [4, 6], t: "You can look at half of the letters if you need them.", see: "See half the letters", clue: k => k % 2 === 0 },
-  { len: [4, 8], t: "Longer words." },
-  { len: [5, 10], t: "Longer words, and one letter doesn't belong.", extra: 1 },
-  { len: [6, 12], t: "The longest words, and three letters don't belong.", extra: 3 },
+  { len: [3, 5], t: "Short words. Hint shows the whole word.", clue: () => true },
+  { len: [4, 6], t: "Hint shows every second letter.", clue: k => k % 2 === 0 },
+  { len: [4, 8], t: "Longer words. Hint shows one letter at a time.", clue: k => k === 0 },
+  { len: [5, 10], t: "Longer words, and one letter doesn't belong.", clue: k => k === 0, extra: 1 },
+  { len: [6, 12], t: "The longest words, and three letters don't belong.", clue: k => k === 0, extra: 3 },
 ];
 const LTR_MIX = { a: "ä", ä: "a", o: "ö", ö: "o", u: "y", y: "u", t: "d", d: "t", k: "g", g: "k", p: "b", b: "p", i: "e", e: "i", s: "z", v: "f", n: "m", m: "n", l: "r", r: "l" };
 /* letters that don't belong: easily mixed-up ones (a/ä, t/d) and doubles of the word's own letters */
@@ -368,17 +368,17 @@ gameRoute("scramble", el => {
     q.w = q.w || pickWord(); q.step = step; q.W = [...q.w.fi.toLowerCase()];
     const st = LTR_STEPS[step - 1], all = q.W.concat(st.extra ? ltrExtra(q.W, st.extra) : []);
     do q.tiles = shuffle(all); while (q.tiles.join("") === q.W.join("") && new Set(q.W).size > 1);
-    q.slots = q.W.map(() => null); q.fix = null; q.help = 0; q.heard = q.seen = false; q.wait = false; q.done = ""; q.pts = 0;
+    q.slots = q.W.map(() => null); q.fix = null; q.help = 0; q.heard = false; q.seen = null; q.wait = false; q.done = ""; q.pts = 0;
   }
   function setStep(n) { step = Math.min(LTR_STEPS.length, Math.max(1, n)); run = 0; PLAY.ltrStep = step; playSave(); }
   function go(k) { clearTimeout(next); i = (k + set.length) % set.length; show(); }
   function nextOpen() { for (let k = 1; k <= set.length; k++) if (!set[(i + k) % set.length].done) return go(i + k); end(); }
 
   function clueHTML(q) {
-    const w = q.w, c = LTR_STEPS[q.step - 1].clue;
+    const w = q.w;
     return `${picImg(w.fi, "scpic")}<div class="ltr-q" lang="en">${esc(w.en)}</div>
       ${q.done ? `<div class="ltr-ans ${q.done}" lang="fi">${q.done === "ok" ? icon("check") : ""}${esc(w.fi)}${q.pts ? ` <small>+${q.pts}</small>` : ""}</div>${w.exf ? `<p class="muted" lang="fi">${esc(w.exf)}</p>` : ""}`
-        : c && q.seen ? `<div class="ltr-hint" lang="fi" aria-label="Clue">${q.W.map((ch, k) => c(k) ? `<b>${ch}</b>` : `<i aria-label="hidden letter"></i>`).join("")}</div>` : ""}`;
+        : q.seen ? `<div class="ltr-hint" lang="fi" aria-label="Clue">${q.W.map((ch, k) => q.seen[k] ? `<b>${ch}</b>` : `<i aria-label="hidden letter"></i>`).join("")}</div>` : ""}`;
   }
   function show() {
     const q = set[i]; if (!q.W) deal(q);
@@ -391,12 +391,12 @@ gameRoute("scramble", el => {
         <div class="ltr-tiles" id="ltrb">${q.tiles.map((ch, k) => `<button data-k="${k}">${ch}</button>`).join("")}</div>
         <div class="ltr-slots" id="ltra">${q.W.map((_, k) => `<button data-s="${k}"></button>`).join("")}</div>
         <div class="sofb" id="ltrf" role="status">${news || (q.done ? "" : LTR_STEPS[q.step - 1].t)}</div>
-        <div class="row ltr-help"><button class="btn sm" id="ltrundo">⌫ Undo</button>${LTR_STEPS[q.step - 1].see ? `<button class="btn sm" id="ltrsee">${icon("eye", "s")} ${LTR_STEPS[q.step - 1].see}</button>` : ""}<button class="btn sm" id="ltrhint">${icon("bulb", "s")} Hint</button><button class="btn sm" id="ltrgive">Show answer</button></div></div>
+        <div class="row ltr-help"><button class="btn sm" id="ltrundo">⌫ Undo</button><button class="btn sm" id="ltrhint">${icon("bulb", "s")} Hint</button><button class="btn sm" id="ltrgive">Show answer</button></div></div>
       <div class="ltr-pause"><button class="bigplay" id="ltrres" aria-label="Continue">${icon("play")}</button><b>Paused</b></div>
       <div class="ltr-bar"><button class="ib" id="ltrp" aria-label="${paused ? "Continue" : "Pause"}">${icon(paused ? "play" : "pause")}</button>
         <div class="row ltr-nav"><button class="ib" id="ltrprev" aria-label="Previous word">${icon("arr", "flip")}</button><span class="mono">${i + 1} of ${set.length}</span><button class="ib" id="ltrnext" aria-label="Next word">${icon("arr")}</button></div>
         <div class="row"><button class="ib" id="ltrsay" aria-label="Hear it" title="Hear it">${icon("spk")}</button>${document.fullscreenEnabled ? `<button class="ib" id="ltrfs" aria-label="Full screen" title="Full screen"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${document.fullscreenElement === el ? FS_ICON.show : FS_ICON.hide}</svg></button>` : ""}</div></div></div>
-      <p class="dim gnote">Click the letters in order, or type them. Click a placed letter to take it back. Three words in a row without help take you to the next step, and Show answer takes you one step back. Harder steps give more points; mistakes and help, such as seeing or hearing the word first, give fewer.</p>
+      <p class="dim gnote">Click the letters in order, or type them. Click a placed letter to take it back. Three words in a row without help take you to the next step, and Show answer takes you one step back. Harder steps give more points; mistakes, hints and hearing the word first give fewer.</p>
       <div class="row between ltr-foot"><div class="seg sm" data-ltrsize role="group" aria-label="Words in a round">${LTR_SIZES.map(([k, t]) => `<button class="${k === size ? "on" : ""}" data-v="${k}">${t}</button>`).join("")}</div><button class="btn sm" id="ltrend">Finish now</button></div>`;
     news = "";
     const on = (id, f) => $("#" + id, el).onclick = f;
@@ -404,7 +404,7 @@ gameRoute("scramble", el => {
     $("#ltra", el).onclick = e => { const b = e.target.closest("button"); if (b) take(+b.dataset.s); };
     $$("[data-ltrsize] button", el).forEach(b => b.onclick = () => { PLAY.ltrSize = b.dataset.v; playSave(); clearTimeout(next); render(); });
     $$("[data-ltrstep] button", el).forEach(b => b.onclick = () => { if (paused) return; setStep(+b.dataset.v); if (q.done) nextOpen(); else { if (!q.keep) q.w = null; deal(q); show(); } });
-    on("ltrundo", undo); on("ltrhint", hint); if ($("#ltrsee", el)) on("ltrsee", see); on("ltrgive", () => finish("shown"));
+    on("ltrundo", undo); on("ltrhint", hint); on("ltrgive", () => finish("shown"));
     on("ltrp", () => pause(!paused)); on("ltrres", () => pause(false));
     on("ltrprev", () => go(i - 1)); on("ltrnext", () => go(i + 1)); on("ltrsay", () => { if (paused) return; if (!q.done && !q.heard) { q.heard = true; q.help++; } say(q.w.fi); });
     on("ltrend", end);
@@ -417,7 +417,7 @@ gameRoute("scramble", el => {
     $$("#ltrb button", el).forEach((b, k) => { const used = q.slots.includes(k); b.classList.toggle("used", used); b.disabled = used || locked; b.setAttribute("aria-label", "Letter " + q.tiles[k]); });
     $$("#ltra button", el).forEach((b, s) => { const k = q.slots[s]; b.textContent = k == null ? "" : q.tiles[k]; b.classList.toggle("full", k != null); b.classList.toggle("ok", !!q.done || !!(q.fix && q.fix[s])); b.disabled = locked || k == null || !!(q.fix && q.fix[s]); b.setAttribute("aria-label", k == null ? `Empty place ${s + 1}` : `Take back ${q.tiles[k]}`); });
     ["ltrundo", "ltrhint", "ltrgive"].forEach(id => $("#" + id, el).disabled = locked);
-    if ($("#ltrsee", el)) $("#ltrsee", el).disabled = locked || q.seen;
+    if (q.seen && q.seen.every(Boolean)) $("#ltrhint", el).disabled = true;
   }
   const busy = () => paused || over || !!set[i].done || !!set[i].wait;
   function place(k) {
@@ -434,15 +434,10 @@ gameRoute("scramble", el => {
     $("#ltrf", el).innerHTML = `<b class="noc">Not quite.</b> ${q.fix.some(Boolean) ? "The green letters are in the right place." : "Try another order."}`;
     setTimeout(() => { q.wait = false; q.slots = q.slots.map((k, s) => q.fix[s] ? k : null); box.classList.remove("shake"); if (el.isConnected && !over && set[i] === q) paint(); }, 700);
   }
-  function see() { const q = set[i]; if (busy() || q.seen) return; q.seen = true; q.help++; $("#ltrc", el).innerHTML = clueHTML(q); paint(); }
   function hint() {
-    const q = set[i]; if (busy()) return;
-    const s = q.W.findIndex((ch, x) => q.slots[x] == null || q.tiles[q.slots[x]] !== ch); if (s < 0) return;
-    q.help++; q.fix = q.fix || q.W.map(() => false);
-    q.slots = q.slots.map((k, x) => x < s ? k : q.fix[x] ? k : null);   // clear what comes after the first wrong letter
-    for (let x = 0; x < s; x++) q.fix[x] = true;
-    q.slots[s] = q.tiles.findIndex((ch, k) => ch === q.W[s] && !q.slots.includes(k)); q.fix[s] = true;
-    paint(); if (!q.slots.includes(null)) check();
+    const q = set[i]; if (busy() || (q.seen && q.seen.every(Boolean))) return;
+    if (q.seen) q.seen[q.seen.indexOf(false)] = true; else q.seen = q.W.map((_, k) => LTR_STEPS[q.step - 1].clue(k));
+    q.help++; $("#ltrc", el).innerHTML = clueHTML(q); paint();
   }
   function finish(how) {
     const q = set[i]; if (busy()) return;
