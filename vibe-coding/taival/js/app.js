@@ -1,7 +1,7 @@
 let FROMWORD = null;
 /* Taival boot: global events, search palette, onboarding */
 "use strict";
-function applyTheme() { document.documentElement.dataset.theme = S.settings.theme; const b = $("#themeBtn"); if (b) b.innerHTML = icon(S.settings.theme === "dark" ? "sun" : "moon"); if (typeof syncThemeColor === "function") syncThemeColor(); }
+function applyTheme() { document.documentElement.dataset.theme = S.settings.theme; const b = $("#themeBtn"); if (b) b.innerHTML = icon(S.settings.theme === "dark" ? "sun" : "moon"); if (typeof syncThemeColor === "function") syncThemeColor(); applyEn(); }
 
 /* ---------- search palette ---------- */
 let PAL = null, palSel = 0, palList = [];
@@ -11,21 +11,21 @@ function buildPalette() {
     .forEach(([t, h, ic]) => PAL.push({ k: "Page", t, s: "", h, ic, q: norm(t) }));
   GRAMMAR.forEach(c => PAL.push({ k: c.lvl, t: c.te, s: c.tf, h: "#/learn/grammar/" + c.id, ic: "book", q: norm(c.te + " " + c.tf + " " + (c.tags || []).join(" ")) }));
   UNITS.forEach(u => PAL.push({ k: u.id, t: u.t, s: u.can, h: "#/path/" + u.id, ic: "path", q: norm(u.id + " " + u.t) }));
-  VOCAB.forEach(w => PAL.push({ k: w.lvl, t: w.fi, s: w.en, word: w.fi, ic: "cards", q: norm(w.fi + " " + w.en) }));
-  C.phrases.forEach(p => PAL.push({ k: p.lvl, t: p.fi, s: p.en, h: "#/learn/phrases/" + p.id, ic: "quote", q: norm(p.fi + " " + p.en) }));
+  VOCAB.forEach(w => PAL.push({ k: w.lvl, t: w.fi, s: w.en, tr: 1, word: w.fi, ic: "cards", q: norm(w.fi + " " + w.en) }));
+  C.phrases.forEach(p => PAL.push({ k: p.lvl, t: p.fi, s: p.en, tr: 1, h: "#/learn/phrases/" + p.id, ic: "quote", q: norm(p.fi + " " + p.en) }));
   C.situations.forEach(s => PAL.push({ k: s.lvl, t: s.te, s: s.tf, h: "#/learn/dialogues/" + s.id, ic: "chat", q: norm(s.te + " " + s.tf) }));
   C.spoken.forEach(s => PAL.push({ k: "puhe", t: s.te, s: s.tf, h: "#/learn/spoken/" + s.id, ic: "mic", q: norm(s.te + " " + s.tf) }));
-  C.idioms.forEach(i => PAL.push({ k: i.lvl, t: i.fi, s: i.en, h: "#/learn/idioms", ic: "star", q: norm(i.fi + " " + i.en) }));
-  CMP_ALL.forEach(r => PAL.push({ k: "Compare", t: `${r.w} – ${r.cmp} – ${r.sup}`, s: r.en, h: "#/learn/comparison", ic: "layers", q: norm(`${r.w} ${r.cmp} ${r.sup}`) }));
+  C.idioms.forEach(i => PAL.push({ k: i.lvl, t: i.fi, s: i.en, tr: 1, h: "#/learn/idioms", ic: "star", q: norm(i.fi + " " + i.en) }));
+  CMP_ALL.forEach(r => PAL.push({ k: "Compare", t: `${r.w} – ${r.cmp} – ${r.sup}`, s: r.en, tr: 1, h: "#/learn/comparison", ic: "layers", q: norm(`${r.w} ${r.cmp} ${r.sup}`) }));
   FIN_PAGES.forEach(p => PAL.push({ k: "Finland", t: p.en, s: p.fi, h: "#/learn/finland/" + p.id, ic: "globe", q: norm(p.en + " " + p.fi) }));
-  ADV.readers.forEach(r => PAL.push({ k: r.lvl, t: r.t, s: r.te, h: "#/learn/reading/" + r.id, ic: "read", q: norm(r.t + " " + r.te) }));
+  ADV.readers.forEach(r => PAL.push({ k: r.lvl, t: r.t, s: r.te, tr: 1, h: "#/learn/reading/" + r.id, ic: "read", q: norm(r.t + " " + r.te) }));
 }
 function palRender() {
   const q = norm($("#palIn").value);
   if (!q) palList = PAL.filter(p => p.k === "Page").slice(0, 18);
   else { const sc = p => p.q.startsWith(q) ? 0 : p.q.split(" ").some(w => w.startsWith(q)) ? 1 : p.q.includes(q) ? 2 : 9; palList = PAL.map(p => [sc(p), p]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1].t.length - b[1].t.length).slice(0, 40).map(x => x[1]); }
   palSel = Math.min(palSel, Math.max(0, palList.length - 1));
-  $("#palRes").innerHTML = palList.length ? palList.map((p, i) => `<button class="pi${i === palSel ? " sel" : ""}" data-pi="${i}"><span class="ib sm">${icon(p.ic)}</span><span><span class="t">${esc(p.t)}</span>${p.s ? `<small>${esc(p.s)}</small>` : ""}</span><span class="tg">${esc(p.k)}</span></button>`).join("") : `<div class="empty">No matches. Try the X-ray tool for inflected forms.</div>`;
+  $("#palRes").innerHTML = palList.length ? palList.map((p, i) => `<button class="pi${i === palSel ? " sel" : ""}" data-pi="${i}"><span class="ib sm">${icon(p.ic)}</span><span><span class="t">${esc(p.t)}</span>${p.s ? `<small>${p.tr ? trq(p.s, q, "in") : esc(p.s)}</small>` : ""}</span><span class="tg">${esc(p.k)}</span></button>`).join("") : `<div class="empty">No matches. Try the X-ray tool for inflected forms.</div>`;
   const s = $(".pi.sel"); s && s.scrollIntoView({ block: "nearest" });
 }
 function openPal() { if (!PAL) buildPalette(); $("#pal").classList.add("on"); $("#scrim").classList.add("on"); $("#palIn").value = ""; palSel = 0; palRender(); setTimeout(() => $("#palIn").focus(), 40); }
@@ -62,6 +62,8 @@ document.addEventListener("click", e => {
   const pi = t.closest("[data-pi]"); if (pi) { palGo(palList[+pi.dataset.pi]); return; }
   if (t.closest("#openPal")) { openPal(); return; }
   if (t.closest("#themeBtn")) { S.settings.theme = S.settings.theme === "dark" ? "light" : "dark"; save(); applyTheme(); return; }
+  if (t.closest("#enBtn")) { toggleEn(); return; }
+  if (t.closest("#enBtn2")) { toggleEn(); openSheet(menuHTML()); return; }
   if (t.closest("#menuBtn")) { openSheet(menuHTML()); return; }
   if (t.closest("#themeBtn2")) { S.settings.theme = S.settings.theme === "dark" ? "light" : "dark"; save(); applyTheme(); openSheet(menuHTML()); return; }
   if (t.closest("[data-menulink]")) { closeOverlays(); return; }
@@ -104,7 +106,7 @@ document.addEventListener("click", e => {
   if (t.closest("[data-numrep]")) { if (numQ != null) say(numWord(numQ), 0.7); return; }
   if (t.closest("[data-numcheck]")) { if (numQ == null) { toast("Press New number first"); return; } const v = $("#nans").value; if (v === "") { toast("Type the number in digits first"); return; } const ok = +v === numQ, ord = $("#nmode").value === "ord"; $("#nfb").innerHTML = `<div class="fbx ${ok ? "ok" : "bad"}"><b class="${ok ? "okc" : "badc"}">${ok ? "Oikein!" : "Not quite."}</b> ${numQ}${ord ? "." : ""} = ${esc(numWord(numQ))}${ord ? "" : ` · <span class="mono sp">${esc(spokenNum(numFi(numQ)))}</span>`}</div>`; if (ok) confetti($("#nfb")); return; }
   // settings
-  const st = t.closest("[data-set] button"); if (st) { const k = st.parentElement.dataset.set; let v = st.dataset.v; if (k !== "theme" && k !== "gloss" && k !== "voiceGender" && k !== "bgAnim") v = +v; if (k === "bgAnim") v = v === "on"; S.settings[k] = v; if (k === "bgAnim" && window.skySync) skySync(); if (k === "voiceGender") { S.settings.voice = ""; pickVoice(); say(v === "male" ? "Hei, minä olen mies." : "Hei, minä olen nainen."); } save(); if (k === "theme") applyTheme(); const y = scrollY; render(); scrollTo(0, y); return; }
+  const st = t.closest("[data-set] button"); if (st) { const k = st.parentElement.dataset.set; let v = st.dataset.v; if (k !== "theme" && k !== "gloss" && k !== "en" && k !== "voiceGender" && k !== "bgAnim") v = +v; if (k === "bgAnim") v = v === "on"; S.settings[k] = v; if (k === "bgAnim" && window.skySync) skySync(); if (k === "voiceGender") { S.settings.voice = ""; pickVoice(); say(v === "male" ? "Hei, minä olen mies." : "Hei, minä olen nainen."); } save(); if (k === "theme" || k === "en") applyTheme(); const y = scrollY; render(); scrollTo(0, y); return; }
   if (t.closest("[data-export]")) { const blob = new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "taival-progress-" + dayKey() + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); return; }
   if (t.closest("[data-reset]")) { if (confirm("Delete all progress in this browser? This can't be undone. Export a backup first if you might want it.")) { localStorage.removeItem(STORE_KEY); load(); applyTheme(); location.hash = "#/today"; render(); onboarding(); } return; }
   // yki speaking
@@ -126,7 +128,7 @@ document.addEventListener("input", e => {
   if (t.id === "palIn") { palSel = 0; palRender(); }
   if (t.matches("input[data-wf='q']")) { clearTimeout(qT); qT = setTimeout(() => { wf.q = t.value; wf.n = 60; render(); }, 250); }
   if (t.matches("input[data-pf='q']")) { clearTimeout(qT); qT = setTimeout(() => { pf.q = t.value; pf.n = 12; render(); const i = $("input[data-pf='q']"); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); }, 300); }
-  if (t.id === "iq") { const r = inflSearchResults(t.value); $("#iqres").innerHTML = r.map(([x, k, why]) => `<a class="tile li" href="#/tools/inflect/${encodeURIComponent(x.w)}" style="text-decoration:none;padding:10px 14px"><span class="tg" style="color:${POS_COL[k]}">${POS_NAME[k]}</span><div><b>${esc(x.w)}</b> <span class="muted">· ${esc(x.en || "")}</span>${why ? `<div class="sub">${esc(why)}</div>` : ""}</div><span class="dim" style="font-size:12px">${esc(typeName(x, k))}</span></a>`).join("") || (t.value.trim() ? `<div class="dim" style="font-size:13px;padding:6px 4px">Not in the list. Press Enter to see similar words and a predicted table.</div>` : ""); }
+  if (t.id === "iq") { const r = inflSearchResults(t.value); $("#iqres").innerHTML = r.map(([x, k, why]) => `<a class="tile li" href="#/tools/inflect/${encodeURIComponent(x.w)}" style="text-decoration:none;padding:10px 14px"><span class="tg" style="color:${POS_COL[k]}">${POS_NAME[k]}</span><div><b>${esc(x.w)}</b> <span class="muted">· ${trq(x.en, t.value, "in")}</span>${why ? `<div class="sub">${esc(why)}</div>` : ""}</div><span class="dim" style="font-size:12px">${esc(typeName(x, k))}</span></a>`).join("") || (t.value.trim() ? `<div class="dim" style="font-size:13px;padding:6px 4px">Not in the list. Press Enter to see similar words and a predicted table.</div>` : ""); }
   if (t.id === "nin") { const n = Math.max(0, Math.min(999999999, +t.value || 0)); const s = numFi(n); $("#nout").textContent = s; $("#nsp").textContent = "spoken: " + spokenNum(s); $("#nplay").innerHTML = playBtn(s, "Listen") + playBtn(spokenNum(s), "Spoken", { spoken: true });
     if (n >= 1) { const o = ordFi(n); $("#nord").textContent = o; $("#nordnum").textContent = "· " + n.toLocaleString("fi-FI") + "."; $("#nordplay").innerHTML = playBtn(o, "Listen"); } else { $("#nord").textContent = "nollas"; $("#nordnum").textContent = ""; $("#nordplay").innerHTML = playBtn("nollas", "Listen"); } }
   if (t.id === "ytext") { localStorage.setItem(t.dataset.store, t.value); $("#wc").textContent = (t.value.trim() ? t.value.trim().split(/\s+/).length : 0) + " words"; }

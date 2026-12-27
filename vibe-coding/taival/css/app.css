@@ -800,7 +800,7 @@ a.fin-quiz{display:flex;align-items:center;gap:16px;margin-top:14px}.fin-quiz im
 .fin-card h2{font:650 22px/1.25 var(--fs);letter-spacing:-.025em;margin-top:8px}.fin-card>.lbl+h2{margin-top:0}
 .fin-flag{display:block;width:108px;height:66px;margin-top:12px;border-radius:4px;border:1px solid var(--stroke2)}
 .fin-tx{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.fin-tx p{font-size:16px;line-height:1.6}
-.fin-en{font-size:14px;color:var(--ink2);margin-top:4px}.no-en .fin-en{display:none}
+.fin-en{font-size:14px;color:var(--ink2);margin-top:4px}
 .fin-sm{font-size:12.5px}
 .fin-list>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--stroke)}.fin-list>div:first-child{border-top:0;padding-top:0}.fin-list>p{margin-top:8px}
 .fin-time{list-style:none}.fin-time li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--stroke)}.fin-time li:first-child{border-top:0;padding-top:0}.fin-time li>b{font:600 15px/1.7 var(--fm);color:var(--blue)}.fin-time .fin-tx{margin-top:0}
@@ -809,3 +809,19 @@ a.fin-quiz{display:flex;align-items:center;gap:16px;margin-top:14px}.fin-quiz im
 .fin-src{margin-top:18px;font-size:14px}.fin-src summary{cursor:pointer;font-weight:600}.fin-src p{margin:8px 0}.fin-src ul{padding-left:18px}.fin-src li{margin:5px 0;overflow-wrap:anywhere}
 #finstage .opt small{display:block;font-size:13px;color:var(--ink2)}
 @media (max-width:600px){.fin-list>div,.fin-time li{grid-template-columns:minmax(0,1fr)}.fin-bars>div{grid-template-columns:112px minmax(0,1fr) 62px;gap:8px}.fin-quiz{flex-wrap:wrap}}
+
+/* English translations, covered until tapped (js/core.js, tr) */
+.en-off .tr:not(.on){color:transparent!important;background:var(--cover);border-radius:6px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .15s}
+.en-off .tr:not(.on) *{color:transparent!important;background:none!important}
+.en-off .tr:not(.on):hover{background:var(--cover2)}
+.en-off .tr.on[role]{cursor:pointer}
+.tr:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:root{--cover:rgba(150,160,190,.2);--cover2:rgba(150,160,190,.34)}
+[data-theme=light]{--cover:rgba(40,50,90,.13);--cover2:rgba(40,50,90,.22)}
+#enBtn{font:700 12px var(--fm);letter-spacing:.02em;position:relative}
+#enBtn:not(.off){background:var(--ink);color:var(--bg)}#enBtn.off{color:var(--ink2)}
+.en-off .tr[role]:not(.on){display:inline-block;min-width:44px;min-height:1.3em}.en-off .tok .g .tr:not(.on){display:inline-block;min-width:26px}
+@media (max-width:420px){#themeBtn{display:none}}
+/* wide tables and filter rows scroll inside their card, never the page */
+.chap>*,.chap .stack>*,.stack>*{min-width:0}
+@media (max-width:760px){.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.sc-head{flex-wrap:wrap}.sc{min-width:0}}

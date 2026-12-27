@@ -233,7 +233,7 @@ gameRoute("search", el => {
   const t0 = Date.now();
   el.innerHTML = `<div class="row between gtop"><span class="gscore" id="wss">0 / ${words.length} found</span><div class="row"><button class="btn sm" id="wshint">Hint</button><button class="btn sm" id="wsnew">New grid</button></div></div>
     <div class="wsw"><div class="ws" style="grid-template-columns:repeat(${N},1fr)">${grid.flatMap((row, r) => row.map((ch, c) => `<span data-r="${r}" data-c="${c}">${ch}</span>`)).join("")}</div>
-    <div class="wsl">${words.map((w, i) => `<div class="wsi" id="wsi${i}">${picImg(w.fi, "wspic")}<div><b>${PICS[w.fi] ? "?" : esc(w.fi)}</b><span>${esc(gloss(w))}</span></div></div>`).join("")}</div></div>
+    <div class="wsl">${words.map((w, i) => `<div class="wsi" id="wsi${i}">${picImg(w.fi, "wspic")}<div><b>${PICS[w.fi] ? "?" : esc(w.fi)}</b><span>${PICS[w.fi] ? esc(gloss(w)) : tr(gloss(w))}</span></div></div>`).join("")}</div></div>
     <p class="dim gnote">Click the first letter, then the last letter (or drag across the word). Words run ${adv ? "in any direction, backwards too" : "across, down or diagonally"}.${words.some(w => PICS[w.fi]) ? " Words with a picture are hidden: find them from the picture and meaning." : ""}</p>`;
   const sp = (r, c) => $(`.ws [data-r="${r}"][data-c="${c}"]`, el);
   let a = null, found = new Set(), hints = 0;
