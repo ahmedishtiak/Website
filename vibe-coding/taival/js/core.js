@@ -545,7 +545,11 @@ function trTap(el) {
   if (!el || !enHidden() || el.closest(".masked")) return false;
   const on = el.classList.contains("on");
   if (on && !el.hasAttribute("role")) return false;
-  trShow(el, !on); return true;
+  trShow(el, !on);
+  /* on a sentence card, the sentence translation brings the meaning under every word with it */
+  const card = el.closest(".en") && el.closest("[data-card]");
+  if (card) $$(".tok .tr, .lit .tr", card).forEach(x => trShow(x, !on));
+  return true;
 }
 document.addEventListener("click", e => { if (trTap(e.target.closest(".tr"))) { e.preventDefault(); e.stopPropagation(); } }, true);
 document.addEventListener("keydown", e => {
