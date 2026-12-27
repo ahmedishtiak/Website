@@ -639,6 +639,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
 #gstage:fullscreen{background:var(--bg);border:0;border-radius:0;overflow:auto;display:flex;flex-direction:column}
 #gstage:fullscreen .ltr{flex:1}#gstage:fullscreen .ltr-play,#gstage:fullscreen .ltr-pause{margin:auto 0}
 @media (max-width:640px){.ltr{--gap:7px}.ltr-slots{--c:var(--m)}.ltr-tiles{--c:var(--mt)}.ltr>.gtop{flex-wrap:wrap}.ltr>.gtop .seg{order:3;margin:0 auto}.ltr-slots{padding:10px}.ltr-clue{min-height:150px}.ltr .scpic{width:76px;height:76px}.ltr-nav{gap:8px}}
+@media (max-width:360px){.ltr-bar .row{gap:4px}.ltr-bar .ib{width:34px}}
 
 /* listen */
 .lshead{display:flex;align-items:center;gap:16px;justify-content:center;margin:6px 0 20px}
