@@ -42,8 +42,8 @@ const cmpBindFilter = fn => $$("[data-cmpg] button").forEach(b => b.onclick = ()
 function cmpRow(r) {
   const st = cmpStem(r);
   const col = (k, f, e) => `<div class="cmp-c"><div class="cmp-l">${CMP_NAME[k]}</div><div class="cmp-w"><span>${cmpCol(r[k], k)}</span>${spk(r[k])}</div>${r.x.alt && k === "cmp" ? `<div class="dim cmp-alt">also ${esc(r.x.alt.filter(a => /mpi$/.test(a)).join(", "))}</div>` : ""}${r.x.alt && k === "sup" && r.x.alt.some(a => /in$/.test(a)) ? `<div class="dim cmp-alt">also ${esc(r.x.alt.filter(a => /in$/.test(a)).join(", "))}</div>` : ""}
-    <div class="cmp-ex">${spk(f)}<div><div>${cmpMark(f, r[k], t => `<mark>${esc(t)}</mark>`)}</div><div class="dim">${esc(e)}</div></div></div></div>`;
-  return `<div class="cmp-row"><div class="cmp-c"><div class="cmp-l">basic</div><div class="cmp-w">${LEX.has(r.w) ? `<button class="cmp-b" data-cmpw="${esc(r.w)}" title="Word details">${esc(r.w)}</button>` : `<span>${esc(r.w)}</span>`}${spk(r.w)}</div><div class="muted" style="font-size:14px">${esc(r.en)}</div>${st && st !== r.w ? `<div style="margin-top:8px"><span class="stem"><b>${esc(st)}-</b><i>stem</i></span></div>` : ""}</div>${col("cmp", r.cf, r.ce)}${col("sup", r.sf, r.se)}</div>`;
+    <div class="cmp-ex">${spk(f)}<div><div>${cmpMark(f, r[k], t => `<mark>${esc(t)}</mark>`)}</div><div class="dim">${tr(e)}</div></div></div></div>`;
+  return `<div class="cmp-row"><div class="cmp-c"><div class="cmp-l">basic</div><div class="cmp-w">${LEX.has(r.w) ? `<button class="cmp-b" data-cmpw="${esc(r.w)}" title="Word details">${esc(r.w)}</button>` : `<span>${esc(r.w)}</span>`}${spk(r.w)}</div><div class="muted" style="font-size:14px">${tr(r.en)}</div>${st && st !== r.w ? `<div style="margin-top:8px"><span class="stem"><b>${esc(st)}-</b><i>stem</i></span></div>` : ""}</div>${col("cmp", r.cf, r.ce)}${col("sup", r.sf, r.se)}</div>`;
 }
 route(/^\/learn\/comparison$/, () => {
   later(() => { cmpBindFilter(render); $$("[data-cmpw]").forEach(b => b.onclick = () => openWord(b.dataset.cmpw)); });
@@ -103,9 +103,9 @@ function cmpRound(el) {
   function draw() {
     const { r, k } = q, form = r[k], fi = k === "cmp" ? r.cf : r.sf, en = k === "cmp" ? r.ce : r.se, done = given != null, pick = CMP_STATE.mode === "pick";
     el.innerHTML = `<div class="row between gtop"><div class="seg sm" data-cmpm>${[["pick", "Choose"], ["type", "Type"]].map(([v, t]) => `<button class="${CMP_STATE.mode === v ? "on" : ""}" data-v="${v}">${t}</button>`).join("")}</div><span class="gscore">${i + 1} / ${qs.length} · ${right} right</span></div>
-      <div class="cmp-ask"><b>${esc(r.w)}</b> <span class="dim">${esc(r.en)}</span> ${icon("arr", "s")} <span class="tg c">${CMP_NAME[k]}</span></div>
+      <div class="cmp-ask"><b>${esc(r.w)}</b> <span class="dim">${tr(r.en)}</span> ${icon("arr", "s")} <span class="tg c">${CMP_NAME[k]}</span></div>
       <div class="cmp-s">${cmpMark(fi, form, t => done ? `<b class="cmp-fill">${cmpCol(t, k)}</b>` : `<span class="cmp-gap" aria-label="missing word"></span>`)}</div>
-      <div class="muted cmp-se">${esc(en)}</div>
+      <div class="muted cmp-se">${done ? esc(en) : tr(en)}</div>
       ${pick ? `<div class="q-opts">${q.opts.map((o, j) => `<button class="opt ${done ? (o === form ? "right" : o === given ? "wrong" : "") : ""}" data-cmpo="${j}" ${done ? "disabled" : ""}><kbd>${j + 1}</kbd>${esc(o)}</button>`).join("")}</div>`
         : done ? "" : `<div class="inrow"><div class="field big"><input id="cmpin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></div><button class="btn pri" style="height:58px" data-cmpcheck>Check ↵</button></div><div class="row" style="margin-top:8px">${["ä", "ö"].map(c => `<button class="btn sm" data-cmpch="${c}">${c}</button>`).join("")}</div>`}
       ${done ? `<div class="fbx ${ok ? "ok" : "bad"}">${ok ? `<b class="okc">Oikein!</b> ${note}` : `<b class="badc">Not quite.</b> ${pick ? "" : `You wrote <b>${esc(given)}</b>. `}The answer is <b>${esc(form)}</b>. ${cmpDiag(r, k, given)}`}

@@ -307,7 +307,7 @@ const IEX = (() => {
   }
   function html(ex) {
     if (!ex) return "";
-    return `<div class="iex">${spk(ex.fi)}<div><div class="iex-fi">${mark(ex.fi, ex.hi)}</div><div class="iex-en">${esc(ex.en)}${ex.src === "pattern" ? "" : ` <span class="iex-src">from the course</span>`}</div></div></div>`;
+    return `<div class="iex">${spk(ex.fi)}<div><div class="iex-fi">${mark(ex.fi, ex.hi)}</div><div class="iex-en">${tr(ex.en)}${ex.src === "pattern" ? "" : ` <span class="iex-src">from the course</span>`}</div></div></div>`;
   }
   return { find, nominal, comparison, verbSlot, html };
 })();

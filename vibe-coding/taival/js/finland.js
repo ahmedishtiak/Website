@@ -12,15 +12,13 @@ const FIN_PAGES = [
 ];
 const finCrumb = last => `<a href="#/learn">Learn</a> / ${last ? `<a href="#/learn/finland">Finland</a> / ${last}` : "Finland"}`;
 const finWords = p => p.w.map(w => LEX.get(w.toLowerCase())).filter(w => w && w.exf);
-/* English can be hidden to read the Finnish first */
-let finEn = localStorage.getItem("taival.fin.en") !== "off";
 
 const finFi = t => `<span lang="fi">${morphText(t)}</span>`;
-const finEnTx = p => p[1] && p[1] !== p[0] ? `<div class="fin-en">${esc(p[1])}</div>` : "";
+const finEnTx = p => p[1] && p[1] !== p[0] ? `<div class="fin-en">${tr(p[1])}</div>` : "";
 const finText = p => `<div class="fin-tx">${spk(p[0])}<div><p>${finFi(p[0])}</p>${finEnTx(p)}</div></div>`;
 const finPair = p => `<div>${finFi(p[0])}</div>${finEnTx(p)}`;
 const finYear = y => y && y.length ? `<span class="tg">${esc(y[1] || y[0])}</span>` : "";
-const finCard = (k, title, year, text, extra = "") => `<section class="tile pad fin-card">${k ? `<div class="row between"><span class="lbl">${esc(k[1])}</span>${finYear(year)}</div>` : ""}${extra}<h2>${finFi(title[0])} ${spk(title[0])}</h2>${title[1] !== title[0] ? `<div class="muted">${esc(title[1])}</div>` : ""}${finText(text)}</section>`;
+const finCard = (k, title, year, text, extra = "") => `<section class="tile pad fin-card">${k ? `<div class="row between"><span class="lbl">${esc(k[1])}</span>${finYear(year)}</div>` : ""}${extra}<h2>${finFi(title[0])} ${spk(title[0])}</h2>${title[1] !== title[0] ? `<div class="muted">${tr(title[1])}</div>` : ""}${finText(text)}</section>`;
 const finGrid = html => `<div class="fin-grid rise d2">${html}</div>`;
 const finHead = (fi, en) => `<h2 class="sec">${esc(en)} <span class="dim" lang="fi">${esc(fi)}</span></h2>`;
 /* the proportions in the Flag Act: 11 by 18, the cross 3 wide and 5 from the pole */
@@ -33,26 +31,25 @@ const FIN_DRAW = {
   nature: () => finGrid(FIN.nature.map(x => finCard(null, x.k, null, x.t)).join("")),
   customs: () => finGrid(FIN.customs.map(x => finCard(null, x.k, null, x.t)).join("")),
   history: () => `<ol class="tile pad fin-time rise d2">${FIN.history.map(x => `<li><b>${esc(x.y[1] || x.y[0])}</b>${finText(x.t)}</li>`).join("")}</ol>`,
-  holidays: () => finHead("Juhlapyhät", "Public holidays") + `<div class="tile pad fin-list rise d2">${FIN.holidays.map(h => `<div><div><b lang="fi">${esc(h.n[0])}</b>${h.free ? "" : " *"} ${spk(h.n[0])}<div class="fin-en">${esc(h.n[1])}</div></div><div>${finPair(h.w)}</div></div>`).join("")}<p class="dim fin-sm">* Not an official holiday, but most people have the day off.</p></div>` +
-    [[true, "Viralliset liputuspäivät", "Official flag days"], [false, "Vakiintuneet liputuspäivät", "Customary flag days"]].map(([law, fi, en]) => finHead(fi, en) + `<div class="tile pad fin-list">${FIN.flags.filter(x => x.law === law).map(x => `<div><div><b lang="fi">${esc(x.n[0])}</b> ${spk(x.n[0])}<div class="fin-en">${esc(x.n[1])}</div></div><div>${finPair(x.w)}</div></div>`).join("")}</div>`).join("")
+  holidays: () => finHead("Juhlapyhät", "Public holidays") + `<div class="tile pad fin-list rise d2">${FIN.holidays.map(h => `<div><div><b lang="fi">${esc(h.n[0])}</b>${h.free ? "" : " *"} ${spk(h.n[0])}<div class="fin-en">${tr(h.n[1])}</div></div><div>${finPair(h.w)}</div></div>`).join("")}<p class="dim fin-sm">* Not an official holiday, but most people have the day off.</p></div>` +
+    [[true, "Viralliset liputuspäivät", "Official flag days"], [false, "Vakiintuneet liputuspäivät", "Customary flag days"]].map(([law, fi, en]) => finHead(fi, en) + `<div class="tile pad fin-list">${FIN.flags.filter(x => x.law === law).map(x => `<div><div><b lang="fi">${esc(x.n[0])}</b> ${spk(x.n[0])}<div class="fin-en">${tr(x.n[1])}</div></div><div>${finPair(x.w)}</div></div>`).join("")}</div>`).join("")
 };
 const finSources = () => `<details class="tile pad fin-src"><summary>Sources</summary><p class="dim fin-sm">Checked in ${esc(FIN.checked)}. Figures change, so open the source for the newest ones.</p><ul>${FIN.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></details>`;
 const finBest = () => +localStorage.getItem("taival.fin.best") || 0;
 const finQuizTile = () => `<a class="tile pad fin-quiz" href="#/learn/finland/quiz"><img src="img/w/graduation_cap.png" alt=""><span><b>Finland quiz</b><small>12 questions out of ${FIN.quiz.length}, different each time${finBest() ? ` · best ${finBest()} / 12` : ""}</small></span><span class="btn pri">Start ${icon("arr")}</span></a>`;
 
-route(/^\/learn\/finland$/, () => ph("Finland", "Learn about the country in its own language. Short Finnish texts with English below: tap any word, or press the speaker to listen.", "", finCrumb()) +
+route(/^\/learn\/finland$/, () => ph("Finland", "Learn about the country in its own language. Short Finnish texts with the English covered until you tap it. Tap any word for its meaning, or press the speaker to listen.", "", finCrumb()) +
   `<div class="grid g3">${FIN_PAGES.map((p, i) => `<a class="tile pad fin-hub rise d${i + 1}" href="#/learn/finland/${p.id}"><img src="img/w/${p.pic}.png" alt=""><b>${p.en}</b><span class="dim" lang="fi">${p.fi}</span><span class="muted">${p.d}</span></a>`).join("")}</div>${finQuizTile()}${finSources()}`);
 
 route(/^\/learn\/finland\/(symbols|facts|nature|history|holidays|customs)$/, id => {
   const i = FIN_PAGES.findIndex(p => p.id === id), p = FIN_PAGES[i], next = FIN_PAGES[i + 1], words = finWords(p);
   const left = () => words.filter(w => !SRS.has("w:" + w.fi));
   later(() => {
-    $("[data-finen]").onclick = () => { finEn = !finEn; localStorage.setItem("taival.fin.en", finEn ? "on" : "off"); $(".fin").classList.toggle("no-en", !finEn); $("[data-finen]").textContent = finEn ? "Hide English" : "Show English"; };
     const add = $("[data-finadd]"); if (add) add.onclick = () => { const l = left(); l.forEach(w => SRS.add("w:" + w.fi)); add.disabled = true; add.textContent = "All in review"; toast(`${l.length} words added. They'll come up in your next sessions.`); };
   });
-  return ph(p.en, `<span lang="fi">${p.fi}</span>`, `<button class="btn" data-finen>${finEn ? "Hide English" : "Show English"}</button>`, finCrumb(p.en)) +
-    `<div class="fin${finEn ? "" : " no-en"}"><div class="tile pad fin-words rise d1"><div class="row between"><span class="lbl">Key words</span>${left().length ? `<button class="btn sm" data-finadd>${icon("plus", "s")} Add ${left().length} to review</button>` : `<span class="tg c">${icon("check", "s")} All in review</span>`}</div>
-      <div class="chips">${words.map(w => `<button class="rc" data-word="${esc(w.fi)}"><b>${esc(w.fi)}</b>${esc(gloss(w))}</button>`).join("")}</div></div>
+  return ph(p.en, `<span lang="fi">${p.fi}</span>`, "", finCrumb(p.en)) +
+    `<div class="fin"><div class="tile pad fin-words rise d1"><div class="row between"><span class="lbl">Key words</span>${left().length ? `<button class="btn sm" data-finadd>${icon("plus", "s")} Add ${left().length} to review</button>` : `<span class="tg c">${icon("check", "s")} All in review</span>`}</div>
+      <div class="chips">${words.map(w => `<button class="rc" data-word="${esc(w.fi)}"><b>${esc(w.fi)}</b>${tr(gloss(w), "in")}</button>`).join("")}</div></div>
     ${FIN_DRAW[id]()}</div>
     <div class="row fin-next">${next ? `<a class="btn pri" href="#/learn/finland/${next.id}">Next: ${next.en} ${icon("arr")}</a>` : `<a class="btn pri" href="#/learn/finland/quiz">Start the quiz ${icon("arr")}</a>`}<a class="btn" href="#/learn/finland">All Finland pages</a></div>${finSources()}`;
 });
@@ -60,24 +57,25 @@ route(/^\/learn\/finland\/(symbols|facts|nature|history|holidays|customs)$/, id 
 /* ---------- quiz ---------- */
 route(/^\/learn\/finland\/quiz$/, () => {
   later(() => finQuiz($("#finstage")));
-  return ph("Finland quiz", "Choose the right answer. The questions are in Finnish, with English to help.", "", finCrumb("Quiz")) + `<div class="tile gstage rise" id="finstage"></div>`;
+  return ph("Finland quiz", "Choose the right answer. The questions are in Finnish. Press Show English if you need it.", "", finCrumb("Quiz")) + `<div class="tile gstage rise" id="finstage"></div>`;
 });
 function finQuiz(el) {
   const PATH = "/learn/finland/quiz", N = 12;
-  let qs, i, right, missed, given;
-  const start = list => { qs = list.map(q => ({ q, opts: shuffle(q.opts.map((o, j) => ({ o, ok: j === 0 }))) })); i = 0; right = 0; missed = []; given = null; draw(); };
+  let qs, i, right, missed, given, help;
+  const start = list => { qs = list.map(q => ({ q, opts: shuffle(q.opts.map((o, j) => ({ o, ok: j === 0 }))) })); i = 0; right = 0; missed = []; given = null; help = false; draw(); };
   function draw() {
     if (i >= qs.length) { end(); return; }
-    const { q, opts } = qs[i], done = given != null;
+    const { q, opts } = qs[i], done = given != null, show = done || help || !enHidden();
     el.innerHTML = `<div class="row between gtop"><span class="gscore">${i + 1} / ${qs.length} · ${right} right</span></div>
-      <div class="cmp-s">${finFi(q.q[0])} ${spk(q.q[0])}</div><div class="muted cmp-se">${esc(q.q[1])}</div>
-      <div class="q-opts">${opts.map(({ o, ok }, j) => `<button class="opt ${done ? (ok ? "right" : j === given ? "wrong" : "") : ""}" data-fino="${j}" ${done ? "disabled" : ""}><kbd>${j + 1}</kbd><span><span lang="fi">${esc(o[0])}</span>${o[1] !== o[0] ? `<small>${esc(o[1])}</small>` : ""}</span></button>`).join("")}</div>
+      <div class="cmp-s">${finFi(q.q[0])} ${spk(q.q[0])}</div><div class="muted cmp-se">${show ? esc(q.q[1]) : `<button class="btn sm" data-finhelp>${icon("eye", "s")} Show English</button>`}</div>
+      <div class="q-opts">${opts.map(({ o, ok }, j) => `<button class="opt ${done ? (ok ? "right" : j === given ? "wrong" : "") : ""}" data-fino="${j}" ${done ? "disabled" : ""}><kbd>${j + 1}</kbd><span><span lang="fi">${esc(o[0])}</span>${show && o[1] !== o[0] ? `<small>${esc(o[1])}</small>` : ""}</span></button>`).join("")}</div>
       ${done ? `<div class="fbx ${opts[given].ok ? "ok" : "bad"}">${opts[given].ok ? `<b class="okc">Oikein!</b>` : `<b class="badc">Not quite.</b> The answer is <b>${esc(q.opts[0][0])}</b>.`}${finText(q.x)}</div>
       <div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" data-finnext>${i + 1 < qs.length ? "Next" : "See result"} ${icon("arr")}</button></div>` : ""}`;
     $$("[data-fino]", el).forEach(b => b.onclick = () => answer(+b.dataset.fino));
+    const hp = $("[data-finhelp]", el); if (hp) hp.onclick = () => { help = true; draw(); };
     const nx = $("[data-finnext]", el); if (nx) nx.onclick = fwd;
   }
-  const fwd = () => { i++; given = null; draw(); };
+  const fwd = () => { i++; given = null; help = false; draw(); };
   function answer(j) { if (given != null || !qs[i].opts[j]) return; given = j; if (qs[i].opts[j].ok) right++; else missed.push(qs[i].q); draw(); }
   function end() {
     const best = qs.length === N && right > finBest(); if (best) localStorage.setItem("taival.fin.best", right);

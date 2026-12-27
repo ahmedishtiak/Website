@@ -48,7 +48,7 @@ const spk = text => `<button class="mini-spk" data-say="${esc(text)}" aria-label
 
 /* ---------- storage ---------- */
 const STORE_KEY = "taival.v1";
-const DEFAULTS = { v: 1, cards: {}, log: {}, read: {}, passed: {}, settings: { bgAnim: true, retention: 0.9, newPerDay: 10, minutes: 15, theme: "dark", gloss: "all", rate: 0.95, voice: "", voiceGender: "female", hideBar: true }, start: "", onboarded: false, created: Date.now() };
+const DEFAULTS = { v: 1, cards: {}, log: {}, read: {}, passed: {}, settings: { bgAnim: true, retention: 0.9, newPerDay: 10, minutes: 15, theme: "dark", gloss: "all", en: "hide", rate: 0.95, voice: "", voiceGender: "female", hideBar: true }, start: "", onboarded: false, created: Date.now() };
 let S;
 function load() {
   try { S = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { S = null; }
@@ -505,7 +505,7 @@ function sentenceCard(o, opts = {}) {
   const toks = words.map((w, i) => {
     const a = analyze(w); let pos = 0;
     const f = a.parts.length > 1 ? a.parts.map(p => { const seg = w.slice(pos, pos + p.t.length); pos += p.t.length; return p.k ? `<span class="${({ case: "c", verb: "v", poss: "p", clit: "k" })[p.k]}">${esc(seg)}</span>` : esc(seg); }).join("") + esc(w.slice(pos)) : esc(w);
-    return `<button class="tok" data-w="${esc(w)}"><span class="f">${f}</span>${showGloss ? `<span class="g">${litHTML(litW[i])}</span>` : ""}</button>`;
+    return `<button class="tok" data-w="${esc(w)}"><span class="f">${f}</span>${showGloss ? `<span class="g">${trH(litHTML(litW[i]), "in")}</span>` : ""}</button>`;
   }).join("");
   const refs = grammarRefs(o), sp = o.pu && norm(o.pu) !== norm(o.fi) ? spokenRules(o.fi, o.pu) : [];
   const clits = cliticNotes(words), cid = o.id ? "s:" + o.id : "";
@@ -513,8 +513,8 @@ function sentenceCard(o, opts = {}) {
     <div class="sc-head"><div class="chips">${o.lvl ? lvTag(o.lvl) : ""}${o.tag ? `<span class="tg">${esc(o.tag)}</span>` : ""}</div>
       ${opts.noSeg ? "" : `<div class="seg" data-glossseg><button class="${mode === "all" ? "on" : ""}" data-gm="all">Full</button><button class="${mode === "nog" ? "on" : ""}" data-gm="nog">No gloss</button><button class="${mode === "clean" ? "on" : ""}" data-gm="clean">Written only</button></div>`}</div>
     <div class="tokens">${toks}</div>
-    <div class="en">${esc(o.en)}</div>
-    ${o.lit && !showGloss ? `<div class="lit">LIT. ${litHTML(o.lit)}</div>` : ""}
+    <div class="en">${CUR.startsWith("/learn/phrases") ? trq(o.en, pf.q) : tr(o.en)}</div>
+    ${o.lit && !showGloss ? `<div class="lit">LIT. ${trH(litHTML(o.lit))}</div>` : ""}
     ${clits ? `<div class="clits">${clits}</div>` : ""}
     ${o.pu && norm(o.pu) !== norm(o.fi) ? `<div class="spoken"><div><div class="lbl sp">${icon("mic", "s")} Puhekieli · how people say it</div><div class="ln">${spokenDiff(o.fi, o.pu)}</div>${sp.length ? `<div class="chips">${sp.map(id => `<button class="rc sp" data-rule="sp:${id}">${esc(SPOKEN_BY[id].te)}</button>`).join("")}</div>` : ""}</div>${playBtn(o.pu, "", { spoken: true })}</div>` : ""}
     ${o.note ? `<div class="note">${esc(o.note)}</div>` : ""}
@@ -523,6 +523,36 @@ function sentenceCard(o, opts = {}) {
       ${cid ? `<button class="btn sm" data-addcard="${esc(cid)}" style="margin-left:auto">${SRS.has(cid) ? icon("check") + " In review" : icon("plus") + " Add to review"}</button>` : ""}</div>
   </article>`;
 }
+/* ---------- English translations: hidden until tapped ----------
+   tr(text) marks a translation. While S.settings.en is "hide", CSS covers it and a tap (or Enter) uncovers it.
+   Inside a link, a button or a word card pass "in": the first tap uncovers, the next one works as usual.
+   Menus, explanations and quiz questions in English are not translations, so they don't use this. */
+const enHidden = () => S.settings.en !== "show";
+const trH = (html, where) => html ? `<span class="tr"${where === "in" ? "" : ` role="button" tabindex="0"${enHidden() ? ' aria-label="Show English"' : ""}`}>${html}</span>` : "";
+const tr = (text, where) => trH(esc(text || ""), where);
+/* in search results, a translation that matches what was typed is no secret */
+const trq = (text, q, where) => q && norm(text || "").includes(norm(q)) ? esc(text) : tr(text, where);
+function trShow(el, on) { el.classList.toggle("on", on); if (el.hasAttribute("role")) { if (on) el.removeAttribute("aria-label"); else el.setAttribute("aria-label", "Show English"); } }
+function applyEn() {
+  const hide = enHidden(), b = $("#enBtn");
+  document.documentElement.classList.toggle("en-off", hide);
+  $$(".tr").forEach(x => { trShow(x, !hide); if (hide) x.classList.remove("on"); });
+  if (b) { b.classList.toggle("off", hide); b.setAttribute("aria-pressed", String(!hide)); b.title = hide ? "English is hidden. Show all (E)" : "English is shown. Hide it (E)"; }
+}
+function toggleEn() { S.settings.en = enHidden() ? "show" : "hide"; save(); applyEn(); toast(enHidden() ? "English hidden. Tap a covered line to see it." : "English shown everywhere."); }
+/* true when the tap only uncovered or covered a translation */
+function trTap(el) {
+  if (!el || !enHidden() || el.closest(".masked")) return false;
+  const on = el.classList.contains("on");
+  if (on && !el.hasAttribute("role")) return false;
+  trShow(el, !on); return true;
+}
+document.addEventListener("click", e => { if (trTap(e.target.closest(".tr"))) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".tr[role]") && trTap(e.target)) { e.preventDefault(); e.stopPropagation(); return; }
+  if (e.key.toLowerCase() === "e" && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) toggleEn();
+}, true);
+
 /* spoken line with the words that differ from the written sentence highlighted */
 function spokenDiff(fi, pu) {
   const written = norm(fi).split(" "), wset = new Set(written), sw = String(pu).split(/\s+/), aligned = sw.length === written.length;
@@ -530,7 +560,7 @@ function spokenDiff(fi, pu) {
 }
 /* compact row */
 function sentenceRow(o) {
-  return `<div class="tile li"><div>${playBtn(o.fi)}</div><div><div class="fi-line">${morphText(o.fi)}</div><div class="sub">${esc(o.en)}${o.pu && norm(o.pu) !== norm(o.fi) ? ` · <span class="mono sp">${esc(o.pu)}</span>` : ""}</div></div>
+  return `<div class="tile li"><div>${playBtn(o.fi)}</div><div><div class="fi-line">${morphText(o.fi)}</div><div class="sub">${tr(o.en)}${o.pu && norm(o.pu) !== norm(o.fi) ? ` · <span class="mono sp">${esc(o.pu)}</span>` : ""}</div></div>
   <div class="chips">${grammarRefs(o).slice(0, 2).map(id => `<button class="rc" data-rule="g:${id}"><b>${GBY[id].lvl}·${GBY[id].n}</b>${esc(GBY[id].te.split(" — ")[0])}</button>`).join("")}</div></div>`;
 }
 
@@ -542,7 +572,7 @@ function openRule(ref) {
   if (type === "sp") {
     const r = SPOKEN_BY[id]; if (!r) return;
     openSheet(`<span class="tg sp">Spoken Finnish</span><h2>${esc(r.te)}</h2><div class="keyb" style="background:var(--amberA);border-color:rgba(255,194,75,.3)">${esc(r.re.split(/(?<=\.)\s/).slice(0, 3).join(" "))}</div>
-      <div class="lbl" style="margin-top:20px">Written → spoken</div>${(r.pairs || []).slice(0, 6).map(p => `<div class="exr"><div><b>${esc(p.k)} → <span class="sp">${esc(p.p)}</span></b><span>${esc(p.e)}</span></div>${playBtn(p.p, "", { spoken: true, wave: false })}</div>`).join("")}
+      <div class="lbl" style="margin-top:20px">Written → spoken</div>${(r.pairs || []).slice(0, 6).map(p => `<div class="exr"><div><b>${esc(p.k)} → <span class="sp">${esc(p.p)}</span></b><span>${tr(p.e)}</span></div>${playBtn(p.p, "", { spoken: true, wave: false })}</div>`).join("")}
       <a class="btn" style="width:100%;margin-top:18px" href="#/learn/spoken/${esc(id)}">Open the spoken Finnish lesson ${icon("arr")}</a>`);
     return;
   }
@@ -551,7 +581,7 @@ function openRule(ref) {
   const ex = (c.body.find(b => b.k === "ex") || { items: [] }).items.slice(0, 4);
   openSheet(`<span class="tg lv-${c.lvl}">${c.lvl} · Chapter ${c.n}</span><h2>${esc(c.te)}</h2><p class="muted" style="margin-bottom:14px">${esc(c.he)}</p>
     ${key ? `<div class="keyb">${esc(fe(key))}</div>` : ""}
-    <div class="lbl" style="margin-top:20px">Examples</div>${ex.map(x => `<div class="exr"><div><b>${morphText(x.f, false)}</b><span>${esc(x.e)}</span></div>${playBtn(x.f, "", { wave: false })}</div>`).join("")}
+    <div class="lbl" style="margin-top:20px">Examples</div>${ex.map(x => `<div class="exr"><div><b>${morphText(x.f, false)}</b><span>${tr(x.e)}</span></div>${playBtn(x.f, "", { wave: false })}</div>`).join("")}
     <a class="btn pri" style="width:100%;margin-top:18px" href="#/learn/grammar/${esc(id)}">Open the full chapter ${icon("arr")}</a>`);
 }
 function openPhrase(p) {
@@ -560,7 +590,7 @@ function openPhrase(p) {
   openSheet(`<span class="lbl">Phrase</span>
     <div class="row between" style="margin-top:10px"><h2 style="margin:0">${esc(p)}</h2>${playBtn(p)}</div>
     ${lx || ex ? `<p class="muted" style="margin-top:12px;font-size:17px">${esc((lx || ex).en)}</p>` : ""}
-    ${lx && lx.exf ? `<div class="lbl" style="margin-top:18px">Example</div><div class="exr"><div><b>${morphText(lx.exf, false)}</b><span>${esc(lx.exe || "")}</span></div>${spk(lx.exf)}</div>` : ""}
+    ${lx && lx.exf ? `<div class="lbl" style="margin-top:18px">Example</div><div class="exr"><div><b>${morphText(lx.exf, false)}</b><span>${tr(lx.exe)}</span></div>${spk(lx.exf)}</div>` : ""}
     <div class="lbl" style="margin-top:18px">Word by word</div>
     <div class="chips" style="margin-top:8px">${words.map(x => `<button class="rc" data-word="${esc(x)}">${esc(x)}</button>`).join("")}</div>
     <div class="row" style="margin-top:18px">${cid ? `<button class="btn pri" data-addcard="${esc(cid)}">${SRS.has(cid) ? icon("check") + " In review" : icon("plus") + " Add to review"}</button>` : ""}<a class="btn" data-fromword="${esc(p)}" href="#/tools/xray/${encodeURIComponent(p)}">X-ray</a></div>`);
@@ -579,11 +609,11 @@ function openWord(w) {
     <div class="row between" style="margin-top:10px"><h2 style="margin:0">${partsHTML(a.parts)}</h2>${playBtn(a.word)}</div>
     ${a.parts.length > 1 ? `<div class="chips" style="margin-top:10px">${a.parts.filter(p => p.k).map(p => `<span class="tg ${({ case: "c", verb: "v", poss: "p", clit: "k" })[p.k]}">-${esc(p.t)} · ${esc((p.label || "").split(" · ")[0] || p.k)}</span>`).join("")}</div>` : ""}
     ${a.hits.length ? a.hits.slice(0, 3).map(h => `<div class="exr"><div><b>${esc(h.lemma)}</b><span>${esc(h.en || "")}${h.label ? " · " + esc(h.label) : ""}</span></div>${spk(h.lemma)}</div>`).join("") : `<p class="muted" style="margin-top:14px">This word isn't in the dictionary yet. Its parts are a best guess.</p>`}
-    ${lx && lx.exf ? `<div class="lbl" style="margin-top:18px">Example</div><div class="exr"><div><b>${morphText(lx.exf, false)}</b><span>${esc(lx.exe || "")}</span></div>${spk(lx.exf)}</div>` : ""}
+    ${lx && lx.exf ? `<div class="lbl" style="margin-top:18px">Example</div><div class="exr"><div><b>${morphText(lx.exf, false)}</b><span>${tr(lx.exe)}</span></div>${spk(lx.exf)}</div>` : ""}
     ${(() => { const o = hit && a.word !== String(lem).toLowerCase() ? stemOfForm(a.word, lem) : null; return o ? `<div class="note" style="margin-top:14px"><b>${esc(a.word)}</b> is built on the ${esc(o.en)} <b>${esc(o.st)}-</b> (${esc(o.fi)}).</div>` : ""; })()}
     ${stemBlock(lem) ? `<div style="margin-top:18px">${stemBlock(lem)}</div>` : ""}
     ${forms.length ? `<div class="lbl" style="margin-top:18px">Key forms</div>${forms.map(([k, v]) => `<div class="fr"><span>${k}</span><b>${esc(v)}</b>${spk(v)}</div>`).join("")}` : ""}
-    ${exs.map(p => `<div class="exr"><div><b>${morphText(p.fi, false)}</b><span>${esc(p.en)}</span></div>${spk(p.fi)}</div>`).join("")}
+    ${exs.map(p => `<div class="exr"><div><b>${morphText(p.fi, false)}</b><span>${tr(p.en)}</span></div>${spk(p.fi)}</div>`).join("")}
     <div class="row" style="margin-top:18px">${cid ? `<button class="btn pri" data-addcard="${esc(cid)}">${SRS.has(cid) ? icon("check") + " In review" : icon("plus") + " Add to review"}</button>` : ""}
     ${infl || verb ? `<a class="btn" data-fromword="${esc(w)}" href="#/tools/inflect/${encodeURIComponent(lem)}">All forms ${icon("arr")}</a>` : ""}<a class="btn" data-fromword="${esc(w)}" href="#/tools/xray/${encodeURIComponent(a.word)}">X-ray</a></div>`);
 }
@@ -620,6 +650,7 @@ function afterRender() {
   $$(".dock a").forEach(a => a.classList.toggle("on", sec(a.dataset.sec)));
   placeDock(); window.scrollTo(0, 0);
   for (const f of AFTER.splice(0)) { try { f(); } catch (err) { showRenderError(err); } }
+  if (S.onboarded && !S.settings.enTip && enHidden() && $("#main .tr")) { S.settings.enTip = 1; save(); toast("English is covered now. Tap a grey bar to see it, or EN at the top to show all."); }
   $("#streakN").textContent = streak();
   const due = SRS.dueCount(); const b = $("#dueBadge"); b.textContent = due > 99 ? "99+" : due; b.classList.toggle("hidden", !due);
 }

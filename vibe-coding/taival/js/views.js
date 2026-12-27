@@ -100,7 +100,7 @@ route(/^\/today$/, () => {
         ${LV.map((l, i) => `<a class="st ${i < lvi ? "done" : i === lvi ? "here" : ""}" href="#/path#${l}"><div class="d">${l}</div><small${i === lvi ? ' style="color:var(--ink)"' : ""}>${LEVEL_CAN[l]}</small></a>`).join("")}</div>
     </div>
     ${sod ? `<a class="tile t-4 pad rise d4" href="#/learn/phrases/${sod.id}" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
-      <div><div class="lbl">Sentence of the day</div><div class="fi-line" style="font-size:22px;margin-top:10px">${morphText(sod.fi, false)}</div><div class="mono sp" style="font-size:13px;margin-top:6px">${esc(sod.pu)}</div><div class="dim" style="font-size:13px;margin-top:4px">${esc(sod.en)}</div></div>
+      <div><div class="lbl">Sentence of the day</div><div class="fi-line" style="font-size:22px;margin-top:10px">${morphText(sod.fi, false)}</div><div class="mono sp" style="font-size:13px;margin-top:6px">${esc(sod.pu)}</div><div class="dim" style="font-size:13px;margin-top:4px">${tr(sod.en, "in")}</div></div>
       <div class="row between">${playBtn(sod.fi)}<span class="muted" style="font-size:13px">Explore ${icon("arr", "s")}</span></div></a>` : ""}
     <div class="tile t-4 pad rise d5"><div class="lbl">Today's route</div><div style="margin-top:8px">
       ${[["01", "Review", nRev + " cards due", "var(--red)", "var(--redA)"], ["02", "New", nNew + " words and phrases", "var(--green)", "var(--greenA)"], ["03", "Grammar", (u.g[0] && GBY[u.g[0]] ? GBY[u.g[0]].te.split(" — ")[0] : "Drills"), "var(--blue)", "var(--blueA)"], ["04", "Listening", "Dictation", "var(--amber)", "var(--amberA)"], ["05", "Speaking", "Shadow a line", "var(--violet)", "var(--violetA)"]]
@@ -175,6 +175,8 @@ route(/^\/learn\/grammar$/, () => {
     <div class="grid gauto">${list.map(chapterCard).join("")}</div>`;
 });
 const TONE = { key: "The rule", tip: "Shortcut", warn: "Watch out", yki: "For the YKI exam", spoken: "In speech" };
+/* table columns that hold translations, by their English heading */
+const TR_HEAD = /^(Meaning|Feel|English|Translation)$/;
 function cell(x, lang) { if (x == null) return ""; if (typeof x === "string") return star(x); return star(lang === "f" ? (x.f || x.e) : (x.e || x.f)); }
 function renderBlock(b, lang, ci) {
   const t = x => lang === "f" ? (x.f || x.e || "") : (x.e || x.f || "");
@@ -185,11 +187,11 @@ function renderBlock(b, lang, ci) {
     case "table": {
       const head = (b.head || []).map(h => lang === "f" ? h : (C.headEn[h] || h));
       return `<div class="tblw"><table class="tbl">${b.ce || b.cf ? `<caption>${esc(lang === "f" ? (b.cf || b.ce) : (b.ce || b.cf))}</caption>` : ""}<thead><tr>${head.map(h => `<th>${esc(fe(h))}</th>`).join("")}</tr></thead>
-        <tbody>${b.rows.map(r => `<tr>${r.map((x, i) => `<td class="${i === 0 && typeof x === "string" ? "fi" : ""}">${cell(x, lang)}${i === 0 && typeof x === "string" && x.length < 30 ? " " + spk(x.replace(/\*/g, "")) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>
+        <tbody>${b.rows.map(r => `<tr>${r.map((x, i) => `<td class="${i === 0 && typeof x === "string" ? "fi" : ""}">${lang === "e" && i && TR_HEAD.test(fe(head[i])) ? trH(cell(x, lang)) : cell(x, lang)}${i === 0 && typeof x === "string" && x.length < 30 ? " " + spk(x.replace(/\*/g, "")) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>
         ${b.ne || b.nf ? `<div class="tnote">${esc(lang === "f" ? (b.nf || b.ne) : (b.ne || b.nf))}</div>` : ""}</div>`;
     }
-    case "ex": return `<div class="exl">${b.items.map(x => `<div class="exi">${playBtn(x.f, "", { wave: false })}<div><div class="f">${morphText(x.f)}</div><div class="e">${esc(x.e)}</div>${x.n ? `<div class="n">${esc(x.n)}</div>` : ""}</div></div>`).join("")}</div>`;
-    case "pair": return `${b.ce ? `<div class="lbl">${esc(lang === "f" ? b.cf : b.ce)}</div>` : ""}<div class="pairs">${b.items.map(p => `<div class="pairc"><b>${esc(p.a)}</b>${spk(p.a)}<span>${esc(lang === "f" ? p.af : p.ae)}</span><span></span><b>${esc(p.b)}</b>${spk(p.b)}<span>${esc(lang === "f" ? p.bf : p.be)}</span></div>`).join("")}</div>`;
+    case "ex": return `<div class="exl">${b.items.map(x => `<div class="exi">${playBtn(x.f, "", { wave: false })}<div><div class="f">${morphText(x.f)}</div><div class="e">${tr(x.e)}</div>${x.n ? `<div class="n">${esc(x.n)}</div>` : ""}</div></div>`).join("")}</div>`;
+    case "pair": { const words = b.items.every(p => !/\s/.test(p.a)); /* single words carry a translation, sentences an explanation */ return `${b.ce ? `<div class="lbl">${esc(lang === "f" ? b.cf : b.ce)}</div>` : ""}<div class="pairs">${b.items.map(p => `<div class="pairc"><b>${esc(p.a)}</b>${spk(p.a)}<span>${lang === "f" ? esc(p.af) : words ? tr(p.ae) : esc(p.ae)}</span><span></span><b>${esc(p.b)}</b>${spk(p.b)}<span>${lang === "f" ? esc(p.bf) : words ? tr(p.be) : esc(p.be)}</span></div>`).join("")}</div>`; }
     case "steps": return `${b.ce ? `<div class="lbl">${esc(lang === "f" ? b.cf : b.ce)}</div>` : ""}<div class="stepl">${b.items.map(s => `<div class="stepi"><div><div>${esc(t(s))}</div>${s.ex ? `<div class="x">${esc(s.ex)}</div>` : ""}</div></div>`).join("")}</div>`;
     case "wheel": return `<div class="vh"><div><b class="c">a o u</b><span class="muted">back vowels → endings with a: talossa</span></div><div><b class="v">ä ö y</b><span class="muted">front vowels → endings with ä: kylässä</span></div><div><b>e i</b><span class="muted">neutral → if alone, front: tiellä</span></div></div>`;
     case "tree": return `<div class="tblw"><table class="tbl"><caption>The six verb types</caption><thead><tr><th>Type</th><th>Ending</th><th>Model</th><th>I …</th></tr></thead><tbody>${(C.verbTypes || []).filter(v => v.vt <= 6).slice(0, 6).map(v => `<tr><td class="fi">${v.vt}</td><td>${esc((v.te || "").split("—")[1] || v.te)}</td><td class="fi">${esc(v.model)} ${spk(v.model)}</td><td>${esc(v.pres ? v.pres.min : "")}</td></tr>`).join("")}</tbody></table></div>`;
@@ -242,7 +244,7 @@ route(/^\/learn\/grammar\/([\w-]+)$/, id => {
 function wordCard(w) {
   const st = SRS.status("w:" + w.fi);
   return `<div class="tile wcard" data-word="${esc(w.fi)}" style="cursor:pointer"><div class="row between"><span class="st-dot ${st}" title="${st}"></span>${levelChip(w.lvl)}</div>
-    ${PICS[w.fi] ? picImg(w.fi, "wcpic") : `<span class="wcpic wcmono lv-${w.lvl}" aria-hidden="true">${esc(w.fi.charAt(0).toUpperCase())}</span>`}<div class="row between" style="flex-wrap:nowrap"><div class="w">${esc(w.fi)}</div>${spk(w.fi)}</div><div class="m">${esc(w.en)}</div>${stemChips(w.fi, { max: 2 }) ? `<div class="wcstem">${stemChips(w.fi, { max: 2 })}</div>` : ""}${w.exf ? `<div class="ex">${esc(w.exf)}</div>` : ""}</div>`;
+    ${PICS[w.fi] ? picImg(w.fi, "wcpic") : `<span class="wcpic wcmono lv-${w.lvl}" aria-hidden="true">${esc(w.fi.charAt(0).toUpperCase())}</span>`}<div class="row between" style="flex-wrap:nowrap"><div class="w">${esc(w.fi)}</div>${spk(w.fi)}</div><div class="m">${trq(w.en, CUR.startsWith("/learn/words") ? wf.q : "", "in")}</div>${stemChips(w.fi, { max: 2 }) ? `<div class="wcstem">${stemChips(w.fi, { max: 2 })}</div>` : ""}${w.exf ? `<div class="ex">${esc(w.exf)}</div>` : ""}</div>`;
 }
 let wf = { lvl: "all", t: "all", q: "", st: "all", n: 60 };
 /* topic tiles, shown while nothing is filtered */
@@ -333,13 +335,13 @@ const SIT_CAT = { arki: "Everyday", terveys: "Health", asuminen: "Housing", "ty�
 function sitCard(s) { return `<a class="tile pad" href="#/learn/dialogues/${s.id}" style="display:flex;flex-direction:column;gap:8px;min-height:140px"><div class="row between"><span class="tg">${SIT_CAT[s.cat] || s.cat}</span>${levelChip(s.lvl)}</div><b style="font-size:17px">${esc(s.te)}</b><span class="muted" style="font-size:13px">${esc(s.tf)}</span></a>`; }
 route(/^\/learn\/dialogues$/, () => ph("Dialogues", `${C.situations.length} real situations in Finland, from the supermarket till to a salary negotiation, a Kela appeal and a radio debate. Listen, read the spoken version, then practise your part.`, "", `<a href="#/learn">Learn</a> / Dialogues`) +
   LV.filter(l => C.situations.some(s => s.lvl === l)).map(l => `<h2 class="sec">${levelChip(l)} ${({ A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced", C2: "Mastery" })[l]}</h2><div class="grid gauto">${C.situations.filter(s => s.lvl === l).map(sitCard).join("")}</div>`).join(""));
-let dlg = { en: true, pu: true, mask: false };
+let dlg = { pu: true, mask: false };
 route(/^\/learn\/dialogues\/([\w-]+)$/, id => {
   const s = C.situations.find(x => x.id === id); if (!s) return ph("Dialogue not found", "");
   const me = s.turns[1] ? s.turns[1].w : "B";
   return ph(esc(s.te), esc(s.se), `<div class="row" id="dlgctl" data-sit="${id}">${dlgControls()}</div>`, `<a href="#/learn">Learn</a> / <a href="#/learn/dialogues">Dialogues</a> / ${s.lvl}`) +
-    `<div class="filters rise"><button class="btn sm" data-dlg="en">${dlg.en ? icon("check", "s") : ""} English</button><button class="btn sm" data-dlg="pu">${dlg.pu ? icon("check", "s") : ""} Spoken forms</button><button class="btn sm ${dlg.mask ? "pri" : ""}" data-dlg="mask">${icon("mic", "s")} Practise my part</button></div>
-    <div class="tile pad-l rise d1"><div class="chat">${s.turns.map((t, i) => `<div class="bub ${t.w === me ? "me mine" : "them"} ${dlg.mask && t.w === me ? "masked" : ""}" data-turn="${i}"><div class="who"><span>${esc(t.r)}</span>${spk(t.f)}</div><div class="f">${morphText(t.f)}</div>${dlg.pu && t.pu && norm(t.pu) !== norm(t.f) ? `<div class="pu">${esc(t.pu)} <button class="mini-spk" data-say="${esc(t.pu)}" aria-label="Listen to spoken">${icon("mic")}</button></div>` : ""}${dlg.en ? `<div class="e">${esc(t.e)}</div>` : ""}</div>`).join("")}</div></div>
+    `<div class="filters rise"><button class="btn sm" data-dlg="pu">${dlg.pu ? icon("check", "s") : ""} Spoken forms</button><button class="btn sm ${dlg.mask ? "pri" : ""}" data-dlg="mask">${icon("mic", "s")} Practise my part</button></div>
+    <div class="tile pad-l rise d1"><div class="chat">${s.turns.map((t, i) => `<div class="bub ${t.w === me ? "me mine" : "them"} ${dlg.mask && t.w === me ? "masked" : ""}" data-turn="${i}"><div class="who"><span>${esc(t.r)}</span>${spk(t.f)}</div><div class="f">${morphText(t.f)}</div>${dlg.pu && t.pu && norm(t.pu) !== norm(t.f) ? `<div class="pu">${esc(t.pu)} <button class="mini-spk" data-say="${esc(t.pu)}" aria-label="Listen to spoken">${icon("mic")}</button></div>` : ""}<div class="e">${tr(t.e)}</div></div>`).join("")}</div></div>
     ${dlg.mask ? `<p class="dim" style="text-align:center;margin-top:10px;font-size:13px">Say your line out loud, then tap the blurred bubble to check. With Play all, the audio pauses on your lines so you can speak, then reveals them.</p>` : ""}
     ${(s.key || []).length ? `<h2 class="sec">Key phrases</h2><div class="stack">${s.key.map(k => sentenceCard({ fi: k.f, en: k.e, pu: k.pu, lit: k.lit, note: k.ne || k.nf, lvl: s.lvl })).join("")}</div>` : ""}
     ${s.ne ? `<h2 class="sec">Good to know</h2><div class="tile pad muted" style="line-height:1.7">${esc(s.ne)}</div>` : ""}`;
@@ -352,8 +354,8 @@ route(/^\/learn\/spoken\/([\w-]+)$/, id => {
   const p = SPOKEN_BY[id]; if (!p) return ph("Lesson not found", "");
   return ph(esc(p.te), "", "", `<a href="#/learn">Learn</a> / <a href="#/learn/spoken">Spoken Finnish</a>`) +
     `<div class="chap"><div class="stack"><div class="tile chap-body rise d1"><p>${esc(p.re)}</p></div>
-      <div class="tile pad rise d2"><div class="lbl">Written → spoken</div><div class="tblw" style="margin-top:12px"><table class="tbl"><thead><tr><th>Written</th><th>Spoken</th><th>Note</th></tr></thead><tbody>${(p.pairs || []).map(x => `<tr><td class="fi">${esc(x.k)} ${spk(x.k)}</td><td class="fi sp">${esc(x.p)} ${spk(x.p)}</td><td class="muted">${esc(x.e)}</td></tr>`).join("")}</tbody></table></div></div>
-      <div class="tile pad rise d3"><div class="lbl">In sentences</div><div class="exl" style="margin-top:12px">${(p.exs || []).map(x => `<div class="exi">${playBtn(x.p, "", { spoken: true, wave: false })}<div><div class="f sp">${esc(x.p)}</div><div class="e">${esc(x.k)} ${spk(x.k)}</div><div class="n">${esc(x.e)}</div></div></div>`).join("")}</div></div></div>
+      <div class="tile pad rise d2"><div class="lbl">Written → spoken</div><div class="tblw" style="margin-top:12px"><table class="tbl"><thead><tr><th>Written</th><th>Spoken</th><th>Note</th></tr></thead><tbody>${(p.pairs || []).map(x => `<tr><td class="fi">${esc(x.k)} ${spk(x.k)}</td><td class="fi sp">${esc(x.p)} ${spk(x.p)}</td><td class="muted">${tr(x.e)}</td></tr>`).join("")}</tbody></table></div></div>
+      <div class="tile pad rise d3"><div class="lbl">In sentences</div><div class="exl" style="margin-top:12px">${(p.exs || []).map(x => `<div class="exi">${playBtn(x.p, "", { spoken: true, wave: false })}<div><div class="f sp">${esc(x.p)}</div><div class="e">${esc(x.k)} ${spk(x.k)}</div><div class="n">${tr(x.e)}</div></div></div>`).join("")}</div></div></div>
     <aside class="toc"><div class="tile pad"><div class="lbl">All spoken lessons</div><div style="margin-top:8px">${C.spoken.map(s => `<a href="#/learn/spoken/${s.id}" style="${s.id === id ? "color:var(--spoken)" : ""}">${esc(s.te)}</a>`).join("")}</div></div></aside></div>`;
 });
 
@@ -372,13 +374,13 @@ route(/^\/learn\/idioms(?:\/(\w+))?$/, lvl => {
       <select class="input" style="width:auto" data-idft><option value="all">All themes</option>${C.idiomThemes.map(t => `<option value="${t[0]}" ${idTh === t[0] ? "selected" : ""}>${esc(t[2])}</option>`).join("")}</select>
       <span class="dim" style="font-size:13px">${list.length} shown</span></div>
     <div class="grid g2">${list.map(i => `<div class="tile pad" style="display:flex;flex-direction:column;gap:8px"><div class="row between"><div class="chips">${levelChip(i.lvl)}<span class="tg" style="color:${ID_TYPE_COL[i.type] || "inherit"}">${ID_TYPE[i.type] || i.type}</span>${i.reg === "col" ? '<span class="tg sp">colloquial</span>' : ""}</div>${playBtn(i.fi, "", { wave: false })}</div>
-      <div class="fi-line" style="font-size:22px">${esc(i.fi)}</div>${i.mf ? `<div class="muted" style="font-size:13px;font-style:italic">${esc(i.mf)}</div>` : ""}<div class="mono dim" style="font-size:12px">LIT. ${esc(i.lit)}</div><div>${esc(i.en)}${i.eq && i.eq !== i.en ? ` <span class="dim">· ≈ ${esc(i.eq)}</span>` : ""}</div>
-      ${i.ex ? `<div class="exr" style="margin-top:4px"><div><b style="font-size:15px">${morphText(i.ex.f)}</b><span>${esc(i.ex.e)}</span></div>${spk(i.ex.f)}</div>` : ""}${i.ne ? `<div class="dim" style="font-size:13px">${esc(i.ne)}</div>` : ""}</div>`).join("")}</div>
+      <div class="fi-line" style="font-size:22px">${esc(i.fi)}</div>${i.mf ? `<div class="muted" style="font-size:13px;font-style:italic">${esc(i.mf)}</div>` : ""}<div class="mono dim" style="font-size:12px">LIT. ${tr(i.lit)}</div><div>${trH(`${esc(i.en)}${i.eq && i.eq !== i.en ? ` <span class="dim">· ≈ ${esc(i.eq)}</span>` : ""}`)}</div>
+      ${i.ex ? `<div class="exr" style="margin-top:4px"><div><b style="font-size:15px">${morphText(i.ex.f)}</b><span>${tr(i.ex.e)}</span></div>${spk(i.ex.f)}</div>` : ""}${i.ne ? `<div class="dim" style="font-size:13px">${esc(i.ne)}</div>` : ""}</div>`).join("")}</div>
     ${!list.length ? '<div class="empty">No idioms match these filters.</div>' : ""}`;
 });
 
 /* ================= READING ================= */
-function readerCard(r) { return `<a class="tile pad" href="#/learn/reading/${r.id}" style="display:flex;flex-direction:column;gap:8px;min-height:140px"><div class="row between">${levelChip(r.lvl)}${(S.texts || {})[r.id] ? `<span class="tg c">${icon("check", "s")} read</span>` : ""}</div><b style="font-size:18px">${esc(r.t || r.tf)}</b><span class="muted" style="font-size:13px">${esc(r.te)}</span>${r.genre ? `<span class="tg" style="align-self:flex-start;margin-top:auto">${esc(r.genre)}</span>` : ""}</a>`; }
+function readerCard(r) { return `<a class="tile pad" href="#/learn/reading/${r.id}" style="display:flex;flex-direction:column;gap:8px;min-height:140px"><div class="row between">${levelChip(r.lvl)}${(S.texts || {})[r.id] ? `<span class="tg c">${icon("check", "s")} read</span>` : ""}</div><b style="font-size:18px">${esc(r.t || r.tf)}</b><span class="muted" style="font-size:13px">${tr(r.te, "in")}</span>${r.genre ? `<span class="tg" style="align-self:flex-start;margin-top:auto">${esc(r.genre)}</span>` : ""}</a>`; }
 const YKI_READ = () => C.yki.reading.map(r => ({ id: "yki-" + r.id, lvl: r.lvl, t: r.tf, te: r.te + " · YKI", text: r.text.split(/\n\n+/), gloss: {}, qs: r.qs.filter(q => q.t === "mc" || !q.t), yki: true }));
 route(/^\/learn\/reading$/, () => ph("Reading", "Graded texts from A1 to C2. Tap any word for its meaning and parts. Listen paragraph by paragraph.", "", `<a href="#/learn">Learn</a> / Reading`) +
   LV.filter(l => ADV.readers.some(r => r.lvl === l)).map((l, i) => `<h2 class="sec"${i ? "" : ' style="margin-top:0"'}>${levelChip(l)} ${({ A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced", C2: "Mastery" })[l]}</h2><div class="grid gauto">${ADV.readers.filter(r => r.lvl === l).map(readerCard).join("")}</div>`).join("") + `<h2 class="sec">YKI reading texts</h2><div class="grid gauto">${YKI_READ().map(readerCard).join("")}</div>`);
@@ -387,11 +389,11 @@ route(/^\/learn\/reading\/([\w-]+)$/, id => {
   const r = ADV.readers.find(x => x.id === id) || YKI_READ().find(x => x.id === id); if (!r) return ph("Text not found", "");
   READ_GLOSS = r.gloss || {};
   const tapP = p => esc(p).replace(/[A-Za-zÅÄÖåäöšž-]+/g, w => `<span class="w-tap${READ_GLOSS[w.toLowerCase()] ? " known" : ""}" data-w="${w}">${w}</span>`).replace(/\n/g, "<br>");
-  return ph(esc(r.t), esc(r.te), `<div class="row">${playBtn(r.text.join(" "), "Listen to all")}${playBtn(r.text.join(" "), "Slow", { rate: 0.7, wave: false })}</div>`, `<a href="#/learn">Learn</a> / <a href="#/learn/reading">Reading</a> / ${r.lvl}`) +
+  return ph(esc(r.t), tr(r.te), `<div class="row">${playBtn(r.text.join(" "), "Listen to all")}${playBtn(r.text.join(" "), "Slow", { rate: 0.7, wave: false })}</div>`, `<a href="#/learn">Learn</a> / <a href="#/learn/reading">Reading</a> / ${r.lvl}`) +
     `<div class="chap"><article class="tile chap-body reader rise d1">${r.text.map(p => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:12px"><div style="padding-top:4px">${spk(p)}</div><p>${tapP(p)}</p></div>`).join("")}
       ${(r.qs || []).length ? `<h3>Check your understanding</h3>${r.qs.map((q, i) => `<div class="drill" id="rq-${i}"><div class="q">${esc(q.q)}</div><div class="q-opts">${shuffle((q.opts || []).map((o, j) => [o, j])).map(([o, j]) => `<button class="opt" data-rq="${i}" data-ans="${j}" data-a="${q.a}">${esc(o)}</button>`).join("")}</div>${q.xe ? `<div class="dim hidden" style="margin-top:8px;font-size:13px" data-rqx>${esc(q.xe)}</div>` : ""}</div>`).join("")}` : ""}
       <div class="row" style="margin-top:20px"><button class="btn ok" data-readdone="${r.id}">${icon("check")} Done reading</button></div></article>
-    <aside class="toc"><div class="tile pad"><div class="lbl">Glossary</div><div style="margin-top:10px;display:grid;gap:6px;font-size:13px">${Object.entries(READ_GLOSS).slice(0, 40).map(([k, v]) => `<div class="row between" style="flex-wrap:nowrap"><b>${esc(k)}</b><span class="dim" style="text-align:right">${esc(v)}</span></div>`).join("") || `<span class="dim">Tap any word in the text.</span>`}</div></div></aside></div>`;
+    <aside class="toc"><div class="tile pad"><div class="lbl">Glossary</div><div style="margin-top:10px;display:grid;gap:6px;font-size:13px">${Object.entries(READ_GLOSS).slice(0, 40).map(([k, v]) => `<div class="row between" style="flex-wrap:nowrap"><b>${esc(k)}</b><span class="dim" style="text-align:right">${tr(v)}</span></div>`).join("") || `<span class="dim">Tap any word in the text.</span>`}</div></div></aside></div>`;
 });
 
 /* ================= TOOLS ================= */
@@ -455,7 +457,7 @@ function inflBody(x, kind) {
 }
 function inflHeader(x, kind) {
   const sib = siblings(x, kind).slice(0, 10);
-  return `<div class="row between" style="margin:6px 0 14px;align-items:flex-end"><div class="row" style="gap:16px;flex-wrap:nowrap">${x.predicted ? "" : picImg(x.w, "ihpic")}<div><div class="fi-big">${esc(x.w)}</div><div class="muted" style="margin-top:4px">${esc(x.en || "")}</div></div></div><div class="row" style="gap:10px"><button class="btn sm" data-iextoggle aria-pressed="${localStorage.getItem("taival.iex") !== "off"}">${localStorage.getItem("taival.iex") === "off" ? "Show" : "Hide"} examples</button>${playBtn(x.w)}</div></div>
+  return `<div class="row between" style="margin:6px 0 14px;align-items:flex-end"><div class="row" style="gap:16px;flex-wrap:nowrap">${x.predicted ? "" : picImg(x.w, "ihpic")}<div><div class="fi-big">${esc(x.w)}</div><div class="muted" style="margin-top:4px">${tr(x.en)}</div></div></div><div class="row" style="gap:10px"><button class="btn sm" data-iextoggle aria-pressed="${localStorage.getItem("taival.iex") !== "off"}">${localStorage.getItem("taival.iex") === "off" ? "Show" : "Hide"} examples</button>${playBtn(x.w)}</div></div>
     <div class="chips" style="margin-bottom:12px"><span class="tg" style="color:${POS_COL[kind]}">${POS_NAME[kind]}</span><span class="tg">${esc(typeName(x, kind))}</span>${gradeText(x) ? `<span class="tg">Gradation ${esc(gradeText(x))}</span>` : `<span class="tg dim">No gradation</span>`}${x.lvl ? levelChip(x.lvl) : ""}${x.predicted ? `<span class="tg" style="color:var(--amber)">Predicted</span>` : ""}</div>
     ${stemsOf(x.w).length ? `<div class="tile pad" style="margin-bottom:14px">${stemBlock(x.w)}</div>` : ""}
     <div class="tile pad" style="margin-bottom:14px"><div class="lbl">The rule for this type</div><p style="margin-top:6px">${esc(typeRule(x, kind))}${gradeText(x) ? ` Consonant gradation ${esc(gradeText(x))}: the strong form appears in open syllables, the weak one in closed syllables (${kind === "verb" ? esc(first(x.pres[2]) + " → " + first(x.pres[0])) : esc(first(x.sg.nom) + " → " + first(x.sg.gen))}).` : ""}</p>
@@ -506,14 +508,14 @@ route(/^\/tools\/inflect(?:\/(.+))?$/, w => {
 
 const xrayHTML = a => `<div class="xray-out">${a.parts.map(p => `<div class="morph"><b class="${p.k ? ({ case: "c", verb: "v", poss: "p", clit: "k" })[p.k] : ""}">${esc(p.t)}</b><span>${esc(p.k ? (p.label || p.k).split(" · ")[0] : "vartalo · stem")}</span></div>`).join(`<div style="align-self:center;color:var(--ink3)">+</div>`)}</div>
   ${(() => { const h = a.hits[0]; if (!h || !stemsOf(h.lemma).length) return ""; const o = stemOfForm(a.word, h.lemma); return `<div class="tile pad" style="margin-top:14px">${o && a.word !== h.lemma.toLowerCase() ? `<p style="margin-bottom:10px"><b>${esc(a.word)}</b> uses the ${esc(o.en)} <b>${esc(o.st)}-</b> of <b>${esc(h.lemma)}</b>.</p>` : ""}${stemBlock(h.lemma)}</div>`; })()}
-  <div style="margin-top:18px">${a.hits.length ? a.hits.slice(0, 4).map(h => `<div class="exr"><div><b>${esc(h.lemma)}</b><span>${esc(h.en || "")} · ${esc(h.label || "")}</span></div>${spk(h.lemma)}</div>`).join("") : `<p class="muted">Not in the dictionary. The split above is a best guess from the endings.</p>`}</div>
+  <div style="margin-top:18px">${a.hits.length ? a.hits.slice(0, 4).map(h => `<div class="exr"><div><b>${esc(h.lemma)}</b><span>${tr(h.en)} · ${esc(h.label || "")}</span></div>${spk(h.lemma)}</div>`).join("") : `<p class="muted">Not in the dictionary. The split above is a best guess from the endings.</p>`}</div>
   ${a.guess ? `<p class="dim" style="font-size:13px;margin-top:10px">This analysis is a guess based on common endings. Words that happen to end like a case ending (kissa, Helsinki) can fool it.</p>` : ""}`;
 route(/^\/tools\/xray(?:\/(.+))?$/, w => {
   const words = w ? String(w).trim().split(/\s+/).filter(Boolean) : [];
   const lx = words.length > 1 ? LEX.get(String(w).trim().toLowerCase()) : null;
   return backBtn() + ph("Word X-ray", "Type any Finnish word or phrase. Taival splits each word into its stem and endings and tells you what each part does.", "", `<a href="#/learn">Learn</a> / Tools / X-ray`) +
     `<div class="tile pad-l rise"><div class="inrow" style="margin-top:0"><div class="field big"><input id="xin" value="${esc(w || "")}" placeholder="talossanikin" autocomplete="off" spellcheck="false"></div><button class="btn pri" style="height:58px" data-xray>${icon("scan")} X-ray</button></div>
-      ${lx ? `<p class="muted" style="margin-top:16px"><b>${esc(lx.fi)}</b> · ${esc(lx.en)}</p>` : ""}
+      ${lx ? `<p class="muted" style="margin-top:16px"><b>${esc(lx.fi)}</b> · ${tr(lx.en)}</p>` : ""}
       ${words.length ? words.map((x, i) => `${words.length > 1 ? `<div class="lbl" style="margin-top:${i ? 28 : 18}px">Word ${i + 1} · ${esc(x)}</div>` : ""}${xrayHTML(analyze(x))}`).join("") :
       `<div class="chips" style="margin-top:16px">${["talossanikin", "kirjastakaan", "autollammeko", "kaupungissa", "puhuimme", "kahvia"].map(x => `<a class="rc" href="#/tools/xray/${x}">${x}</a>`).join("")}</div>`}</div>`;
 });
@@ -586,22 +588,22 @@ route(/^\/yki\/writing\/(\w+)$/, id => {
   const t = C.yki.writing.find(x => x.id === id); if (!t) return ph("Task not found", "");
   const key = "yki-w-" + id;
   return ph(esc(t.te), "", "", `<a href="#/yki">YKI</a> / <a href="#/yki/writing">Writing</a>`) +
-    `<div class="chap"><div class="tile pad-l rise"><div class="box key"><span class="lbl">Tehtävä</span>${esc(t.pf)}</div><p class="muted" style="margin-top:12px">${esc(t.pe)}</p>
+    `<div class="chap"><div class="tile pad-l rise"><div class="box key"><span class="lbl">Tehtävä</span>${esc(t.pf)}</div><p class="muted" style="margin-top:12px">${tr(t.pe)}</p>
       <textarea class="input" id="ytext" style="margin-top:16px" data-store="${key}" placeholder="Kirjoita tähän…">${esc(localStorage.getItem(key) || "")}</textarea>
       <div class="row between" style="margin-top:8px"><span class="dim" id="wc">0 words</span><span class="dim">Target: ${esc(t.words || "")}</span></div>
       <div class="row" style="margin-top:16px"><button class="btn" data-reveal="cl">${icon("check")} Checklist</button><button class="btn" data-reveal="model">${icon("eye")} Model answer</button></div>
-      <div class="hidden" id="cl" style="margin-top:14px">${(t.checklist || []).map(c => `<div class="exr"><div><b style="font-size:15px">${esc(c.f)}</b><span>${esc(c.e)}</span></div></div>`).join("")}</div>
+      <div class="hidden" id="cl" style="margin-top:14px">${(t.checklist || []).map(c => `<div class="exr"><div><b style="font-size:15px">${esc(c.f)}</b><span>${tr(c.e)}</span></div></div>`).join("")}</div>
       <div class="hidden note" id="model" style="margin-top:14px;white-space:pre-line">${esc(typeof t.model === "string" ? t.model : (t.model && (t.model.f || t.model.text)) || "")}</div></div>
     <aside class="toc"><div class="tile pad"><div class="lbl">Tips</div><p class="muted" style="font-size:13px;margin-top:8px">Write first, then open the checklist. Your text is saved in this browser while you work.</p></div></aside></div>`;
 });
 route(/^\/yki\/speaking\/(\w+)$/, id => {
   const t = C.yki.speaking.find(x => x.id === id); if (!t) return ph("Task not found", "");
   return ph(esc(t.te), "", "", `<a href="#/yki">YKI</a> / <a href="#/yki/speaking">Speaking</a>`) +
-    `<div class="chap"><div class="tile pad-l rise"><div class="box key"><span class="lbl">Tehtävä</span>${esc(t.pf)} ${spk(t.pf)}</div><p class="muted" style="margin-top:12px">${esc(t.pe)}</p>
+    `<div class="chap"><div class="tile pad-l rise"><div class="box key"><span class="lbl">Tehtävä</span>${esc(t.pf)} ${spk(t.pf)}</div><p class="muted" style="margin-top:12px">${tr(t.pe)}</p>
       <div class="row between" style="margin-top:22px"><div><div class="lbl" id="tlabel">Ready</div><div class="timer" id="timer">${t.prep || 60}s</div></div>
       <div class="row"><button class="btn pri" data-yspeak="${t.prep || 60},${t.talk || 90}">${icon("clock")} Start: prepare, then speak</button>${SR ? `<button class="btn" data-ytrans>${icon("mic")} Transcribe me</button>` : ""}</div></div>
       <div class="note hidden" id="ytr" style="margin-top:16px"></div></div>
-    <aside class="toc"><div class="tile pad"><div class="lbl">Useful phrases</div>${(t.hints || []).map(h => `<div class="exr"><div><b style="font-size:14px">${esc(h.f)}</b><span>${esc(h.e)}</span></div>${spk(h.f)}</div>`).join("")}</div></aside></div>`;
+    <aside class="toc"><div class="tile pad"><div class="lbl">Useful phrases</div>${(t.hints || []).map(h => `<div class="exr"><div><b style="font-size:14px">${esc(h.f)}</b><span>${tr(h.e)}</span></div>${spk(h.f)}</div>`).join("")}</div></aside></div>`;
 });
 
 /* ================= ME / PROGRESS ================= */
@@ -628,7 +630,7 @@ function memoryHTML() {
       ${weak.length ? weak.map(([c, m]) => `<a class="mbar" href="#/learn/grammar/${c.id}" style="text-decoration:none;color:inherit"><span class="lv-${c.lvl}" style="min-width:64px">${c.lvl}·${c.n}</span><div style="flex:1;min-width:0"><div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.te.split(" — ")[0])}</div><div class="pbar" style="margin-top:4px"><i style="width:${m.m * 100}%"></i></div></div><span class="dim" style="font-size:12px;white-space:nowrap">${pct(m.m)}${m.acc != null ? " · " + pct(m.acc) + " right" : ""}</span></a>`).join("")
         : `<p class="muted" style="margin-top:10px;font-size:14px">Study a grammar chapter and do its drills. Each chapter's mastery is the share of its drills you'd recall right now, and the daily session adds extra practice for chapters below 60%.</p>`}</div></div>
   <div class="tile pad rise" style="margin-top:14px"><div class="row between"><span class="lbl">Leeches · forgotten ${SRS.LEECH}+ times</span><span class="tg">${lc.length}</span></div>
-    ${lc.length ? `<p class="muted" style="margin-top:8px;font-size:14px">Repeating a leech rarely fixes it. Taival re-teaches these before testing. You can also start one again from scratch, or set it aside for now.</p>${lc.slice(0, 30).map(id => { const c = SRS.get(id), [a, b] = cardLabel(id); return `<div class="set"><div><b>${esc(a)}</b><small>${esc(b)} · ${c.lapses} lapses${c.susp ? " · set aside" : ""}</small></div><div class="row"><button class="btn sm" data-relearn="${esc(id)}">${icon("refresh", "s")} Learn again</button><button class="btn sm" data-suspend="${esc(id)}">${c.susp ? "Bring back" : "Set aside"}</button></div></div>`; }).join("")}`
+    ${lc.length ? `<p class="muted" style="margin-top:8px;font-size:14px">Repeating a leech rarely fixes it. Taival re-teaches these before testing. You can also start one again from scratch, or set it aside for now.</p>${lc.slice(0, 30).map(id => { const c = SRS.get(id), [a, b] = cardLabel(id); return `<div class="set"><div><b>${esc(a)}</b><small>${id[0] === "g" ? esc(b) : tr(b)} · ${c.lapses} lapses${c.susp ? " · set aside" : ""}</small></div><div class="row"><button class="btn sm" data-relearn="${esc(id)}">${icon("refresh", "s")} Learn again</button><button class="btn sm" data-suspend="${esc(id)}">${c.susp ? "Bring back" : "Set aside"}</button></div></div>`; }).join("")}`
       : `<p class="muted" style="margin-top:8px;font-size:14px">No leeches. A card becomes a leech when you forget it ${SRS.LEECH} times in real reviews.</p>`}</div>`;
 }
 document.addEventListener("click", e => {
@@ -655,6 +657,7 @@ route(/^\/me$/, () => {
       <div class="set"><div><b>Daily session</b><small>How long the Start button plans for.</small></div><div class="seg" data-set="minutes">${[5, 10, 15, 20, 30].map(m => `<button class="${S.settings.minutes === m ? "on" : ""}" data-v="${m}">${m} min</button>`).join("")}</div></div>
       <div class="set"><div><b>New items per day</b><small>Words and phrases introduced each day. 10 is a steady pace.</small></div><div class="seg" data-set="newPerDay">${[5, 10, 15, 20, 30].map(m => `<button class="${S.settings.newPerDay === m ? "on" : ""}" data-v="${m}">${m}</button>`).join("")}</div></div>
       <div class="set"><div><b>Target recall</b><small>Higher means more reviews but fewer lapses. 90% is the research-backed default.</small></div><div class="seg" data-set="retention">${[0.85, 0.9, 0.95].map(m => `<button class="${S.settings.retention === m ? "on" : ""}" data-v="${m}">${Math.round(m * 100)}%</button>`).join("")}</div></div>
+      <div class="set"><div><b>English translations</b><small>Hidden until you tap them, or always shown. The EN button at the top and the E key do the same.</small></div><div class="seg" data-set="en"><button class="${enHidden() ? "on" : ""}" data-v="hide">Tap to show</button><button class="${enHidden() ? "" : "on"}" data-v="show">Always show</button></div></div>
       <div class="set"><div><b>Sentence display</b><small>Default view for sentence cards.</small></div><div class="seg" data-set="gloss"><button class="${S.settings.gloss === "all" ? "on" : ""}" data-v="all">Full</button><button class="${S.settings.gloss === "nog" ? "on" : ""}" data-v="nog">No gloss</button><button class="${S.settings.gloss === "clean" ? "on" : ""}" data-v="clean">Written only</button></div></div>
       <div class="set"><div><b>Speech speed</b><small>Normal speed for all audio.</small></div><div class="seg" data-set="rate">${[0.8, 0.95, 1.1].map(m => `<button class="${S.settings.rate === m ? "on" : ""}" data-v="${m}">${m === 0.8 ? "Slower" : m === 0.95 ? "Normal" : "Faster"}</button>`).join("")}</div></div>
       <div class="set"><div><b>Voice</b><small>${esc(voiceNote())}</small></div><div class="row"><div class="seg" data-set="voiceGender"><button class="${(S.settings.voiceGender || "female") === "female" ? "on" : ""}" data-v="female">Female</button><button class="${S.settings.voiceGender === "male" ? "on" : ""}" data-v="male">Male</button></div>${VOICES.length > 1 ? `<select class="input" style="width:auto" data-setvoice><option value="">Best available</option>${VOICES.map(v => `<option value="${esc(v.name)}" ${S.settings.voice === v.name ? "selected" : ""}>${esc(v.name.replace(/^Microsoft |^Google /, "").replace(/ - Finnish.*$/, ""))}${voiceGender(v) ? " · " + voiceGender(v) : ""}</option>`).join("")}</select>` : ""}<button class="btn sm" data-say="Hei! Tervetuloa oppimaan suomea.">Test</button></div></div>
@@ -674,7 +677,7 @@ function menuHTML() {
   return `<div class="brand" style="font-size:20px"><div class="mark"></div>taival</div>
     <p class="muted" style="font-size:13px;margin-top:8px">Every part of the course. Tip: press <kbd>Ctrl K</kbd> or <kbd>/</kbd> to search.</p>
     ${SITE_MENU.map(([sec, items]) => `<div class="menu-sec"><div class="lbl">${sec}</div><div class="menu-grid">${items.map(([t, h, ic]) => `<a class="mi${here === h ? " on" : ""}" href="${h}" data-menulink>${icon(ic, "s")}${esc(t)}</a>`).join("")}</div></div>`).join("")}
-    <div class="row" style="margin-top:24px"><button class="btn sm" id="themeBtn2">${icon(S.settings.theme === "dark" ? "sun" : "moon", "s")} ${S.settings.theme === "dark" ? "Light mode" : "Dark mode"}</button></div>
+    <div class="row" style="margin-top:24px"><button class="btn sm" id="themeBtn2">${icon(S.settings.theme === "dark" ? "sun" : "moon", "s")} ${S.settings.theme === "dark" ? "Light mode" : "Dark mode"}</button><button class="btn sm" id="enBtn2">${icon("eye", "s")} ${enHidden() ? "Show all English" : "Hide English"}</button></div>
     <p class="dim" style="font-size:12px;margin-top:20px">© ${COPY_YEAR} ${esc(COPY_HOLDER)}. All rights reserved.</p>`;
 }
 function footerHTML() {
