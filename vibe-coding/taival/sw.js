@@ -2,7 +2,7 @@
    App files: network first (always fresh when online), cache fallback when offline.
    Pictures, recorded audio and fonts: cache first, in a media cache that survives app updates.
    Bump VERSION with every published change: open pages reload themselves only when it changes. */
-const VERSION = "taival-202612271030";
+const VERSION = "taival-202612301100";
 const MEDIA = "taival-media-v1";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
