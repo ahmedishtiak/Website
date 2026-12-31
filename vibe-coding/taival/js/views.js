@@ -164,7 +164,7 @@ route(/^\/learn$/, () => ph(`Learn <span class="grad">anything</span>`, "Everyth
 /* ================= GRAMMAR ================= */
 function chapterCard(c) {
   const read = S.read[c.id];
-  return `<a class="tile chapcard" href="#/learn/grammar/${c.id}"><div class="row between"><span class="tg lv-${c.lvl}">${c.lvl} · ${c.n}</span>${read ? `<span class="tg c">${icon("check", "s")} studied</span>` : ""}</div><div class="t">${esc(c.te)}</div><div class="h">${esc(c.he)}</div></a>`;
+  return `<a class="tile chapcard" href="#/learn/grammar/${c.id}"><div class="row between"><span class="tg lv-${c.lvl}">${c.lvl} · ${c.n}</span>${read ? `<span class="tg c">${icon("check", "s")} studied</span>` : ""}</div><div class="t">${twoLines(c.te)}</div><div class="h">${twoLines(c.he)}</div></a>`;
 }
 let gFilter = "all";
 route(/^\/learn\/grammar$/, () => {
@@ -176,12 +176,12 @@ route(/^\/learn\/grammar$/, () => {
 });
 const TONE = { key: "The rule", tip: "Shortcut", warn: "Watch out", yki: "For the YKI exam", spoken: "In speech" };
 /* table columns that hold translations, by their English heading: they are shown under the Finnish, not beside it */
-const TR_HEAD = /^(Meaning|Feel|English|Translation)$/;
+const TR_HEAD = /^(Meaning|Feel|English|In English|Englanniksi|Translation)$/;
 /* the column a translation goes under: the word or sentence that it translates */
 function trUnder(head, i) { return /^(Word|Sentence|Finnish)$/.test(head[0]) || head[i - 1] === "Question" ? 0 : i - 1; }
 const enLine = html => `<div class="ten">${html}</div>`;
 /* a cell is a text, {f, e} in two languages, or [Finnish, English], also a list of such pairs */
-function cell(x, lang) { if (x == null) return ""; if (Array.isArray(x)) return (Array.isArray(x[0]) ? x : [x]).map(([f, e]) => `<div>${star(f)}${e ? enLine(tr(e)) : ""}</div>`).join(""); if (typeof x === "string") return star(x); return star(lang === "f" ? (x.f || x.e) : (x.e || x.f)); }
+function cell(x, lang) { if (x == null) return ""; if (Array.isArray(x)) return (Array.isArray(x[0]) ? x : [x]).map(([f, e]) => `<div>${star(f)}${e ? enLine(tr(e)) : ""}</div>`).join(""); if (typeof x === "string") return twoLines(x, star); return twoLines(lang === "f" ? (x.f || x.e) : (x.e || x.f), star); }
 function renderBlock(b, lang, ci) {
   const t = x => lang === "f" ? (x.f || x.e || "") : (x.e || x.f || "");
   switch (b.k) {
@@ -193,11 +193,11 @@ function renderBlock(b, lang, ci) {
       const under = he.map((h, i) => i && TR_HEAD.test(h) ? trUnder(he, i) : -1), keep = he.map((h, i) => i).filter(i => under[i] < 0);
       const enOf = (r, i) => r.map((x, j) => { let k = under[j]; while (k > 0 && r[k] === "-") k--; return under[j] >= 0 && k === i && x !== "-" && cell(x, lang) ? enLine(lang === "e" ? trH(cell(x, lang)) : cell(x, lang)) : ""; }).join("");
       const say = x => Array.isArray(x) ? x[0] : x;
-      return `<div class="tblw"><table class="tbl">${b.ce || b.cf ? `<caption>${esc(lang === "f" ? (b.cf || b.ce) : (b.ce || b.cf))}</caption>` : ""}<thead><tr>${keep.map(i => `<th>${esc(fe(head[i]))}</th>`).join("")}</tr></thead>
+      return `<div class="tblw"><table class="tbl">${b.ce || b.cf ? `<caption>${esc(lang === "f" ? (b.cf || b.ce) : (b.ce || b.cf))}</caption>` : ""}<thead><tr>${keep.map(i => `<th>${twoLines(fe(head[i]))}</th>`).join("")}</tr></thead>
         <tbody>${b.rows.map(r => `<tr>${keep.map(i => { const x = r[i], w = i === 0 && typeof say(x) === "string" ? say(x) : ""; return `<td class="${w ? "fi" : ""}">${w ? star(w) : cell(x, lang)}${w && w.length < 30 ? " " + spk(w.replace(/\*/g, "")) : ""}${w && Array.isArray(x) ? enLine(tr(x[1])) : ""}${enOf(r, i)}</td>`; }).join("")}</tr>`).join("")}</tbody></table>
-        ${b.ne || b.nf ? `<div class="tnote">${esc(lang === "f" ? (b.nf || b.ne) : (b.ne || b.nf))}</div>` : ""}</div>`;
+        ${b.ne || b.nf ? `<div class="tnote">${twoLines(lang === "f" ? (b.nf || b.ne) : (b.ne || b.nf))}</div>` : ""}</div>`;
     }
-    case "ex": return `<div class="exl">${b.items.map(x => `<div class="exi">${playBtn(x.f, "", { wave: false })}<div><div class="f">${morphText(x.f)}</div><div class="e">${tr(x.e)}</div>${x.n ? `<div class="n">${esc(x.n)}</div>` : ""}</div></div>`).join("")}</div>`;
+    case "ex": return `<div class="exl">${b.items.map(x => `<div class="exi">${playBtn(x.f, "", { wave: false })}<div><div class="f">${morphText(x.f)}</div><div class="e">${tr(x.e)}</div>${x.n ? `<div class="n">${twoLines(x.n)}</div>` : ""}</div></div>`).join("")}</div>`;
     case "pair": { const words = b.items.every(p => !/\s/.test(p.a)); /* single words carry a translation, sentences an explanation */ return `${b.ce ? `<div class="lbl">${esc(lang === "f" ? b.cf : b.ce)}</div>` : ""}<div class="pairs">${b.items.map(p => `<div class="pairc"><b>${esc(p.a)}</b>${spk(p.a)}<span>${lang === "f" ? esc(p.af) : words ? tr(p.ae) : esc(p.ae)}</span><span></span><b>${esc(p.b)}</b>${spk(p.b)}<span>${lang === "f" ? esc(p.bf) : words ? tr(p.be) : esc(p.be)}</span></div>`).join("")}</div>`; }
     case "steps": return `${b.ce ? `<div class="lbl">${esc(lang === "f" ? b.cf : b.ce)}</div>` : ""}<div class="stepl">${b.items.map(s => `<div class="stepi"><div><div>${esc(t(s))}</div>${s.ex ? `<div class="x">${esc(s.ex)}</div>` : ""}</div></div>`).join("")}</div>`;
     case "wheel": return `<div class="vh"><div><b class="c">a o u</b><span class="muted">back vowels → endings with a: talossa</span></div><div><b class="v">ä ö y</b><span class="muted">front vowels → endings with ä: kylässä</span></div><div><b>e i</b><span class="muted">neutral → if alone, front: tiellä</span></div></div>`;
@@ -214,7 +214,7 @@ function drillHTML(d, ci, i) {
   if (d.t === "mc") inner = `<div class="q-opts">${shuffle(d.opts.map((o, j) => [o, j])).map(([o, j], k) => `<button class="opt" data-drill="${id}" data-ans="${j}"><kbd>${k + 1}</kbd>${esc(o)}</button>`).join("")}</div>`;
   else if (d.t === "tf") inner = `<div class="q-opts">${["True", "False"].map((o, j) => `<button class="opt" data-drill="${id}" data-ans="${j === 0}">${o}</button>`).join("")}</div>`;
   else inner = `<div class="inrow" style="margin-top:12px"><div class="field"><input class="input" data-drillin="${id}" placeholder="Type your answer" autocomplete="off" spellcheck="false"></div><button class="btn" data-drillcheck="${id}">Check</button></div>`;
-  return `<div class="drill" id="dr-${i}"><div class="row between"><span class="lbl">Drill ${i + 1} · ${({ mc: "choose", tf: "true or false", type: "type it", trans: "translate" })[d.t]}</span>${spk(d.q)}</div><div class="q" style="margin-top:6px">${esc(d.q)}</div>${inner}<div data-drillfb></div></div>`;
+  return `<div class="drill" id="dr-${i}"><div class="row between"><span class="lbl">Drill ${i + 1} · ${({ mc: "choose", tf: "true or false", type: "type it", trans: "translate" })[d.t]}</span>${spk(d.q)}</div><div class="q" style="margin-top:6px">${twoLines(d.q)}</div>${inner}<div data-drillfb></div></div>`;
 }
 function drillAnswer(ci, i, given) {
   const c = GBY[ci], d = c.drills[i], box = $(`#dr-${i}`); let ok;
@@ -222,7 +222,7 @@ function drillAnswer(ci, i, given) {
   else { const r = compare(given, d.a); ok = r.ok !== "no"; if (r.msg) d._msg = r.msg; }
   if (d.t === "mc" || d.t === "tf") $$(`[data-drill="${ci}:${i}"]`, box).forEach(b => { b.disabled = true; const v = b.dataset.ans; const right = d.t === "mc" ? +v === d.a : String(v) === String(d.a); if (right) b.classList.add("right"); else if (v === String(given)) b.classList.add("wrong"); });
   const ans = d.t === "mc" ? d.opts[d.a] : d.t === "tf" ? (d.a ? "True" : "False") : [].concat(d.a)[0];
-  $("[data-drillfb]", box).innerHTML = `<div class="fbx ${ok ? "ok" : "bad"}"><b class="${ok ? "okc" : "badc"}">${ok ? "Oikein." : "Not quite."}</b> ${ok ? "" : "Answer: <b>" + esc(ans) + "</b>. "}${esc(LANG() === "f" ? (d.xf || d.xe) : (d.xe || d.xf || ""))}${d._msg ? "<br>" + d._msg : ""}</div>`;
+  $("[data-drillfb]", box).innerHTML = `<div class="fbx ${ok ? "ok" : "bad"}"><b class="${ok ? "okc" : "badc"}">${ok ? "Oikein." : "Not quite."}</b> ${ok ? "" : "Answer: <b>" + esc(ans) + "</b>. "}${ok ? "" : "<br>"}${twoLines(LANG() === "f" ? (d.xf || d.xe) : (d.xe || d.xf || ""))}${d._msg ? "<br>" + d._msg : ""}</div>`;
   const id = `g:${ci}:${i}`; if (!SRS.has(id)) SRS.add(id);
   SRS.grade(id, ok ? 3 : 1);
 }
@@ -231,7 +231,7 @@ route(/^\/learn\/grammar\/([\w-]+)$/, id => {
   const lang = LANG(), idx = GRAMMAR.indexOf(c), prev = GRAMMAR[idx - 1], next = GRAMMAR[idx + 1];
   const heads = c.body.map((b, i) => b.k === "h" ? [i, lang === "f" ? (b.f || b.e) : (b.e || b.f)] : null).filter(Boolean);
   const see = (c.see || []).map(x => GBY[x]).filter(Boolean);
-  return `<div class="ph rise"><div><div class="crumbs"><a href="#/learn">Learn</a> / <a href="#/learn/grammar">Grammar</a> / ${c.lvl} · Chapter ${c.n}</div><h1>${esc(lang === "f" ? c.tf : c.te)}</h1><p>${esc(lang === "f" ? c.hf : c.he)}</p></div>
+  return `<div class="ph rise"><div><div class="crumbs"><a href="#/learn">Learn</a> / <a href="#/learn/grammar">Grammar</a> / ${c.lvl} · Chapter ${c.n}</div><h1>${twoLines(lang === "f" ? c.tf : c.te)}</h1><p>${twoLines(lang === "f" ? c.hf : c.he)}</p></div>
       <div class="seg" data-explain><button class="${lang === "e" ? "on" : ""}" data-v="e">Explain in English</button><button class="${lang === "f" ? "on" : ""}" data-v="f">Selitä suomeksi</button></div></div>
     <div class="chap"><article class="tile chap-body rise d1">${c.body.map((b, i) => renderBlock(b, lang, i)).join("")}
       ${c.me || c.mf ? `<div class="memo"><span class="lbl" style="color:var(--violet)">Remember</span><div style="font:600 18px/1.45 var(--fs);margin-top:6px">${esc(lang === "f" ? (c.mf || c.me) : (c.me || c.mf))}</div></div>` : ""}
@@ -382,7 +382,7 @@ route(/^\/learn\/idioms(?:\/(\w+))?$/, lvl => {
       <span class="dim" style="font-size:13px">${list.length} shown</span></div>
     <div class="grid g2">${list.map(i => `<div class="tile pad" style="display:flex;flex-direction:column;gap:8px"><div class="row between"><div class="chips">${levelChip(i.lvl)}<span class="tg" style="color:${ID_TYPE_COL[i.type] || "inherit"}">${ID_TYPE[i.type] || i.type}</span>${i.reg === "col" ? '<span class="tg sp">colloquial</span>' : ""}</div>${playBtn(i.fi, "", { wave: false })}</div>
       <div class="fi-line" style="font-size:22px">${esc(i.fi)}</div>${i.mf ? `<div class="muted" style="font-size:13px;font-style:italic">${esc(i.mf)}</div>` : ""}<div class="mono dim" style="font-size:12px">LIT. ${tr(i.lit)}</div><div>${trH(`${esc(i.en)}${i.eq && i.eq !== i.en ? ` <span class="dim">· ≈ ${esc(i.eq)}</span>` : ""}`)}</div>
-      ${i.ex ? `<div class="exr" style="margin-top:4px"><div><b style="font-size:15px">${morphText(i.ex.f)}</b><span>${tr(i.ex.e)}</span></div>${spk(i.ex.f)}</div>` : ""}${i.ne ? `<div class="dim" style="font-size:13px">${esc(i.ne)}</div>` : ""}</div>`).join("")}</div>
+      ${i.ex ? `<div class="exr" style="margin-top:4px"><div><b style="font-size:15px">${morphText(i.ex.f)}</b><span>${tr(i.ex.e)}</span></div>${spk(i.ex.f)}</div>` : ""}${i.ne ? `<div class="dim" style="font-size:13px">${twoLines(i.ne)}</div>` : ""}</div>`).join("")}</div>
     ${!list.length ? '<div class="empty">No idioms match these filters.</div>' : ""}`;
 });
 
@@ -398,9 +398,9 @@ route(/^\/learn\/reading\/([\w-]+)$/, id => {
   const tapP = p => esc(p).replace(/[A-Za-zÅÄÖåäöšž-]+/g, w => `<span class="w-tap${READ_GLOSS[w.toLowerCase()] ? " known" : ""}" data-w="${w}">${w}</span>`).replace(/\n/g, "<br>");
   return ph(esc(r.t), tr(r.te), `<div class="row">${playBtn(r.text.join(" "), "Listen to all")}${playBtn(r.text.join(" "), "Slow", { rate: 0.7, wave: false })}</div>`, `<a href="#/learn">Learn</a> / <a href="#/learn/reading">Reading</a> / ${r.lvl}`) +
     `<div class="chap"><article class="tile chap-body reader rise d1">${r.text.map(p => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:12px"><div style="padding-top:4px">${spk(p)}</div><p>${tapP(p)}</p></div>`).join("")}
-      ${(r.qs || []).length ? `<h3>Check your understanding</h3>${r.qs.map((q, i) => `<div class="drill" id="rq-${i}"><div class="q">${esc(q.q)}</div><div class="q-opts">${shuffle((q.opts || []).map((o, j) => [o, j])).map(([o, j]) => `<button class="opt" data-rq="${i}" data-ans="${j}" data-a="${q.a}">${esc(o)}</button>`).join("")}</div>${q.xe ? `<div class="dim hidden" style="margin-top:8px;font-size:13px" data-rqx>${esc(q.xe)}</div>` : ""}</div>`).join("")}` : ""}
+      ${(r.qs || []).length ? `<h3>Check your understanding</h3>${r.qs.map((q, i) => `<div class="drill" id="rq-${i}"><div class="q">${esc(q.q)}</div><div class="q-opts">${shuffle((q.opts || []).map((o, j) => [o, j])).map(([o, j]) => `<button class="opt" data-rq="${i}" data-ans="${j}" data-a="${q.a}">${esc(o)}</button>`).join("")}</div>${q.xe ? `<div class="dim hidden" style="margin-top:8px;font-size:13px" data-rqx>${twoLines(q.xe)}</div>` : ""}</div>`).join("")}` : ""}
       <div class="row" style="margin-top:20px"><button class="btn ok" data-readdone="${r.id}">${icon("check")} Done reading</button></div></article>
-    <aside class="toc"><div class="tile pad"><div class="lbl">Glossary</div><div style="margin-top:10px;display:grid;gap:6px;font-size:13px">${Object.entries(READ_GLOSS).slice(0, 40).map(([k, v]) => `<div><b>${esc(k)}</b><div class="dim">${tr(v)}</div></div>`).join("") || `<span class="dim">Tap any word in the text.</span>`}</div></div></aside></div>`;
+    <aside class="toc"><div class="tile pad"><div class="lbl">Glossary</div><div style="margin-top:10px;display:grid;gap:6px;font-size:13px">${Object.entries(READ_GLOSS).slice(0, 40).map(([k, v]) => `<div><b>${esc(k)}</b><div class="dim">${trH(twoLines(v.replace(/^\((.* = .*)\)$/, "$1")))}</div></div>`).join("") || `<span class="dim">Tap any word in the text.</span>`}</div></div></aside></div>`;
 });
 
 /* ================= TOOLS ================= */
@@ -589,7 +589,7 @@ route(/^\/yki\/listening\/(\w+)$/, id => {
   return ph(esc(t.te), "Listen up to twice, then answer. Reveal the transcript afterwards.", "", `<a href="#/yki">YKI</a> / <a href="#/yki/listening">Listening</a>`) +
     `<div class="tile pad-l rise"><div class="row">${playBtn(t.script, "Play recording")}${playBtn(t.script, "Slower", { rate: 0.8, wave: false })}<button class="btn" data-reveal="script">${icon("eye")} Transcript</button></div>
     <div class="hidden note" id="script" style="margin-top:16px;white-space:pre-line">${esc(t.script)}</div>
-    ${t.qs.map((q, i) => `<div class="drill" id="rq-${i}" style="margin-top:14px"><div class="q">${esc(q.q)}</div>${q.opts ? `<div class="q-opts">${shuffle(q.opts.map((o, j) => [o, j])).map(([o, j]) => `<button class="opt" data-rq="${i}" data-ans="${j}" data-a="${q.a}">${esc(o)}</button>`).join("")}</div>` : ""}${q.xe ? `<div class="dim hidden" style="margin-top:8px;font-size:13px" data-rqx>${esc(q.xe)}</div>` : ""}</div>`).join("")}</div>`;
+    ${t.qs.map((q, i) => `<div class="drill" id="rq-${i}" style="margin-top:14px"><div class="q">${esc(q.q)}</div>${q.opts ? `<div class="q-opts">${shuffle(q.opts.map((o, j) => [o, j])).map(([o, j]) => `<button class="opt" data-rq="${i}" data-ans="${j}" data-a="${q.a}">${esc(o)}</button>`).join("")}</div>` : ""}${q.xe ? `<div class="dim hidden" style="margin-top:8px;font-size:13px" data-rqx>${twoLines(q.xe)}</div>` : ""}</div>`).join("")}</div>`;
 });
 route(/^\/yki\/writing\/(\w+)$/, id => {
   const t = C.yki.writing.find(x => x.id === id); if (!t) return ph("Task not found", "");

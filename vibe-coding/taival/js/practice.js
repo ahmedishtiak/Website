@@ -137,7 +137,7 @@ const EX = {
     if (d.t === "mc") inner = optBtns(shuffle(d.opts), d.opts[d.a]);
     else if (d.t === "tf") inner = `<div class="q-opts"><button class="opt" data-pick="0" data-correct="${d.a ? 1 : 0}"><kbd>1</kbd>True</button><button class="opt" data-pick="1" data-correct="${d.a ? 0 : 1}"><kbd>2</kbd>False</button></div>`;
     else inner = `<div class="inrow"><div class="field big"><input id="pin" autocomplete="off" spellcheck="false"></div><button class="btn pri" style="height:58px" data-check>Check ↵</button></div><div class="row" style="margin-top:8px">${["ä", "ö"].map(ch => `<button class="btn sm" data-ins="${ch}">${ch}</button>`).join("")}</div>`;
-    return shell("grammar", `<div class="ptype"><a class="rc" href="#/learn/grammar/${c.id}" target="_blank"><b>${c.lvl}·${c.n}</b>${esc(c.te.split(" — ")[0])}</a>${spk(d.q)}</div><div class="prompt md">${esc(d.q)}</div>${inner}<div id="pfb"></div>`);
+    return shell("grammar", `<div class="ptype"><a class="rc" href="#/learn/grammar/${c.id}" target="_blank"><b>${c.lvl}·${c.n}</b>${esc(c.te.split(" — ")[0])}</a>${spk(d.q)}</div><div class="prompt md">${twoLines(d.q)}</div>${inner}<div id="pfb"></div>`);
   },
   "listen-sent": ({ s }) => { CUR_ITEM.answer = s.fi; return shell("listening", `<div class="ptype"><span class="lbl">Type the whole sentence you hear</span><span class="tg">${esc(s.lvl || "")}</span></div>
     <div class="flash" style="padding:20px 0"><button class="play" data-say="${esc(s.fi)}" data-autoplay style="height:64px;padding:0 22px 0 8px;font-size:16px"><span class="o" style="width:48px;height:48px">${icon("play")}</span>Play${WAVE}</button>${playBtn(s.fi, "Slow", { rate: 0.6, wave: false })}</div>
@@ -189,7 +189,7 @@ function checkTyped() {
   inp.disabled = true;
   let msg = r.msg || (r.ok === "no" ? `Answer: <b>${esc(show)}</b>` : "");
   if (r.ok === "no" && it.ex === "cloze") { const a = analyze(show), b = analyze(v); const so = a.hits[0] && stemOfForm(show, a.hits[0].lemma); if (so) msg += `<br>Stem: <b>${esc(so.st)}-</b> (${esc(so.fi)}), then the ending.`; if (a.hits[0] && b.hits[0] && a.hits[0].lemma === b.hits[0].lemma) msg += `<br>Right word, wrong form: you wrote the ${esc(b.hits[0].label)}, the sentence needs the ${esc(a.hits[0].label)}.`; }
-  if (it.ex === "drill") msg += (msg ? "<br>" : "") + esc(d.d.xe || "");
+  if (it.ex === "drill") msg += (msg ? "<br>" : "") + twoLines(d.d.xe);
   let extra = "";
   if (d.w) extra = `<div style="margin-top:10px">${playBtn(d.w.fi, d.w.fi)}<div class="muted" style="margin-top:6px">${it.ex === "type" ? esc(d.w.en) : tr(d.w.en)}</div></div>${stemChips(d.w.fi) ? `<div style="margin-top:8px">${stemChips(d.w.fi)}</div>` : ""}`;
   if (d.s) { const o = sentObj(d.s); extra = `<div style="margin-top:10px" class="fi-line">${morphText(d.s.fi)}</div>${d.s.pu && norm(d.s.pu) !== norm(d.s.fi) ? `<div class="row" style="margin-top:6px"><span class="lbl sp">You'll hear</span><span class="mono sp">${esc(d.s.pu)}</span>${spk(d.s.pu)}</div>` : ""}<div class="chips" style="margin-top:8px">${grammarRefs(o).map(id => `<button class="rc" data-rule="g:${id}"><b>${GBY[id].lvl}·${GBY[id].n}</b>${esc(GBY[id].te.split(" — ")[0])}</button>`).join("")}</div>`; }
@@ -203,7 +203,7 @@ function pickOpt(btn) {
   const d = itemData(CUR_ITEM.it);
   let msg = "", extra = "";
   if (d.w) { msg = ok ? "" : `<b>${esc(d.w.fi)}</b><br>${esc(d.w.en)}`; extra = (stemChips(d.w.fi) ? `<div style="margin-top:8px">${stemChips(d.w.fi)}</div>` : "") + (d.w.exf ? `<div class="exr" style="margin-top:10px"><div><b>${morphText(d.w.exf)}</b><span>${tr(d.w.exe)}</span></div>${spk(d.w.exf)}</div>` : ""); }
-  if (d.d) msg = esc(d.d.xe || "");
+  if (d.d) msg = twoLines(d.d.xe);
   feedback(ok ? "yes" : "no", msg, extra);
   if (d.w && CUR_ITEM.it.ex !== "listen-mc") say(d.w.fi);
 }
@@ -213,7 +213,7 @@ function checkOrder() {
   const got = o.built.map(i => o.target[i]).join(" "), want = o.target.join(" ");
   const ok = norm(got) === norm(want) ? "yes" : "no";
   const d = itemData(CUR_ITEM.it);
-  feedback(ok, ok === "no" ? `Correct order: <b>${esc(want)}</b>` : "", `<div class="row" style="margin-top:10px">${playBtn(d.s.fi, "Listen")}${d.s.pu && norm(d.s.pu) !== norm(d.s.fi) ? `<span class="mono sp">${esc(d.s.pu)}</span>` : ""}</div>${d.s.note ? `<div class="note">${esc(d.s.note)}</div>` : ""}`);
+  feedback(ok, ok === "no" ? `Correct order: <b>${esc(want)}</b>` : "", `<div class="row" style="margin-top:10px">${playBtn(d.s.fi, "Listen")}${d.s.pu && norm(d.s.pu) !== norm(d.s.fi) ? `<span class="mono sp">${esc(d.s.pu)}</span>` : ""}</div>${d.s.note ? `<div class="note">${twoLines(d.s.note)}</div>` : ""}`);
 }
 function renderOrder() { const o = CUR_ITEM.order; $("#built").innerHTML = o.built.map((i, k) => `<button class="wt" data-untile="${k}">${esc(o.target[i])}</button>`).join(""); $$("#bank .wt").forEach(b => b.classList.toggle("hidden", o.built.includes(+b.dataset.tile))); }
 
