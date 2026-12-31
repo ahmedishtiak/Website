@@ -487,7 +487,7 @@ function cliticNotes(words) {
   const seen = new Set();
   return words.map(w => { const an = analyze(w); if (FIXED_CLIT.test(an.word)) return ""; const ps = an.parts, c = ps.filter(p => p.k === "clit"); if (!c.length) return "";
     return c.map(p => { const key = p.t.replace(/ö/g, "o").replace(/ä/g, "a"); if (!CLIT_NOTE[key] || seen.has(p.t)) return ""; seen.add(p.t);
-      return `<div><b class="k">-${esc(p.t)}</b> ${CLIT_NOTE[key]}: ${esc(ps.slice(0, ps.indexOf(p)).map(q => q.t).join(""))} + <b class="k">${esc(p.t)}</b></div>`; }).join(""); }).join("");
+      return `<div><b class="k">-${esc(p.t)}</b><br>${CLIT_NOTE[key]}: ${esc(ps.slice(0, ps.indexOf(p)).map(q => q.t).join(""))} + <b class="k">${esc(p.t)}</b></div>`; }).join(""); }).join("");
 }
 /* literal glosses write the question ending as "-Q"; say it in words, in the clitic colour */
 const litHTML = t => esc(t).replace(/-Q\b/g, '<b class="k">-question</b>');
@@ -517,7 +517,7 @@ function sentenceCard(o, opts = {}) {
     ${o.lit && !showGloss ? `<div class="lit">LIT. ${trH(litHTML(o.lit))}</div>` : ""}
     ${clits ? `<div class="clits">${clits}</div>` : ""}
     ${o.pu && norm(o.pu) !== norm(o.fi) ? `<div class="spoken"><div><div class="lbl sp">${icon("mic", "s")} Puhekieli</div><div class="dim" style="font-size:12px">how people say it</div><div class="ln">${spokenDiff(o.fi, o.pu)}</div>${sp.length ? `<div class="chips">${sp.map(id => `<button class="rc sp" data-rule="sp:${id}">${esc(SPOKEN_BY[id].te)}</button>`).join("")}</div>` : ""}</div>${playBtn(o.pu, "", { spoken: true })}</div>` : ""}
-    ${o.note ? `<div class="note">${esc(o.note)}</div>` : ""}
+    ${o.note ? `<div class="note">${twoLines(o.note)}</div>` : ""}
     <div class="acts">${playBtn(o.fi, "Listen")}${playBtn(o.fi, "Slow", { rate: 0.6, wave: false })}
       ${refs.map(id => `<button class="rc" data-rule="g:${id}"><b>${GBY[id].lvl}·${GBY[id].n}</b>${esc(GBY[id].te.split(" — ")[0])}</button>`).join("")}
       ${cid ? `<button class="btn sm" data-addcard="${esc(cid)}" style="margin-left:auto">${SRS.has(cid) ? icon("check") + " In review" : icon("plus") + " Add to review"}</button>` : ""}</div>
@@ -531,6 +531,37 @@ const enHidden = () => S.settings.en !== "show";
 const trH = (html, where) => html ? `<span class="tr"${where === "in" ? "" : ` role="button" tabindex="0"${enHidden() ? ' aria-label="Show English"' : ""}`}>${html}</span>` : "";
 const tr = (text, where) => trH(esc(text || ""), where);
 /* in search results, a translation that matches what was typed is no secret */
+/* Which language a short text is in: "f", "e" or "". Each word counts for the language whose course texts use it more. */
+let LANG_N = null;
+function langOf(s) {
+  if (!LANG_N) {
+    LANG_N = new Map();
+    const add = (t, d) => String(t || "").toLowerCase().replace(/\([^)]*\)/g, " ").split(/[^a-zåäöšž]+/).forEach(w => { if (w) LANG_N.set(w, (LANG_N.get(w) || 0) + d); });
+    VOCAB.forEach(w => { add(w.fi, 1); add(w.exf, 1); add(w.en, -1); add(w.exe, -1); });
+    C.phrases.forEach(p => { add(p.fi, 1); add(p.en, -1); });
+  }
+  let n = 0;
+  for (const w of String(s).toLowerCase().match(/-?[a-zåäöšž]+/g) || []) { const c = LANG_N.get(w.replace("-", "")) || 0; n += w[0] === "-" || /[äö]/.test(w) || c > 0 || (!c && FORMS.get(w)) ? 1 : c < 0 ? -1 : 0; }
+  return n > 0 ? "f" : n < 0 ? "e" : "";
+}
+/* English never stands beside the Finnish that it explains. "tutustua = to get acquainted" and "valita → me-muoto (we choose)" get a new line before the English. */
+function twoLines(s, fmt = esc) {
+  s = String(s || "");
+  const out = []; let open = false;
+  const word = x => /^[a-zåäö]+$/.test(x) && x.length > 3 && FORMS.has(x), term = x => /(ive|tion|tense|mood|slang|clitic|connector)s?$/i.test(x);
+  const finnish = (x, y) => langOf(x) === "f" || word(x) || (!langOf(x) && /^[a-zåäö]/.test(x) && !term(x) && langOf(y) === "e");
+  for (const part of s.split(/(?<=[.;:?!])(?<!i\.e\.|e\.g\.) (?=[^\s(])|(?<=,) (?=\S+ = )/)) {
+    const g = part.match(/^(.{1,70}?) (=|—) (.+)$/), p = !g && part.match(/^(.*\S) ?\(([^()]+)\)([.;:]?)$/);
+    if (g && finnish(g[1], g[3]) && langOf(g[3]) !== "f") { out.push(fmt(g[1]), fmt((g[2] === "=" ? "= " : "") + g[3])); open = false; }
+    else if (p && !p[1].includes("(") && langOf(p[1]) === "f") {
+      let bits = p[2].split(", "), k = bits.findIndex(x => x !== "me" && langOf(x) === "e");
+      if (k > 0 && !bits.slice(0, k).every(x => langOf(x) === "f" || word(x))) { bits = [p[2]]; k = 0; }
+      if (k < 0) { if (open) out[out.length - 1] += " " + fmt(part); else out.push(fmt(part)); open = true; }
+      else { out.push(fmt(p[1] + (k ? ` (${bits.slice(0, k).join(", ")})` : "")), fmt(`(${bits.slice(k).join(", ")})`)); open = false; }
+    } else { if (open) out[out.length - 1] += " " + fmt(part); else out.push(fmt(part)); open = true; }
+  }
+  return out.join("<br>");
+}
 const trq = (text, q, where) => q && norm(text || "").includes(norm(q)) ? esc(text) : tr(text, where);
 function trShow(el, on) { el.classList.toggle("on", on); if (el.hasAttribute("role")) { if (on) el.removeAttribute("aria-label"); else el.setAttribute("aria-label", "Show English"); } }
 function applyEn() {
@@ -564,7 +595,7 @@ function spokenDiff(fi, pu) {
 }
 /* compact row */
 function sentenceRow(o) {
-  return `<div class="tile li"><div>${playBtn(o.fi)}</div><div><div class="fi-line">${morphText(o.fi)}</div><div class="sub">${tr(o.en)}${o.pu && norm(o.pu) !== norm(o.fi) ? ` · <span class="mono sp">${esc(o.pu)}</span>` : ""}</div></div>
+  return `<div class="tile li"><div>${playBtn(o.fi)}</div><div><div class="fi-line">${morphText(o.fi)}</div><div class="sub">${tr(o.en)}</div>${o.pu && norm(o.pu) !== norm(o.fi) ? `<div class="sub mono sp">${esc(o.pu)}</div>` : ""}</div>
   <div class="chips">${grammarRefs(o).slice(0, 2).map(id => `<button class="rc" data-rule="g:${id}"><b>${GBY[id].lvl}·${GBY[id].n}</b>${esc(GBY[id].te.split(" — ")[0])}</button>`).join("")}</div></div>`;
 }
 
@@ -583,7 +614,7 @@ function openRule(ref) {
   const c = GBY[id]; if (!c) return;
   const key = c.body.find(b => b.k === "box" && b.tone === "key");
   const ex = (c.body.find(b => b.k === "ex") || { items: [] }).items.slice(0, 4);
-  openSheet(`<span class="tg lv-${c.lvl}">${c.lvl} · Chapter ${c.n}</span><h2>${esc(c.te)}</h2><p class="muted" style="margin-bottom:14px">${esc(c.he)}</p>
+  openSheet(`<span class="tg lv-${c.lvl}">${c.lvl} · Chapter ${c.n}</span><h2>${twoLines(c.te)}</h2><p class="muted" style="margin-bottom:14px">${twoLines(c.he)}</p>
     ${key ? `<div class="keyb">${esc(fe(key))}</div>` : ""}
     <div class="lbl" style="margin-top:20px">Examples</div>${ex.map(x => `<div class="exr"><div><b>${morphText(x.f, false)}</b><span>${tr(x.e)}</span></div>${playBtn(x.f, "", { wave: false })}</div>`).join("")}
     <a class="btn pri" style="width:100%;margin-top:18px" href="#/learn/grammar/${esc(id)}">Open the full chapter ${icon("arr")}</a>`);
