@@ -20,7 +20,7 @@ const finPair = p => `<div>${finFi(p[0])}</div>${finEnTx(p)}`;
 const finYear = y => y && y.length ? `<span class="tg">${esc(y[1] || y[0])}</span>` : "";
 const finCard = (k, title, year, text, extra = "") => `<section class="tile pad fin-card">${k ? `<div class="row between"><span class="lbl">${esc(k[1])}</span>${finYear(year)}</div>` : ""}${extra}<h2>${finFi(title[0])} ${spk(title[0])}</h2>${title[1] !== title[0] ? `<div class="muted">${tr(title[1])}</div>` : ""}${finText(text)}</section>`;
 const finGrid = html => `<div class="fin-grid rise d2">${html}</div>`;
-const finHead = (fi, en) => `<h2 class="sec">${esc(en)} <span class="dim" lang="fi">${esc(fi)}</span></h2>`;
+const finHead = (fi, en) => `<h2 class="sec"><span lang="fi">${esc(fi)}</span><small>${esc(en)}</small></h2>`;
 /* the proportions in the Flag Act: 11 by 18, the cross 3 wide and 5 from the pole */
 const FIN_FLAG = `<svg class="fin-flag" viewBox="0 0 18 11" role="img" aria-label="The flag of Finland"><path fill="#fff" d="M0 0h18v11H0z"/><path fill="#002f6c" d="M5 0h3v11H5zM0 4h18v3H0z"/></svg>`;
 const FIN_DRAW = {
@@ -39,7 +39,7 @@ const finBest = () => +localStorage.getItem("taival.fin.best") || 0;
 const finQuizTile = () => `<a class="tile pad fin-quiz" href="#/learn/finland/quiz"><img src="img/w/graduation_cap.png" alt=""><span><b>Finland quiz</b><small>12 questions out of ${FIN.quiz.length}, different each time${finBest() ? ` · best ${finBest()} / 12` : ""}</small></span><span class="btn pri">Start ${icon("arr")}</span></a>`;
 
 route(/^\/learn\/finland$/, () => ph("Finland", "Learn about the country in its own language. Short Finnish texts with the English covered until you tap it. Tap any word for its meaning, or press the speaker to listen.", "", finCrumb()) +
-  `<div class="grid g3">${FIN_PAGES.map((p, i) => `<a class="tile pad fin-hub rise d${i + 1}" href="#/learn/finland/${p.id}"><img src="img/w/${p.pic}.png" alt=""><b>${p.en}</b><span class="dim" lang="fi">${p.fi}</span><span class="muted">${p.d}</span></a>`).join("")}</div>${finQuizTile()}${finSources()}`);
+  `<div class="grid g3">${FIN_PAGES.map((p, i) => `<a class="tile pad fin-hub rise d${i + 1}" href="#/learn/finland/${p.id}"><img src="img/w/${p.pic}.png" alt=""><b lang="fi">${p.fi}</b><span class="dim">${p.en}</span><span class="muted">${p.d}</span></a>`).join("")}</div>${finQuizTile()}${finSources()}`);
 
 route(/^\/learn\/finland\/(symbols|facts|nature|history|holidays|customs)$/, id => {
   const i = FIN_PAGES.findIndex(p => p.id === id), p = FIN_PAGES[i], next = FIN_PAGES[i + 1], words = finWords(p);
@@ -47,7 +47,7 @@ route(/^\/learn\/finland\/(symbols|facts|nature|history|holidays|customs)$/, id 
   later(() => {
     const add = $("[data-finadd]"); if (add) add.onclick = () => { const l = left(); l.forEach(w => SRS.add("w:" + w.fi)); add.disabled = true; add.textContent = "All in review"; toast(`${l.length} words added. They'll come up in your next sessions.`); };
   });
-  return ph(p.en, `<span lang="fi">${p.fi}</span>`, "", finCrumb(p.en)) +
+  return ph(`<span lang="fi">${p.fi}</span>`, p.en, "", finCrumb(p.en)) +
     `<div class="fin"><div class="tile pad fin-words rise d1"><div class="row between"><span class="lbl">Key words</span>${left().length ? `<button class="btn sm" data-finadd>${icon("plus", "s")} Add ${left().length} to review</button>` : `<span class="tg c">${icon("check", "s")} All in review</span>`}</div>
       <div class="chips">${words.map(w => `<button class="rc" data-word="${esc(w.fi)}"><b>${esc(w.fi)}</b>${tr(gloss(w), "in")}</button>`).join("")}</div></div>
     ${FIN_DRAW[id]()}</div>
