@@ -191,7 +191,7 @@ function checkTyped() {
   if (r.ok === "no" && it.ex === "cloze") { const a = analyze(show), b = analyze(v); const so = a.hits[0] && stemOfForm(show, a.hits[0].lemma); if (so) msg += `<br>Stem: <b>${esc(so.st)}-</b> (${esc(so.fi)}), then the ending.`; if (a.hits[0] && b.hits[0] && a.hits[0].lemma === b.hits[0].lemma) msg += `<br>Right word, wrong form: you wrote the ${esc(b.hits[0].label)}, the sentence needs the ${esc(a.hits[0].label)}.`; }
   if (it.ex === "drill") msg += (msg ? "<br>" : "") + esc(d.d.xe || "");
   let extra = "";
-  if (d.w) extra = `<div class="row" style="margin-top:10px">${playBtn(d.w.fi, d.w.fi)}<span class="muted">${it.ex === "type" ? esc(d.w.en) : tr(d.w.en)}</span></div>${stemChips(d.w.fi) ? `<div style="margin-top:8px">${stemChips(d.w.fi)}</div>` : ""}`;
+  if (d.w) extra = `<div style="margin-top:10px">${playBtn(d.w.fi, d.w.fi)}<div class="muted" style="margin-top:6px">${it.ex === "type" ? esc(d.w.en) : tr(d.w.en)}</div></div>${stemChips(d.w.fi) ? `<div style="margin-top:8px">${stemChips(d.w.fi)}</div>` : ""}`;
   if (d.s) { const o = sentObj(d.s); extra = `<div style="margin-top:10px" class="fi-line">${morphText(d.s.fi)}</div>${d.s.pu && norm(d.s.pu) !== norm(d.s.fi) ? `<div class="row" style="margin-top:6px"><span class="lbl sp">You'll hear</span><span class="mono sp">${esc(d.s.pu)}</span>${spk(d.s.pu)}</div>` : ""}<div class="chips" style="margin-top:8px">${grammarRefs(o).map(id => `<button class="rc" data-rule="g:${id}"><b>${GBY[id].lvl}·${GBY[id].n}</b>${esc(GBY[id].te.split(" — ")[0])}</button>`).join("")}</div>`; }
   feedback(r.ok, msg, extra);
 }
@@ -202,7 +202,7 @@ function pickOpt(btn) {
   if (!ok) btn.classList.add("wrong");
   const d = itemData(CUR_ITEM.it);
   let msg = "", extra = "";
-  if (d.w) { msg = ok ? "" : `<b>${esc(d.w.fi)}</b> = ${esc(d.w.en)}`; extra = (stemChips(d.w.fi) ? `<div style="margin-top:8px">${stemChips(d.w.fi)}</div>` : "") + (d.w.exf ? `<div class="exr" style="margin-top:10px"><div><b>${morphText(d.w.exf)}</b><span>${tr(d.w.exe)}</span></div>${spk(d.w.exf)}</div>` : ""); }
+  if (d.w) { msg = ok ? "" : `<b>${esc(d.w.fi)}</b><br>${esc(d.w.en)}`; extra = (stemChips(d.w.fi) ? `<div style="margin-top:8px">${stemChips(d.w.fi)}</div>` : "") + (d.w.exf ? `<div class="exr" style="margin-top:10px"><div><b>${morphText(d.w.exf)}</b><span>${tr(d.w.exe)}</span></div>${spk(d.w.exf)}</div>` : ""); }
   if (d.d) msg = esc(d.d.xe || "");
   feedback(ok ? "yes" : "no", msg, extra);
   if (d.w && CUR_ITEM.it.ex !== "listen-mc") say(d.w.fi);

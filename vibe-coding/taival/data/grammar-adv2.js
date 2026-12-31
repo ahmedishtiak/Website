@@ -178,7 +178,7 @@
     body: [
       { k: "p", e: "The six local cases are not only about places. Finnish uses the same 'where / from where / to where' logic for feelings, topics, states and relationships. Once you see the logic, many 'irregular' verb cases become predictable." },
       { k: "table", ce: "The logic behind abstract uses", head: ["Case", "Abstract idea", "Examples"], rows: [
-        [{ e: "elative -sta" }, "source, topic", "pitää jostakin (like), puhua jostakin, kiinnostua jostakin, unelmoida jostakin"], [{ e: "illative -Vn" }, "goal, target", "tutustua johonkin, uskoa johonkin, rakastua johonkin, osallistua johonkin"],
+        [{ e: "elative -sta" }, "source, topic", [["pitää jostakin","like"],["puhua jostakin",""],["kiinnostua jostakin",""],["unelmoida jostakin",""]]], [{ e: "illative -Vn" }, "goal, target", "tutustua johonkin, uskoa johonkin, rakastua johonkin, osallistua johonkin"],
         [{ e: "inessive -ssa" }, "state, situation", "olla flunssassa, olla pulassa, olla ajatuksissaan, olla töissä"], [{ e: "ablative -lta" }, "sensation; asking from", "näyttää joltakin, tuntua joltakin, maistua joltakin, kysyä joltakulta"],
         [{ e: "allative -lle" }, "recipient, direction of feeling", "soittaa jollekulle, nauraa jollekin, suuttua jollekulle"], [{ e: "adessive -lla" }, "means, state, time", "maksaa kortilla, olla lomalla, olla hyvällä tuulella"]
       ] },
@@ -312,7 +312,7 @@
         [{ e: "the same vowel meets across the boundary" }, "linja-auto, palo-ovi, kirja-arvostelu"], [{ e: "abbreviations, numbers, symbols" }, "EU-maa, 5-vuotias, PDF-tiedosto"], [{ e: "a shared part is left out" }, "kesä- ja talvivaatteet, äidin- ja isänpuoleinen"], [{ e: "proper names as the first part" }, "Nokia-yhtiö, Suomi-kuva"]
       ] },
       { k: "table", ce: "Spacing changes meaning", head: ["One word", "Two words"], rows: [
-        ["isoäiti (grandmother)", "iso äiti (big mother)"], ["vanhapiika (spinster)", "vanha piika (old maid-servant)"], ["pikkulapsi (infant)", "pikku lapsi (a little child)"], ["suurkaupunki (metropolis)", "suuri kaupunki (a big city)"]
+        [["isoäiti","grandmother"], ["iso äiti","big mother"]], [["vanhapiika","spinster"], ["vanha piika","old maid-servant"]], [["pikkulapsi","infant"], ["pikku lapsi","a little child"]], [["suurkaupunki","metropolis"], ["suuri kaupunki","a big city"]]
       ] },
       { k: "box", tone: "tip", f: "Genetiivialkuiset yhdyssanat ovat yleisiä: auringonlasku, maailmanloppu.", e: "Many compounds start with a genitive: auringonlasku (sunset), maailmanloppu (end of the world), kaupungintalo (city hall). Still one word." },
       { k: "ex", items: [

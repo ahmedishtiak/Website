@@ -103,7 +103,7 @@ function cmpRound(el) {
   function draw() {
     const { r, k } = q, form = r[k], fi = k === "cmp" ? r.cf : r.sf, en = k === "cmp" ? r.ce : r.se, done = given != null, pick = CMP_STATE.mode === "pick";
     el.innerHTML = `<div class="row between gtop"><div class="seg sm" data-cmpm>${[["pick", "Choose"], ["type", "Type"]].map(([v, t]) => `<button class="${CMP_STATE.mode === v ? "on" : ""}" data-v="${v}">${t}</button>`).join("")}</div><span class="gscore">${i + 1} / ${qs.length} · ${right} right</span></div>
-      <div class="cmp-ask"><b>${esc(r.w)}</b> <span class="dim">${tr(r.en)}</span> ${icon("arr", "s")} <span class="tg c">${CMP_NAME[k]}</span></div>
+      <div class="cmp-ask"><b>${esc(r.w)}</b> ${icon("arr", "s")} <span class="tg c">${CMP_NAME[k]}</span></div><div class="dim">${tr(r.en)}</div>
       <div class="cmp-s">${cmpMark(fi, form, t => done ? `<b class="cmp-fill">${cmpCol(t, k)}</b>` : `<span class="cmp-gap" aria-label="missing word"></span>`)}</div>
       <div class="muted cmp-se">${done ? esc(en) : tr(en)}</div>
       ${pick ? `<div class="q-opts">${q.opts.map((o, j) => `<button class="opt ${done ? (o === form ? "right" : o === given ? "wrong" : "") : ""}" data-cmpo="${j}" ${done ? "disabled" : ""}><kbd>${j + 1}</kbd>${esc(o)}</button>`).join("")}</div>`

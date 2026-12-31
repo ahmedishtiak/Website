@@ -175,9 +175,13 @@ route(/^\/learn\/grammar$/, () => {
     <div class="grid gauto">${list.map(chapterCard).join("")}</div>`;
 });
 const TONE = { key: "The rule", tip: "Shortcut", warn: "Watch out", yki: "For the YKI exam", spoken: "In speech" };
-/* table columns that hold translations, by their English heading */
+/* table columns that hold translations, by their English heading: they are shown under the Finnish, not beside it */
 const TR_HEAD = /^(Meaning|Feel|English|Translation)$/;
-function cell(x, lang) { if (x == null) return ""; if (typeof x === "string") return star(x); return star(lang === "f" ? (x.f || x.e) : (x.e || x.f)); }
+/* the column a translation goes under: the word or sentence that it translates */
+function trUnder(head, i) { return /^(Word|Sentence|Finnish)$/.test(head[0]) || head[i - 1] === "Question" ? 0 : i - 1; }
+const enLine = html => `<div class="ten">${html}</div>`;
+/* a cell is a text, {f, e} in two languages, or [Finnish, English], also a list of such pairs */
+function cell(x, lang) { if (x == null) return ""; if (Array.isArray(x)) return (Array.isArray(x[0]) ? x : [x]).map(([f, e]) => `<div>${star(f)}${e ? enLine(tr(e)) : ""}</div>`).join(""); if (typeof x === "string") return star(x); return star(lang === "f" ? (x.f || x.e) : (x.e || x.f)); }
 function renderBlock(b, lang, ci) {
   const t = x => lang === "f" ? (x.f || x.e || "") : (x.e || x.f || "");
   switch (b.k) {
@@ -185,9 +189,12 @@ function renderBlock(b, lang, ci) {
     case "h": return `<h3 id="h-${ci}">${esc(t(b))}</h3>`;
     case "box": return `<div class="box ${b.tone || ""}"><span class="lbl">${TONE[b.tone] || "Note"}</span>${esc(t(b))}</div>`;
     case "table": {
-      const head = (b.head || []).map(h => lang === "f" ? h : (C.headEn[h] || h));
-      return `<div class="tblw"><table class="tbl">${b.ce || b.cf ? `<caption>${esc(lang === "f" ? (b.cf || b.ce) : (b.ce || b.cf))}</caption>` : ""}<thead><tr>${head.map(h => `<th>${esc(fe(h))}</th>`).join("")}</tr></thead>
-        <tbody>${b.rows.map(r => `<tr>${r.map((x, i) => `<td class="${i === 0 && typeof x === "string" ? "fi" : ""}">${lang === "e" && i && TR_HEAD.test(fe(head[i])) ? trH(cell(x, lang)) : cell(x, lang)}${i === 0 && typeof x === "string" && x.length < 30 ? " " + spk(x.replace(/\*/g, "")) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>
+      const head = (b.head || []).map(h => lang === "f" ? h : (C.headEn[h] || h)), he = (b.head || []).map(h => fe(C.headEn[h] || h));
+      const under = he.map((h, i) => i && TR_HEAD.test(h) ? trUnder(he, i) : -1), keep = he.map((h, i) => i).filter(i => under[i] < 0);
+      const enOf = (r, i) => r.map((x, j) => { let k = under[j]; while (k > 0 && r[k] === "-") k--; return under[j] >= 0 && k === i && x !== "-" && cell(x, lang) ? enLine(lang === "e" ? trH(cell(x, lang)) : cell(x, lang)) : ""; }).join("");
+      const say = x => Array.isArray(x) ? x[0] : x;
+      return `<div class="tblw"><table class="tbl">${b.ce || b.cf ? `<caption>${esc(lang === "f" ? (b.cf || b.ce) : (b.ce || b.cf))}</caption>` : ""}<thead><tr>${keep.map(i => `<th>${esc(fe(head[i]))}</th>`).join("")}</tr></thead>
+        <tbody>${b.rows.map(r => `<tr>${keep.map(i => { const x = r[i], w = i === 0 && typeof say(x) === "string" ? say(x) : ""; return `<td class="${w ? "fi" : ""}">${w ? star(w) : cell(x, lang)}${w && w.length < 30 ? " " + spk(w.replace(/\*/g, "")) : ""}${w && Array.isArray(x) ? enLine(tr(x[1])) : ""}${enOf(r, i)}</td>`; }).join("")}</tr>`).join("")}</tbody></table>
         ${b.ne || b.nf ? `<div class="tnote">${esc(lang === "f" ? (b.nf || b.ne) : (b.ne || b.nf))}</div>` : ""}</div>`;
     }
     case "ex": return `<div class="exl">${b.items.map(x => `<div class="exi">${playBtn(x.f, "", { wave: false })}<div><div class="f">${morphText(x.f)}</div><div class="e">${tr(x.e)}</div>${x.n ? `<div class="n">${esc(x.n)}</div>` : ""}</div></div>`).join("")}</div>`;
@@ -354,7 +361,7 @@ route(/^\/learn\/spoken\/([\w-]+)$/, id => {
   const p = SPOKEN_BY[id]; if (!p) return ph("Lesson not found", "");
   return ph(esc(p.te), "", "", `<a href="#/learn">Learn</a> / <a href="#/learn/spoken">Spoken Finnish</a>`) +
     `<div class="chap"><div class="stack"><div class="tile chap-body rise d1"><p>${esc(p.re)}</p></div>
-      <div class="tile pad rise d2"><div class="lbl">Written → spoken</div><div class="tblw" style="margin-top:12px"><table class="tbl"><thead><tr><th>Written</th><th>Spoken</th><th>Note</th></tr></thead><tbody>${(p.pairs || []).map(x => `<tr><td class="fi">${esc(x.k)} ${spk(x.k)}</td><td class="fi sp">${esc(x.p)} ${spk(x.p)}</td><td class="muted">${tr(x.e)}</td></tr>`).join("")}</tbody></table></div></div>
+      <div class="tile pad rise d2"><div class="lbl">Written → spoken</div><div class="tblw" style="margin-top:12px"><table class="tbl"><thead><tr><th>Written</th><th>Spoken</th></tr></thead><tbody>${(p.pairs || []).map(x => `<tr><td class="fi">${esc(x.k)} ${spk(x.k)}</td><td class="fi sp">${esc(x.p)} ${spk(x.p)}${enLine(tr(x.e))}</td></tr>`).join("")}</tbody></table></div></div>
       <div class="tile pad rise d3"><div class="lbl">In sentences</div><div class="exl" style="margin-top:12px">${(p.exs || []).map(x => `<div class="exi">${playBtn(x.p, "", { spoken: true, wave: false })}<div><div class="f sp">${esc(x.p)}</div><div class="e">${esc(x.k)} ${spk(x.k)}</div><div class="n">${tr(x.e)}</div></div></div>`).join("")}</div></div></div>
     <aside class="toc"><div class="tile pad"><div class="lbl">All spoken lessons</div><div style="margin-top:8px">${C.spoken.map(s => `<a href="#/learn/spoken/${s.id}" style="${s.id === id ? "color:var(--spoken)" : ""}">${esc(s.te)}</a>`).join("")}</div></div></aside></div>`;
 });
@@ -393,7 +400,7 @@ route(/^\/learn\/reading\/([\w-]+)$/, id => {
     `<div class="chap"><article class="tile chap-body reader rise d1">${r.text.map(p => `<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:12px"><div style="padding-top:4px">${spk(p)}</div><p>${tapP(p)}</p></div>`).join("")}
       ${(r.qs || []).length ? `<h3>Check your understanding</h3>${r.qs.map((q, i) => `<div class="drill" id="rq-${i}"><div class="q">${esc(q.q)}</div><div class="q-opts">${shuffle((q.opts || []).map((o, j) => [o, j])).map(([o, j]) => `<button class="opt" data-rq="${i}" data-ans="${j}" data-a="${q.a}">${esc(o)}</button>`).join("")}</div>${q.xe ? `<div class="dim hidden" style="margin-top:8px;font-size:13px" data-rqx>${esc(q.xe)}</div>` : ""}</div>`).join("")}` : ""}
       <div class="row" style="margin-top:20px"><button class="btn ok" data-readdone="${r.id}">${icon("check")} Done reading</button></div></article>
-    <aside class="toc"><div class="tile pad"><div class="lbl">Glossary</div><div style="margin-top:10px;display:grid;gap:6px;font-size:13px">${Object.entries(READ_GLOSS).slice(0, 40).map(([k, v]) => `<div class="row between" style="flex-wrap:nowrap"><b>${esc(k)}</b><span class="dim" style="text-align:right">${tr(v)}</span></div>`).join("") || `<span class="dim">Tap any word in the text.</span>`}</div></div></aside></div>`;
+    <aside class="toc"><div class="tile pad"><div class="lbl">Glossary</div><div style="margin-top:10px;display:grid;gap:6px;font-size:13px">${Object.entries(READ_GLOSS).slice(0, 40).map(([k, v]) => `<div><b>${esc(k)}</b><div class="dim">${tr(v)}</div></div>`).join("") || `<span class="dim">Tap any word in the text.</span>`}</div></div></aside></div>`;
 });
 
 /* ================= TOOLS ================= */
@@ -506,7 +513,7 @@ route(/^\/tools\/inflect(?:\/(.+))?$/, w => {
     ${body || inflBrowser()}`;
 });
 
-const xrayHTML = a => `<div class="xray-out">${a.parts.map(p => `<div class="morph"><b class="${p.k ? ({ case: "c", verb: "v", poss: "p", clit: "k" })[p.k] : ""}">${esc(p.t)}</b><span>${esc(p.k ? (p.label || p.k).split(" · ")[0] : "vartalo · stem")}</span></div>`).join(`<div style="align-self:center;color:var(--ink3)">+</div>`)}</div>
+const xrayHTML = a => `<div class="xray-out">${a.parts.map(p => `<div class="morph"><b class="${p.k ? ({ case: "c", verb: "v", poss: "p", clit: "k" })[p.k] : ""}">${esc(p.t)}</b><span>${esc(p.k ? (p.label || p.k).split(" · ")[0] : "vartalo")}${p.k ? "" : "<br>stem"}</span></div>`).join(`<div style="align-self:center;color:var(--ink3)">+</div>`)}</div>
   ${(() => { const h = a.hits[0]; if (!h || !stemsOf(h.lemma).length) return ""; const o = stemOfForm(a.word, h.lemma); return `<div class="tile pad" style="margin-top:14px">${o && a.word !== h.lemma.toLowerCase() ? `<p style="margin-bottom:10px"><b>${esc(a.word)}</b> uses the ${esc(o.en)} <b>${esc(o.st)}-</b> of <b>${esc(h.lemma)}</b>.</p>` : ""}${stemBlock(h.lemma)}</div>`; })()}
   <div style="margin-top:18px">${a.hits.length ? a.hits.slice(0, 4).map(h => `<div class="exr"><div><b>${esc(h.lemma)}</b><span>${tr(h.en)} · ${esc(h.label || "")}</span></div>${spk(h.lemma)}</div>`).join("") : `<p class="muted">Not in the dictionary. The split above is a best guess from the endings.</p>`}</div>
   ${a.guess ? `<p class="dim" style="font-size:13px;margin-top:10px">This analysis is a guess based on common endings. Words that happen to end like a case ending (kissa, Helsinki) can fool it.</p>` : ""}`;
@@ -515,7 +522,7 @@ route(/^\/tools\/xray(?:\/(.+))?$/, w => {
   const lx = words.length > 1 ? LEX.get(String(w).trim().toLowerCase()) : null;
   return backBtn() + ph("Word X-ray", "Type any Finnish word or phrase. Taival splits each word into its stem and endings and tells you what each part does.", "", `<a href="#/learn">Learn</a> / Tools / X-ray`) +
     `<div class="tile pad-l rise"><div class="inrow" style="margin-top:0"><div class="field big"><input id="xin" value="${esc(w || "")}" placeholder="talossanikin" autocomplete="off" spellcheck="false"></div><button class="btn pri" style="height:58px" data-xray>${icon("scan")} X-ray</button></div>
-      ${lx ? `<p class="muted" style="margin-top:16px"><b>${esc(lx.fi)}</b> · ${tr(lx.en)}</p>` : ""}
+      ${lx ? `<p class="muted" style="margin-top:16px"><b>${esc(lx.fi)}</b><br>${tr(lx.en)}</p>` : ""}
       ${words.length ? words.map((x, i) => `${words.length > 1 ? `<div class="lbl" style="margin-top:${i ? 28 : 18}px">Word ${i + 1} · ${esc(x)}</div>` : ""}${xrayHTML(analyze(x))}`).join("") :
       `<div class="chips" style="margin-top:16px">${["talossanikin", "kirjastakaan", "autollammeko", "kaupungissa", "puhuimme", "kahvia"].map(x => `<a class="rc" href="#/tools/xray/${x}">${x}</a>`).join("")}</div>`}</div>`;
 });

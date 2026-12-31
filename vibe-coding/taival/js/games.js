@@ -324,7 +324,7 @@ gameRoute("sort", el => {
     $(".sopool", el).onclick = e => { const c = e.target.closest(".chip"); if (!c || c.classList.contains("ok")) return; $$(".sopool .on", el).forEach(x => x.classList.remove("on")); sel = c; c.classList.add("on"); say(chips[+c.dataset.i].f); };
     $(".sobins", el).onclick = e => {
       const b = e.target.closest(".sobin"); if (!b || !sel) return; const c = sel, x = chips[+c.dataset.i]; sel = null; c.classList.remove("on");
-      if (String(x.b) === b.dataset.b) { c.classList.add("ok"); $(".sogot", b).appendChild(c); ok++; $("#sos", el).textContent = `${ok} / ${chips.length}`; $("#sofb", el).innerHTML = `<b class="okc">✓ ${esc(x.f)}</b> · ${esc(x.lemma)} = ${esc(x.en || "")}`; }
+      if (String(x.b) === b.dataset.b) { c.classList.add("ok"); $(".sogot", b).appendChild(c); ok++; $("#sos", el).textContent = `${ok} / ${chips.length}`; $("#sofb", el).innerHTML = `<b class="okc">✓ ${esc(x.f)}</b> · ${esc(x.lemma)}<br>${esc(x.en || "")}`; }
       else { miss++; c.classList.add("bad"); setTimeout(() => c.classList.remove("bad"), 450); const right = bins.find(([k]) => String(k) === String(x.b)); $("#sofb", el).innerHTML = `<b class="noc">Not quite.</b> <b>${esc(x.f)}</b> goes in <b>${esc(right[1])}</b>: ${esc(right[2])}.`; }
       if (ok === chips.length) { const s = Math.max(0, chips.length * 10 - miss * 5); const nb = playBest("sort", s); el.insertAdjacentHTML("beforeend", gEnd(miss ? "Sorted!" : "Perfect sort!", `${miss} mistake${miss === 1 ? "" : "s"} · ${s} points${nb ? " · new best" : ""}`, "Next round")); onAgain(el, round); }
     };
@@ -507,7 +507,7 @@ gameRoute("listen", el => {
     setTimeout(() => say(w.fi), 200);
     $(".lsopts", el).onclick = e => {
       const b = e.target.closest("button"); if (!b || b.disabled) return;
-      if (b.dataset.fi === w.fi) { b.classList.add("ok"); if (first) { score++; playCredit(w.fi, true); } $("#lsfb", el).innerHTML = `<b class="okc">✓ ${esc(w.fi)}</b> · ${esc(gloss(w))}`; $$(".lsopts button", el).forEach(x => x.disabled = true); setTimeout(() => { i++; show(); }, 1100); }
+      if (b.dataset.fi === w.fi) { b.classList.add("ok"); if (first) { score++; playCredit(w.fi, true); } $("#lsfb", el).innerHTML = `<b class="okc">✓ ${esc(w.fi)}</b><br>${esc(gloss(w))}`; $$(".lsopts button", el).forEach(x => x.disabled = true); setTimeout(() => { i++; show(); }, 1100); }
       else { b.classList.add("bad"); b.disabled = true; if (first) playCredit(w.fi, false); first = false; const o = pool.find(x => x.fi === b.dataset.fi); $("#lsfb", el).innerHTML = `That one is <b>${esc(o.fi)}</b>. Listen again.`; say(w.fi); }
     };
   }

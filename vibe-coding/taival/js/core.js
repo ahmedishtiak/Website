@@ -317,7 +317,7 @@ function stemChips(lemma, opt = {}) {
 // a full block: each stem, its name in Finnish and English, what attaches to it, and an example form
 function stemBlock(lemma, title = true) {
   const st = stemsOf(lemma); if (!st.length) return "";
-  return `<div class="stemblk">${title ? `<div class="lbl">Vartalot · stems</div>` : ""}${st.map(o => `<div class="stemrow"><b class="stem-st">${esc(o.st)}-</b><div><div><span class="stem-fi">${esc(o.fi)}</span> <span class="dim">· ${esc(o.en)}</span></div><div class="muted" style="font-size:13px">${esc(o.why)} · e.g. <b>${esc(o.eg)}</b></div></div></div>`).join("")}<a class="stem-more" href="#" data-rule="g:vartalot">How stems work →</a></div>`;
+  return `<div class="stemblk">${title ? `<div class="lbl">Vartalot<br>stems</div>` : ""}${st.map(o => `<div class="stemrow"><b class="stem-st">${esc(o.st)}-</b><div><div><span class="stem-fi">${esc(o.fi)}</span><div class="dim">${esc(o.en)}</div></div><div class="muted" style="font-size:13px">${esc(o.why)} · e.g. <b>${esc(o.eg)}</b></div></div></div>`).join("")}<a class="stem-more" href="#" data-rule="g:vartalot">How stems work →</a></div>`;
 }
 // which stem a given form is built on
 function stemOfForm(form, lemma) {
@@ -516,7 +516,7 @@ function sentenceCard(o, opts = {}) {
     <div class="en">${CUR.startsWith("/learn/phrases") ? trq(o.en, pf.q) : tr(o.en)}</div>
     ${o.lit && !showGloss ? `<div class="lit">LIT. ${trH(litHTML(o.lit))}</div>` : ""}
     ${clits ? `<div class="clits">${clits}</div>` : ""}
-    ${o.pu && norm(o.pu) !== norm(o.fi) ? `<div class="spoken"><div><div class="lbl sp">${icon("mic", "s")} Puhekieli · how people say it</div><div class="ln">${spokenDiff(o.fi, o.pu)}</div>${sp.length ? `<div class="chips">${sp.map(id => `<button class="rc sp" data-rule="sp:${id}">${esc(SPOKEN_BY[id].te)}</button>`).join("")}</div>` : ""}</div>${playBtn(o.pu, "", { spoken: true })}</div>` : ""}
+    ${o.pu && norm(o.pu) !== norm(o.fi) ? `<div class="spoken"><div><div class="lbl sp">${icon("mic", "s")} Puhekieli</div><div class="dim" style="font-size:12px">how people say it</div><div class="ln">${spokenDiff(o.fi, o.pu)}</div>${sp.length ? `<div class="chips">${sp.map(id => `<button class="rc sp" data-rule="sp:${id}">${esc(SPOKEN_BY[id].te)}</button>`).join("")}</div>` : ""}</div>${playBtn(o.pu, "", { spoken: true })}</div>` : ""}
     ${o.note ? `<div class="note">${esc(o.note)}</div>` : ""}
     <div class="acts">${playBtn(o.fi, "Listen")}${playBtn(o.fi, "Slow", { rate: 0.6, wave: false })}
       ${refs.map(id => `<button class="rc" data-rule="g:${id}"><b>${GBY[id].lvl}·${GBY[id].n}</b>${esc(GBY[id].te.split(" — ")[0])}</button>`).join("")}

@@ -346,12 +346,12 @@ G.push({
   body: [
     { k: "p", e: "Finnish builds new verbs from old ones with a few suffixes, each with a stable meaning. Learn the suffixes and you can guess thousands of words you've never seen." },
     { k: "table", ce: "Verb suffixes", head: ["Suffix", "Adds the idea", "Examples"], rows: [
-      ["-ttaa / -ttää", "make someone do it (causative)", "syödä → syöttää (feed), oppia → opettaa (teach), kulkea → kuljettaa (transport)"], ["-UtUA, -UA", "it happens by itself (reflexive)", "kääntää → kääntyä, muuttaa → muuttua, kiinnostaa → kiinnostua"],
-      ["-ella / -illa", "repeatedly, casually", "kysyä → kysellä (ask around), katsoa → katsella (watch idly), soittaa → soitella"], ["-ahtaa / -ähtää", "suddenly, briefly", "nukkua → nukahtaa (fall asleep), istua → istahtaa, huutaa → huudahtaa"],
+      ["-ttaa / -ttää", "make someone do it (causative)", [["syödä → syöttää","feed"],["oppia → opettaa","teach"],["kulkea → kuljettaa","transport"]]], ["-UtUA, -UA", "it happens by itself (reflexive)", "kääntää → kääntyä, muuttaa → muuttua, kiinnostaa → kiinnostua"],
+      ["-ella / -illa", "repeatedly, casually", [["kysyä → kysellä","ask around"],["katsoa → katsella","watch idly"],["soittaa → soitella",""]]], ["-ahtaa / -ähtää", "suddenly, briefly", [["nukkua → nukahtaa","fall asleep"],["istua → istahtaa",""],["huutaa → huudahtaa",""]]],
       ["-eta / -etä", "become (from adjective)", "vanha → vanheta, lämmin → lämmetä, kylmä → kylmetä"], ["-ntua / -ntyä", "become more", "pitkä → pidentyä, heikko → heikentyä"]
     ] },
     { k: "table", ce: "Noun and adjective suffixes", head: ["Suffix", "Meaning", "Examples"], rows: [
-      ["-ja / -jä", "the one who does", "opettaja, kirjoittaja, kuljettaja"], ["-us / -ys", "act or result", "korjaus (repair), lupaus (promise), käännös"], ["-uus / -yys", "quality", "vapaus, kauneus, hyvyys"], ["-sto / -stö", "collection", "kirjasto, sanasto, laivasto"],
+      ["-ja / -jä", "the one who does", "opettaja, kirjoittaja, kuljettaja"], ["-us / -ys", "act or result", [["korjaus","repair"],["lupaus","promise"],["käännös",""]]], ["-uus / -yys", "quality", "vapaus, kauneus, hyvyys"], ["-sto / -stö", "collection", "kirjasto, sanasto, laivasto"],
       ["-la / -lä", "place", "kahvila, ravintola, sairaala"], ["-in", "tool", "avain (avata), soitin (soittaa), puhelin"], ["-ton / -tön", "without", "työtön, rahaton, kodittomat"], ["-llinen", "having, related to", "taiteellinen, onnellinen, kuukausittainen"]
     ] },
     { k: "box", tone: "key", f: "Tunne vartalo, tunnista pääte, arvaa merkitys.", e: "Find the root, recognise the suffix, guess the meaning. Then check the dictionary." },
@@ -419,7 +419,7 @@ G.push({
       ["-s", "friendly, casual", "Mitäs nyt? Tules tänne.", "so, what now?"], ["-han + question", "wondering", "Mitähän kello on?", "I wonder what time it is"], ["-kin (reaction)", "so it turned out", "Sehän olikin hauskaa.", "it actually was fun"]
     ] },
     { k: "table", ce: "Particle words", head: ["Word", "Function", "Example"], rows: [
-      ["kyllä", "affirming; 'indeed'", "Kyllä minä tulen. (I will come, don't worry)"], ["nyt", "softening a request or complaint", "Älä nyt. / Tule nyt."], ["sitten", "then; after all", "Mitä sitten? / No, tule sitten."], ["kai", "I suppose", "Hän on kai kotona."],
+      ["kyllä", "affirming; 'indeed'", ["Kyllä minä tulen.","I will come, don't worry"]], ["nyt", "softening a request or complaint", "Älä nyt. / Tule nyt."], ["sitten", "then; after all", "Mitä sitten? / No, tule sitten."], ["kai", "I suppose", "Hän on kai kotona."],
       ["muka", "supposedly (doubt)", "Hän oli muka sairas."], ["ihan", "quite; totally", "Ihan hyvä. / Ihan sama."], ["vähän", "a bit; rather", "Se oli vähän outoa."], ["no", "well", "No, mennään sitten."]
     ], ne: "ihan hyvä means 'okay, decent', not 'very good'. Tone matters." },
     { k: "box", tone: "key", f: "Partikkeli ei muuta asiaa vaan asenteen.", e: "A particle changes attitude, not content. Remove it and the information stays; the relationship between speakers changes." },
@@ -447,7 +447,7 @@ G.push({
       ["virkakieli", "official texts", "Asiasta ei ole tietoa. Paluu kotiin suoritetaan."], ["kirjakieli", "books, news", "En tiedä. Menkäämme kotiin. / Mennään kotiin."], ["yleispuhekieli", "everyday speech", "Mä en tiedä. Mennään kotiin."], ["Helsinki slang", "Helsinki, youth", "Emmä tiiä. Mennää himaan."]
     ] },
     { k: "table", ce: "Regional markers", head: ["Region", "Marker", "Example"], rows: [
-      ["Southwest (Turku)", "mää, sää; shortened words", "Mää meen kotti."], ["Häme (Tampere)", "mää, sää; -ks questions", "Mää en tiärä."], ["Savo", "aa → ua; drawn-out vowels", "Mitäpä tuohon sanot? Mua (maa)."], ["Karelia, East", "myö, työ, hyö; mie, sie", "Mie lähen kotiin."], ["Oulu, North", "mää, sää; nää", "Mää meen kotia."], ["Helsinki slang", "Swedish and Russian loans", "skidi (kid), duuni (job), fillari (bike), himaan (home)"]
+      ["Southwest (Turku)", "mää, sää; shortened words", "Mää meen kotti."], ["Häme (Tampere)", "mää, sää; -ks questions", "Mää en tiärä."], ["Savo", "aa → ua; drawn-out vowels", "Mitäpä tuohon sanot? Mua (maa)."], ["Karelia, East", "myö, työ, hyö; mie, sie", "Mie lähen kotiin."], ["Oulu, North", "mää, sää; nää", "Mää meen kotia."], ["Helsinki slang", "Swedish and Russian loans", [["skidi","kid"],["duuni","job"],["fillari","bike"],["himaan","home"]]]
     ], ne: "You don't need to speak a dialect. You need to recognise it, and to choose a register that fits the situation." },
     { k: "box", tone: "key", f: "Valitse rekisteri tilanteen mukaan.", e: "Choose your register for the situation: plain written Finnish for authorities, yleispuhekieli with colleagues and friends." },
     { k: "ex", items: [
